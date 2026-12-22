@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IVB Lean CRM &amp; Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style id="lean-ds-tokens">
+/* ==========================================================================
+   IVB Lean Design System (Sunlit Sky x Carbon v11 — Minimal Edition)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  /* Surfaces */
+  --ds-bg: #fcfdff;
+  --ds-layer-1: #f1f8fe;
+  --ds-layer-2: #ffffff;
+  --ds-layer-3: #ddedf7;
+  --ds-nav-bg: rgba(255, 255, 255, 0.94);
+
+  /* Brand & Actions */
+  --ds-primary: #0e70b8;
+  --ds-primary-hover: #0a5285;
+  --ds-secondary-bg: #d9eefc;
+  --ds-secondary-text: #0a5285;
+  --ds-cta-yellow: #ffee50;
+  --ds-cta-yellow-hover: #fff475;
+  --ds-danger: #da1e28;
+  --ds-danger-hover: #ba1b23;
+  --ds-focus: #0d98fd;
+
+  /* Text */
+  --ds-text: #0f0f0f;
+  --ds-text-brand: #073a5f;
+  --ds-text-muted: #5e6573;
+  --ds-text-on-color: #ffffff;
+
+  /* Borders */
+  --ds-border: #e1e5ed;
+  --ds-border-strong: #c4c8cf;
+  --ds-border-brand: #b3dcf9;
+
+  /* Status Pills (WCAG AA/AAA) */
+  --ds-blue-bg: #d9eefc;   --ds-blue-fg: #0a5285;   --ds-blue-bd: #b3dcf9;
+  --ds-green-bg: #e5f6ea;  --ds-green-fg: #1e532e;  --ds-green-bd: #b0e3c0;
+  --ds-amber-bg: #fef3c7;  --ds-amber-fg: #92400e;  --ds-amber-bd: #fcd34d;
+  --ds-red-bg: #fde8e8;    --ds-red-fg: #8c0d0f;    --ds-red-bd: #f8b9ba;
+  --ds-gray-bg: #e1e5ed;   --ds-gray-fg: #30343b;   --ds-gray-bd: #c4c8cf;
+
+  /* Typography */
+  --ds-font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-mono: 'IBM Plex Mono', Consolas, monospace;
+
+  /* Geometry & Elevation */
+  --ds-r-sm: 8px;
+  --ds-r-md: 12px;
+  --ds-r-lg: 16px;
+  --ds-r-xl: 20px;
+  --ds-r-pill: 9999px;
+  --ds-shadow: 0 4px 24px rgba(89, 93, 176, 0.08);
+  --ds-shadow-lg: 0 12px 32px rgba(7, 58, 95, 0.18);
+  --ds-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--ds-focus);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ds-bg: #161616;
+  --ds-layer-1: #262626;
+  --ds-layer-2: #2d3138;
+  --ds-layer-3: #1e2733;
+  --ds-nav-bg: rgba(22, 22, 22, 0.94);
+
+  --ds-primary: #0e70b8;
+  --ds-primary-hover: #128fe8;
+  --ds-secondary-bg: #25374a;
+  --ds-secondary-text: #a6daff;
+  --ds-focus: #3faefd;
+
+  --ds-text: #f4f4f4;
+  --ds-text-brand: #a6daff;
+  --ds-text-muted: #a8a8a8;
+
+  --ds-border: #393939;
+  --ds-border-strong: #525252;
+  --ds-border-brand: #0e70b8;
+
+  --ds-blue-bg: #0a5285;   --ds-blue-fg: #d9eefc;   --ds-blue-bd: #128fe8;
+  --ds-green-bg: #1e532e;  --ds-green-fg: #e5f6ea;  --ds-green-bd: #3ba55c;
+  --ds-amber-bg: #78350f;  --ds-amber-fg: #fef3c7;  --ds-amber-bd: #f59e0b;
+  --ds-red-bg: #8c0d0f;    --ds-red-fg: #fde8e8;    --ds-red-bd: #ef575a;
+  --ds-gray-bg: #474c57;   --ds-gray-fg: #f4f4f4;   --ds-gray-bd: #6f6f6f;
+
+  --ds-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --ds-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+  --ds-ring: 0 0 0 2px #161616, 0 0 0 4px var(--ds-focus);
+}
+  </style>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--ds-font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ds-text);
+      background: var(--ds-bg);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .mono {
+      font-family: var(--ds-font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 54px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--ds-nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--ds-border);
+    }
+    .topbar-left, .topbar-right, .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-logo { height: 24px; width: auto; display: block; }
+    .brand-sep { width: 1px; height: 20px; background: var(--ds-border-strong); }
+    .brand-name { font-size: 14px; font-weight: 700; color: var(--ds-text-brand); white-space: nowrap; }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--ds-r-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ds-text-muted);
+      font-family: var(--ds-font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-tab:hover { background: var(--ds-layer-1); color: var(--ds-text); }
+    .nav-tab.active {
+      background: var(--ds-blue-bg);
+      color: var(--ds-blue-fg);
+      border-color: var(--ds-blue-bd);
+    }
+    .nav-count {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--ds-r-pill);
+      background: var(--ds-danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: var(--ds-r-md);
+      border: 1px solid transparent;
+      font-family: var(--ds-font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:focus-visible { outline: none; box-shadow: var(--ds-ring); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn--primary { background: var(--ds-primary); color: var(--ds-text-on-color); }
+    .btn--primary:hover:not(:disabled) { background: var(--ds-primary-hover); }
+    .btn--secondary { background: var(--ds-secondary-bg); color: var(--ds-secondary-text); border-color: var(--ds-border-brand); }
+    .btn--secondary:hover:not(:disabled) { filter: brightness(0.96); }
+    .btn--yellow { background: var(--ds-cta-yellow); color: #0f0f0f; border-color: rgba(15,15,15,0.12); }
+    .btn--yellow:hover:not(:disabled) { background: var(--ds-cta-yellow-hover); }
+    .btn--danger { background: var(--ds-danger); color: #ffffff; }
+    .btn--danger:hover:not(:disabled) { background: var(--ds-danger-hover); }
+    .btn--ghost { background: var(--ds-layer-1); color: var(--ds-text); border-color: var(--ds-border); }
+    .btn--ghost:hover:not(:disabled) { border-color: var(--ds-focus); }
+    .btn--icon { width: 32px; height: 32px; padding: 0; border-radius: var(--ds-r-sm); }
+
+    /* PILLS */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: var(--ds-r-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 18px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill--blue  { background: var(--ds-blue-bg);  color: var(--ds-blue-fg);  border-color: var(--ds-blue-bd); }
+    .pill--green { background: var(--ds-green-bg); color: var(--ds-green-fg); border-color: var(--ds-green-bd); }
+    .pill--amber { background: var(--ds-amber-bg); color: var(--ds-amber-fg); border-color: var(--ds-amber-bd); }
+    .pill--red   { background: var(--ds-red-bg);   color: var(--ds-red-fg);   border-color: var(--ds-red-bd); }
+    .pill--gray  { background: var(--ds-gray-bg);  color: var(--ds-gray-fg);  border-color: var(--ds-gray-bd); }
+
+    /* MAIN CONTAINER */
+    .main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 18px 40px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--ds-layer-2);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-r-lg);
+      padding: 14px 16px;
+      box-shadow: var(--ds-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s, transform 0.12s;
+    }
+    .kpi-card.clickable { cursor: pointer; }
+    .kpi-card.clickable:hover { border-color: var(--ds-focus); transform: translateY(-1px); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--ds-text-muted); }
+    .kpi-val { font-size: 22px; font-weight: 700; color: var(--ds-text-brand); letter-spacing: -0.02em; }
+
+    /* PANEL / TABLE */
+    .panel {
+      background: var(--ds-layer-2);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-r-xl);
+      box-shadow: var(--ds-shadow);
+      overflow: hidden;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--ds-layer-1);
+      border-bottom: 1px solid var(--ds-border);
+    }
+    .search-box { position: relative; flex: 1 1 220px; max-width: 300px; }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ds-text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+    .input, .select {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--ds-r-md);
+      border: 1px solid var(--ds-border);
+      background: var(--ds-layer-2);
+      color: var(--ds-text);
+      font-family: var(--ds-font-sans);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box .input { padding-left: 32px; }
+    .input:focus, .select:focus { border-color: var(--ds-focus); box-shadow: var(--ds-ring); }
+    .input.is-error { border-color: var(--ds-danger); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--ds-r-pill);
+      border: 1px solid var(--ds-border-strong);
+      background: var(--ds-layer-2);
+      color: var(--ds-text-muted);
+      font-family: var(--ds-font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--ds-primary); color: #fff; border-color: var(--ds-primary); }
+
+    .table-scroll { overflow-x: auto; }
+    table.crm-table { width: 100%; border-collapse: collapse; }
+    .crm-table th {
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ds-text-muted);
+      background: var(--ds-layer-1);
+      border-bottom: 1px solid var(--ds-border);
+      white-space: nowrap;
+    }
+    .crm-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--ds-border);
+      vertical-align: middle;
+    }
+    .crm-table tbody tr { cursor: pointer; transition: background 0.12s; }
+    .crm-table tbody tr:hover { background: var(--ds-layer-1); }
+    .crm-table tbody tr:last-child td { border-bottom: none; }
+
+    .cust-cell { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--ds-r-pill);
+      background: var(--ds-blue-bg);
+      color: var(--ds-blue-fg);
+      border: 1px solid var(--ds-blue-bd);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cust-name { font-weight: 700; color: var(--ds-text); }
+    .cust-sub { color: var(--ds-text-muted); font-size: 11.5px; }
+    .prod-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .prod-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--ds-layer-1);
+      border: 1px solid var(--ds-border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ds-text-brand);
+      white-space: nowrap;
+    }
+    .num-right { text-align: right; white-space: nowrap; }
+    .row-actions { display: flex; gap: 5px; justify-content: flex-end; }
+
+    /* ALERTS LIST */
+    .alert-list { display: flex; flex-direction: column; }
+    .alert-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--ds-border);
+    }
+    .alert-row:last-child { border-bottom: none; }
+    .alert-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .alert-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* SLIDE-OVER DRAWER */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(7, 58, 95, 0.36);
+      backdrop-filter: blur(3px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      background: var(--ds-layer-2);
+      border-left: 1px solid var(--ds-border-brand);
+      box-shadow: var(--ds-shadow-lg);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--ds-border);
+      background: var(--ds-layer-1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--ds-border);
+    }
+    .drawer-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 18px 0;
+      border-bottom: 1px solid var(--ds-border);
+    }
+    .d-tab {
+      padding: 7px 12px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--ds-text-muted);
+      font-family: var(--ds-font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .d-tab.active { color: var(--ds-primary); border-bottom-color: var(--ds-primary); }
+    [data-theme="dark"] .d-tab.active { color: var(--ds-text-brand); border-bottom-color: var(--ds-focus); }
+    .drawer-body { padding: 16px 18px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+    .mini-card {
+      padding: 12px 14px;
+      border-radius: var(--ds-r-md);
+      background: var(--ds-layer-1);
+      border: 1px solid var(--ds-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .note-item {
+      padding: 10px 12px;
+      border-radius: var(--ds-r-md);
+      background: var(--ds-layer-1);
+      border-left: 3px solid var(--ds-primary);
+    }
+    .zalo-box {
+      padding: 12px;
+      border-radius: var(--ds-r-md);
+      background: var(--ds-blue-bg);
+      border: 1px solid var(--ds-blue-bd);
+      color: var(--ds-blue-fg);
+      font-size: 12.5px;
+    }
+
+    /* DESIGN SYSTEM LEAN SHEET */
+    .ds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .ds-card {
+      background: var(--ds-layer-2);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-r-lg);
+      padding: 16px;
+      box-shadow: var(--ds-shadow);
+    }
+    .ds-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ds-card-title { font-size: 14px; font-weight: 700; color: var(--ds-text-brand); margin: 0; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .swatch {
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-r-sm);
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--ds-layer-2);
+    }
+    .swatch:hover { border-color: var(--ds-focus); }
+    .swatch-color { height: 34px; }
+    .swatch-info { padding: 5px 6px; font-size: 10.5px; line-height: 1.3; }
+    .swatch-label { font-weight: 700; color: var(--ds-text); }
+    .swatch-hex { font-family: var(--ds-font-mono); color: var(--ds-text-muted); font-size: 10px; }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(7, 58, 95, 0.42);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      background: var(--ds-layer-2);
+      border: 1px solid var(--ds-border-brand);
+      border-radius: var(--ds-r-xl);
+      padding: 18px;
+      box-shadow: var(--ds-shadow-lg);
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 11px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ds-text-muted); }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 15px;
+      border-radius: var(--ds-r-md);
+      background: #073a5f;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-left: 4px solid #ffee50;
+      box-shadow: var(--ds-shadow-lg);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* MODE SWITCHER (WEB / APP) */
+    .mode-switch {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: var(--ds-r-sm);
+      background: var(--ds-layer-1);
+      border: 1px solid var(--ds-border);
+      gap: 2px;
+    }
+    .mode-btn {
+      height: 28px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ds-text-muted);
+      font-family: var(--ds-font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: var(--ds-primary); color: #fff; }
+
+    /* MOBILE APP STAGE & PHONE FRAME */
+    body[data-mode="app"] .main { display: none; }
+    body[data-mode="app"] .nav-tabs { display: none; }
+    body[data-mode="web"] .app-stage { display: none; }
+
+    .app-stage {
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 36px;
+    }
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      height: min(736px, calc(100vh - 84px));
+      min-height: 580px;
+      background: var(--ds-bg);
+      border: 8px solid #161616;
+      border-radius: 40px;
+      box-shadow: var(--ds-shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    [data-theme="dark"] .phone-frame { border-color: #393939; }
+    .phone-status {
+      height: 30px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ds-text);
+      background: var(--ds-nav-bg);
+      flex-shrink: 0;
+    }
+    .phone-notch {
+      width: 78px;
+      height: 18px;
+      border-radius: 999px;
+      background: #161616;
+    }
+    .phone-header {
+      height: 48px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--ds-nav-bg);
+      border-bottom: 1px solid var(--ds-border);
+      flex-shrink: 0;
+    }
+    .phone-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .m-kpi-row {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .m-kpi {
+      background: var(--ds-layer-2);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-r-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .m-kpi.clickable { cursor: pointer; }
+    .m-kpi-lbl { font-size: 11px; font-weight: 600; color: var(--ds-text-muted); }
+    .m-kpi-num { font-size: 18px; font-weight: 700; color: var(--ds-text-brand); }
+    .m-chips {
+      flex-shrink: 0;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+    .m-chips .chip { flex-shrink: 0; }
+    .m-chips::-webkit-scrollbar { display: none; }
+    .m-card {
+      flex-shrink: 0;
+      background: var(--ds-layer-2);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-r-lg);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .m-card:hover { border-color: var(--ds-focus); }
+    .m-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .m-card-mid { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .m-card-bot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--ds-border);
+    }
+    .phone-bottom-nav {
+      height: 62px;
+      padding: 6px 8px 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--ds-nav-bg);
+      border-top: 1px solid var(--ds-border);
+      flex-shrink: 0;
+    }
+    .m-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: none;
+      border-radius: var(--ds-r-sm);
+      background: transparent;
+      color: var(--ds-text-muted);
+      font-family: var(--ds-font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .m-nav-btn.active { background: var(--ds-blue-bg); color: var(--ds-blue-fg); }
+    .m-nav-badge {
+      position: absolute;
+      top: 3px;
+      right: 18px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--ds-danger);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* IN-PHONE DETAIL SHEET */
+    .m-detail {
+      position: absolute;
+      inset: 30px 0 0 0;
+      z-index: 20;
+      background: var(--ds-bg);
+      display: none;
+      flex-direction: column;
+    }
+    .m-detail.open { display: flex; }
+    .m-detail-head {
+      height: 50px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--ds-layer-1);
+      border-bottom: 1px solid var(--ds-border);
+    }
+    .m-detail-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .app-stage { padding: 0; }
+      .phone-frame { max-width: 100%; height: calc(100vh - 54px); border: none; border-radius: 0; box-shadow: none; }
+      .phone-status { display: none; }
+      .m-detail { inset: 0; }
+    }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ds-grid { grid-template-columns: 1fr; }
+      .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brand-name, .brand-sep { display: none; }
+    }
+    @media (max-width: 560px) {
+      .topbar { padding: 0 10px; }
+      .nav-tab { padding: 0 9px; font-size: 12px; }
+      .main { padding: 12px 10px 32px; }
+    }
+  </style>
+</head>
+<body data-mode="app">
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <img id="appLogo" class="brand-logo" alt="IVB" />
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-name">RM CRM</span>
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button type="button" class="nav-tab active" data-view="customers">Khách hàng</button>
+        <button type="button" class="nav-tab" data-view="alerts">
+          Cảnh báo <span id="navAlertCount" class="nav-count">3</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="ds">Design System</button>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="mode-switch" role="group" aria-label="Chọn giao diện Web hoặc App">
+        <button type="button" class="mode-btn" data-set-mode="web">Web</button>
+        <button type="button" class="mode-btn active" data-set-mode="app">App</button>
+      </div>
+      <button id="maskToggleBtn" type="button" class="btn btn--ghost btn--icon" title="Ẩn/Hiện SĐT" aria-label="Ẩn hoặc hiện số điện thoại">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3C4.5 3 1.7 5.2.5 8c1.2 2.8 4 5 7.5 5s6.3-2.2 7.5-5C14.3 5.2 11.5 3 8 3zm0 8.3A3.3 3.3 0 118 4.7a3.3 3.3 0 010 6.6zm0-5.3a2 2 0 100 4 2 2 0 000-4z"/></svg>
+      </button>
+      <button id="themeToggleBtn" type="button" class="btn btn--ghost btn--icon" title="Sáng / Tối" aria-label="Chuyển giao diện Sáng Tối">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M6.2 1.4A6.8 6.8 0 1014.6 9.8 5.5 5.5 0 016.2 1.4z"/></svg>
+      </button>
+      <button id="openAddModalBtn" type="button" class="btn btn--yellow">+ KH</button>
+    </div>
+  </header>
+
+  <!-- MOBILE APP MODE -->
+  <section id="mobileAppStage" class="app-stage" aria-label="Bản ứng dụng di động RM CRM">
+    <div class="phone-frame">
+      <div class="phone-status" aria-hidden="true">
+        <span>9:41</span>
+        <span class="phone-notch"></span>
+        <span>5G · 98%</span>
+      </div>
+      <div class="phone-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <img id="mAppLogo" class="brand-logo" style="height:20px;" alt="IVB" />
+          <strong style="font-size:13.5px; color:var(--ds-text-brand);">RM App</strong>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="mMaskBtn" type="button" class="btn btn--ghost btn--icon" style="width:30px; height:30px;" title="Ẩn/Hiện SĐT" aria-label="Ẩn hoặc hiện số điện thoại">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 3C4.5 3 1.7 5.2.5 8c1.2 2.8 4 5 7.5 5s6.3-2.2 7.5-5C14.3 5.2 11.5 3 8 3zm0 8.3A3.3 3.3 0 118 4.7a3.3 3.3 0 010 6.6zm0-5.3a2 2 0 100 4 2 2 0 000-4z"/></svg>
+          </button>
+          <button id="mThemeBtn" type="button" class="btn btn--ghost btn--icon" style="width:30px; height:30px;" title="Sáng / Tối" aria-label="Đổi giao diện Sáng Tối">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M6.2 1.4A6.8 6.8 0 1014.6 9.8 5.5 5.5 0 016.2 1.4z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mPhoneBody" class="phone-body"></div>
+
+      <nav class="phone-bottom-nav" aria-label="Thanh điều hướng App">
+        <button type="button" class="m-nav-btn active" data-mtab="customers">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M8 8a3 3 0 100-6 3 3 0 000 6zm-5 6a5 5 0 0110 0H3z"/></svg>
+          <span>Khách</span>
+        </button>
+        <button type="button" class="m-nav-btn" data-mtab="alerts">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5a4.5 4.5 0 00-4.5 4.5v2.7L2 10.8v.7h12v-.7l-1.5-2.1V6A4.5 4.5 0 008 1.5zM6.5 13a1.5 1.5 0 003 0h-3z"/></svg>
+          <span>Cảnh báo</span>
+          <span id="mAlertBadge" class="m-nav-badge">3</span>
+        </button>
+        <button type="button" class="m-nav-btn" data-mtab="add">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a6 6 0 100 12A6 6 0 008 2zm.75 3.25v2h2v1.5h-2v2h-1.5v-2h-2v-1.5h2v-2h1.5z"/></svg>
+          <span>Thêm KH</span>
+        </button>
+        <button type="button" class="m-nav-btn" data-mtab="ds">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2V2zm7 0h5v5H9V2zM2 9h5v5H2V9zm7 0h5v5H9V9z"/></svg>
+          <span>DS Kit</span>
+        </button>
+      </nav>
+
+      <!-- IN-PHONE DETAIL SHEET -->
+      <div id="mDetailSheet" class="m-detail" aria-label="Chi tiết khách hàng trên App">
+        <div class="m-detail-head">
+          <button id="mDetailBack" type="button" class="btn btn--ghost" style="height:30px; padding:0 10px;">← Quay lại</button>
+          <strong id="mDetailTitle" style="font-size:13.5px; color:var(--ds-text-brand); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></strong>
+          <span id="mDetailTier" class="pill pill--blue"></span>
+        </div>
+        <div id="mDetailBody" class="m-detail-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <!-- VIEW 1: CUSTOMERS CRM -->
+    <section id="view-customers" class="view active">
+      <div class="kpi-grid">
+        <div class="kpi-card clickable" data-kpi-filter="all">
+          <div class="kpi-top">
+            <span class="kpi-label">Khách hàng</span>
+            <span class="pill pill--blue">Danh mục</span>
+          </div>
+          <div id="kpiTotal" class="kpi-val mono">8</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Tổng dư nợ</span>
+            <span class="pill pill--green">+6.2%</span>
+          </div>
+          <div id="kpiLoan" class="kpi-val mono">18.4 tỷ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Tổng huy động</span>
+            <span class="pill pill--blue">CASA 34%</span>
+          </div>
+          <div id="kpiDeposit" class="kpi-val mono">12.6 tỷ</div>
+        </div>
+        <div class="kpi-card clickable" data-kpi-filter="urgent">
+          <div class="kpi-top">
+            <span class="kpi-label">Cần xử lý</span>
+            <span class="pill pill--red">T-3 / BH</span>
+          </div>
+          <div id="kpiUrgent" class="kpi-val mono">3</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M15 14.3L10.7 10c1.9-2.3 1.6-5.8-.7-7.7S4.2.7 2.3 3 .7 8.8 3 10.7c2 1.7 5 1.7 7 0l4.3 4.3.7-.7zM2 6.5C2 4 4 2 6.5 2S11 4 11 6.5 9 11 6.5 11 2 9 2 6.5z"/></svg>
+            </span>
+            <input id="searchInput" class="input" type="search" placeholder="CIF, tên, SĐT..." aria-label="Tìm khách hàng" />
+          </div>
+          <div class="chips" id="filterChips">
+            <button type="button" class="chip active" data-filter="all">Tất cả</button>
+            <button type="button" class="chip" data-filter="VIP">VIP</button>
+            <button type="button" class="chip" data-filter="urgent">Cần xử lý</button>
+            <button type="button" class="chip" data-filter="pending">Hồ sơ mới</button>
+            <button id="sortLoanBtn" type="button" class="btn btn--ghost" style="height:30px; font-size:12px;">Dư nợ ↓</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th>Khách hàng</th>
+                <th>Hạng</th>
+                <th>Sản phẩm</th>
+                <th class="num-right">Dư nợ</th>
+                <th class="num-right">Huy động</th>
+                <th>Cảnh báo</th>
+                <th class="num-right">Nhanh</th>
+              </tr>
+            </thead>
+            <tbody id="customerTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ALERTS QUEUE -->
+    <section id="view-alerts" class="view">
+      <div class="panel">
+        <div class="toolbar">
+          <strong style="font-size:14px; color:var(--ds-text-brand);">Hàng đợi T-3 / Bảo hiểm / Giấy đi đường</strong>
+          <button id="resetAlertsBtn" type="button" class="btn btn--secondary" style="height:30px;">Khôi phục mẫu</button>
+        </div>
+        <div id="alertList" class="alert-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LEAN DESIGN SYSTEM -->
+    <section id="view-ds" class="view">
+      <div class="ds-grid">
+        <div class="ds-card">
+          <div class="ds-card-head">
+            <h2 class="ds-card-title">1. Màu cốt lõi (10 tokens)</h2>
+            <div style="display:flex; gap:6px;">
+              <button id="copyCssBtn" type="button" class="btn btn--secondary" style="height:28px; font-size:11.5px;">Copy CSS</button>
+              <button id="downloadJsonBtn" type="button" class="btn btn--ghost" style="height:28px; font-size:11.5px;">JSON</button>
+            </div>
+          </div>
+          <div id="dsSwatchGrid" class="swatch-grid"></div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card-head">
+            <h2 class="ds-card-title">2. Chữ &amp; Bo góc (4 bậc)</h2>
+            <span class="pill pill--blue">Manrope + Mono</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="mini-card"><span style="font-size:22px; font-weight:700; color:var(--ds-text-brand);">18.4 tỷ</span><span class="mono" style="color:var(--ds-text-muted);">KPI · 22px Bold</span></div>
+            <div class="mini-card"><span style="font-size:14px; font-weight:700;">Nguyễn Minh Khoa</span><span class="mono" style="color:var(--ds-text-muted);">Heading · 14px Bold</span></div>
+            <div class="mini-card"><span style="font-size:13px;">Vay ô tô · Đang hoạt động</span><span class="mono" style="color:var(--ds-text-muted);">Body · 13px Regular</span></div>
+            <div class="mini-card"><span class="mono">CIF-2026-00101 · 2026-12-23</span><span class="mono" style="color:var(--ds-text-muted);">Code · 12px Mono</span></div>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card-head">
+            <h2 class="ds-card-title">3. Nút &amp; Nhãn trạng thái</h2>
+            <span class="pill pill--green">WCAG AA</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <button type="button" class="btn btn--primary" data-ds-ping="Primary CTA">Lưu</button>
+            <button type="button" class="btn btn--secondary" data-ds-ping="Secondary">Zalo</button>
+            <button type="button" class="btn btn--yellow" data-ds-ping="Quick CTA">+ KH</button>
+            <button type="button" class="btn btn--danger" data-ds-ping="Danger">Từ chối</button>
+            <button type="button" class="btn btn--ghost" disabled>Khóa</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:7px;">
+            <span class="pill pill--red">T-3 Trả nợ</span>
+            <span class="pill pill--amber">BH T-7</span>
+            <span class="pill pill--blue">Chờ duyệt</span>
+            <span class="pill pill--green">Ổn định</span>
+            <span class="pill pill--gray">Đã xử lý</span>
+          </div>
+        </div>
+
+        <div class="ds-card">
+          <div class="ds-card-head">
+            <h2 class="ds-card-title">4. Quy tắc Tinh gọn</h2>
+            <span class="pill pill--gray">Ít chữ</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="mini-card"><strong>Nhãn tối đa 2–3 từ</strong><span class="pill pill--green">Không mô tả dài</span></div>
+            <div class="mini-card"><strong>Số &amp; CIF dùng Mono</strong><span class="pill pill--blue">Căn phải</span></div>
+            <div class="mini-card"><strong>Mặc định che SĐT</strong><span class="pill pill--amber">Bảo mật RM</span></div>
+            <div class="mini-card"><strong>Chi tiết mở Drawer</strong><span class="pill pill--gray">1 chạm</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CUSTOMER 360 DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-label="Chi tiết khách hàng">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong id="dName" style="font-size:16px; color:var(--ds-text-brand);"></strong>
+            <span id="dTier" class="pill pill--blue"></span>
+          </div>
+          <div id="dMeta" class="mono" style="color:var(--ds-text-muted); margin-top:4px;"></div>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="btn btn--ghost btn--icon" aria-label="Đóng">×</button>
+      </div>
+
+      <div class="drawer-actions">
+        <button id="dCallBtn" type="button" class="btn btn--primary">Gọi</button>
+        <button id="dZaloBtn" type="button" class="btn btn--secondary">Zalo</button>
+        <button id="dDoneBtn" type="button" class="btn btn--ghost">Đã xử lý</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <button type="button" class="d-tab active" data-dtab="products">Sản phẩm</button>
+        <button type="button" class="d-tab" data-dtab="schedule">Lịch nợ</button>
+        <button type="button" class="d-tab" data-dtab="notes">Ghi chú</button>
+      </div>
+
+      <div id="drawerBody" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- ADD CUSTOMER MODAL -->
+  <div id="addModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <strong id="addModalTitle" style="font-size:15px; color:var(--ds-text-brand);">Thêm khách hàng</strong>
+        <button id="closeAddModalBtn" type="button" class="btn btn--ghost btn--icon" aria-label="Đóng">×</button>
+      </div>
+      <form id="addCustomerForm">
+        <div class="field">
+          <label for="newCustName">Họ tên *</label>
+          <input id="newCustName" class="input" type="text" required placeholder="Trần Bảo Ngọc" />
+        </div>
+        <div class="field">
+          <label for="newCustPhone">Số điện thoại *</label>
+          <input id="newCustPhone" class="input mono" type="tel" required placeholder="0908123456" />
+        </div>
+        <div class="field">
+          <label for="newCustTier">Phân hạng</label>
+          <select id="newCustTier" class="select">
+            <option value="VIP">VIP</option>
+            <option value="Ưu tiên" selected>Ưu tiên</option>
+            <option value="Phổ thông">Phổ thông</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="newCustProd">Sản phẩm chính</label>
+          <select id="newCustProd" class="select">
+            <option value="Vay ô tô">Vay ô tô</option>
+            <option value="Vay mua nhà">Vay mua nhà</option>
+            <option value="Tiết kiệm">Tiết kiệm</option>
+            <option value="Thẻ tín dụng">Thẻ tín dụng</option>
+          </select>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button id="cancelAddBtn" type="button" class="btn btn--ghost">Hủy</button>
+          <button type="submit" class="btn btn--primary">Tạo CIF</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const LOGO_LIGHT = "data:image/png;base64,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";
+      const LOGO_DARK = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAAA6CAYAAABVsbwnAAAFWklEQVR42u1c0ZGjOBB965oAuAy4CM4TwdoRrDcCeyKwJ4KxI1g7gmEiGDYCcARmIzAXgbUR6D6mqdNxCFoICTylV0UNtSvJoEd3v+7G/iKlRMAksQCwAvAXgDmAEsDbl0DYpBAB2ALY0Xkd4iHs0WSsaUsW1QYRLGxcxAD2ANaMsQLAchb2bDTsAFyYZJUAlgCK4BLHsapXcoMcqzoBONI5AmF+sabNjzrGnWlcWv+PQJg/vFC86iJqDyDXDQgxbBpknSlGrRSXmdHf/1qjlDIcbo8XqUcupVxIKSMad2sYs1LXCy5xHMsqATwBKCj/etclyjQmuESPOVYdJwCPVG660hgdWUsiN4gOD2gi65mU33uHrD8D2NTJChbmttS0rlnLI51fWsiqxMeiiaxgYe6waXBt31qUYqecDxbmFl+V8+8tZKlyHvQ3CoTBe4skpvMDiYt9g6D4TgR9JfGRUWzbtS0eXKIbwirpnhAZKlKS9NvGxJhqhoEw/zg0WNaBCMvI8uooiGQtQj/MDa4Um641sgQl05GG4GOwsHFwqnWPDwAkgB8NYxPKzwRn4QclK4/Ba6SVtWyeMy/HsBWEmHmNseXnQFmrNJibkLVUMUs0kKVNjlvRUZyULcVIk3mvHgqpFdIe18dFJqXcSSljxrWmNGdRW+NGayyklEc6Iu4eoMdFVxtyMZy3sCQr0lSz69jQ+Jt0ix8dG53Qg5opc65SyrmU8r2tIt92zCxk6x+G81aWrnDF6NQKxf1G8PNOhs7tFgB+KmWoguT8e20vyqbOclviLNBfCcGwPR5Ztiq6kCoxQQBeKvKZhrSklpM9E1lxQ6UDJoQ9AfgF4G/DmzSdF9VqbDAspsbM3KfCsud99X2ppsnaY2Wv1J5XZ5GXm4fFDMs5a6rNR8re21Dg36o1DFXXuud1ce9L0MYKRYnOqQ7IwbJBDW+o9BQr1/ZM+/C/5iRXJapHzAi2eYsocCE+Yua6G8s1ri1zr0wF2TR3o6y/UkTIpY/4GrL4K5j51ksPd8jJDxNHLq8ky+vCXDNX0PFMudiiwX0bxbCh62ccAqKBxcYBblEYqOemf38jsmJy3Y8mytAlYTnTynYGUj4eyLJtvUdfpEocPdEDW/RdzEU/7CdjzBbmnVuOlJ8iKhGTGDyoXglLGE9kxIhNMVOhHeDnHQ0bt1kA+E1KNZ4aYYJ8tm1s2jPWOHuwLl2ehYYKvQ5HZa2LTQHBVXslZbi9SnwIxnsRbdbsypKqPIxToSk74qggd1hQXO4fEwfMw+pHxlhrr5m7scibbHK5vlj5evV75riJ11d8rD332GxTmdTXh7kkLO8pPmJmkD9gGgrQq0KdOb6ZUw/xsWemDuVE3pB61bT+744wVR11Bfr5yGIDA/TGXn180IMHl5EzXNyGbnrDyFNKRzGjqvfFivXMmQ9QdQ+/mA8ppqgSq2PBWPNG1f7Msirvolof0TsYN4P7uEuVaCo+9kyxkY8gLI746HcNUcGZdAwbQuLXY9dYYqNg3se3z0DYcaA2/RvGRdGzL3Z3hAlmFd+m/DMVwqLPQNgQUvwwoW+muOqdTYqw3MJCSp/lH0t39/uzEAYLt5h7es+wy7peBnKbd0NY0nPjDxP4CYeM2XxM77nSoWtubg3mnD1J+aihHxaRTF9MRRiN8f2wxJCwBP5cXmb5MC5x58VfnY/PDZ7YBPeBJx+eYDZi0+8eEmUTstLP0F6xVX1Tt64SHy+FJmP1wwRjI6/wU19MBnQxYsC0QCjfPvnTtYwH41cEYui7viWGqwsCHz2wlSbO7QfOvRYtvwevu1eV7JKuqxjTpP8BKh3rhq02wl4AAAAASUVORK5CYII=";
+
+      const INITIAL_CUSTOMERS = [
+        {
+          id: 'CIF-2026-00101', name: 'Nguyễn Minh Khoa', phone: '0908412910', tier: 'VIP',
+          products: ['Vay ô tô', 'Thẻ TD'], loan: 1.85, deposit: 0.62,
+          alert: { type: 'T-3 Trả nợ', tone: 'red', due: '2026-12-23', amount: '24.8 tr', resolved: false },
+          details: [
+            { name: 'Vay ô tô Mazda CX-5', val: '1.85 tỷ', sub: 'Lãi 8.2% · Kỳ 23/12' },
+            { name: 'Thẻ tín dụng Platinum', val: '120 tr', sub: 'Đã dùng 38 tr' }
+          ],
+          schedule: [
+            { date: '2026-12-23', total: '24.8 tr', status: 'T-3' },
+            { date: '2027-01-23', total: '24.6 tr', status: 'Sắp tới' }
+          ],
+          notes: [{ time: '19/12 15:20', text: 'Khách hẹn chuyển khoản đủ trước 22/12.' }]
+        },
+        {
+          id: 'CIF-2026-00102', name: 'Trần Thị Thu Hà', phone: '0913778204', tier: 'VIP',
+          products: ['Tiết kiệm', 'Vay nhà'], loan: 4.20, deposit: 5.40,
+          alert: { type: 'Ổn định', tone: 'green', due: '2027-01-10', amount: '41.2 tr', resolved: true },
+          details: [
+            { name: 'Tiết kiệm 12T', val: '5.40 tỷ', sub: 'Đáo hạn 18/03/2027' },
+            { name: 'Vay mua nhà', val: '4.20 tỷ', sub: 'Lãi 7.9% · Đúng hạn' }
+          ],
+          schedule: [{ date: '2027-01-10', total: '41.2 tr', status: 'Sắp tới' }],
+          notes: [{ time: '15/12 10:05', text: 'Quan tâm gói tái tục tiết kiệm Q1.' }]
+        },
+        {
+          id: 'CIF-2026-00103', name: 'Lê Hoàng Nam', phone: '0987654321', tier: 'Ưu tiên',
+          products: ['Vay ô tô', 'CASA'], loan: 0.92, deposit: 0.35,
+          alert: { type: 'BH Xe T-7', tone: 'amber', due: '2026-12-27', amount: '11.5 tr', resolved: false },
+          details: [
+            { name: 'Vay ô tô Honda CR-V', val: '0.92 tỷ', sub: 'BH vật chất hết 27/12' },
+            { name: 'Tài khoản thanh toán', val: '350 tr', sub: 'Số đẹp IVB' }
+          ],
+          schedule: [{ date: '2026-12-28', total: '14.2 tr', status: 'Sắp tới' }],
+          notes: [{ time: '18/12 09:40', text: 'Đã gửi báo giá tái tục bảo hiểm vật chất.' }]
+        },
+        {
+          id: 'CIF-2026-00104', name: 'Phạm Quốc Bảo', phone: '0903991822', tier: 'VIP',
+          products: ['Vay nhà', 'Tiết kiệm', 'Thẻ TD'], loan: 6.50, deposit: 3.10,
+          alert: { type: 'Giấy đi đường', tone: 'amber', due: '2026-12-29', amount: '6 tháng', resolved: false },
+          details: [
+            { name: 'Vay mua nhà', val: '6.50 tỷ', sub: 'Tài sản đảm bảo Q7' },
+            { name: 'Tiết kiệm online', val: '3.10 tỷ', sub: 'Kỳ hạn 6 tháng' }
+          ],
+          schedule: [{ date: '2027-01-05', total: '58.0 tr', status: 'Sắp tới' }],
+          notes: [{ time: '17/12 14:15', text: 'Cần cấp lại giấy biên nhận thế chấp xe.' }]
+        },
+        {
+          id: 'CIF-2026-00105', name: 'Võ Thị Mỹ Linh', phone: '0938112098', tier: 'Ưu tiên',
+          products: ['Tiết kiệm'], loan: 0, deposit: 1.80,
+          alert: { type: 'Chờ duyệt', tone: 'blue', due: '2026-12-21', amount: 'Hồ sơ CIF', resolved: true },
+          details: [{ name: 'Tiết kiệm tích lũy', val: '1.80 tỷ', sub: 'Đang chờ duyệt nâng hạn mức' }],
+          schedule: [],
+          notes: [{ time: '20/12 08:50', text: 'Đã bổ sung CCCD gắn chip.' }]
+        },
+        {
+          id: 'CIF-2026-00106', name: 'Đặng Văn Tùng', phone: '0977234119', tier: 'Phổ thông',
+          products: ['Vay ô tô'], loan: 0.78, deposit: 0.12,
+          alert: { type: 'Ổn định', tone: 'green', due: '2027-01-15', amount: '12.1 tr', resolved: true },
+          details: [{ name: 'Vay ô tô Toyota Cross', val: '0.78 tỷ', sub: 'Thanh toán tự động' }],
+          schedule: [{ date: '2027-01-15', total: '12.1 tr', status: 'Sắp tới' }],
+          notes: []
+        },
+        {
+          id: 'CIF-2026-00107', name: 'Bùi Thanh Hằng', phone: '0909556712', tier: 'VIP',
+          products: ['Vay nhà', 'Thẻ TD'], loan: 4.15, deposit: 0.95,
+          alert: { type: 'Ổn định', tone: 'green', due: '2027-01-12', amount: '39.4 tr', resolved: true },
+          details: [
+            { name: 'Vay mua nhà', val: '4.15 tỷ', sub: 'Lãi suất ưu đãi 12T' },
+            { name: 'Thẻ tín dụng Visa', val: '200 tr', sub: 'Đã dùng 45 tr' }
+          ],
+          schedule: [{ date: '2027-01-12', total: '39.4 tr', status: 'Sắp tới' }],
+          notes: []
+        },
+        {
+          id: 'CIF-2026-00108', name: 'Huỳnh Anh Tuấn', phone: '0918445309', tier: 'Phổ thông',
+          products: ['CASA', 'Thẻ TD'], loan: 0, deposit: 0.26,
+          alert: { type: 'Chờ duyệt', tone: 'blue', due: '2026-12-22', amount: 'Mở thẻ', resolved: true },
+          details: [{ name: 'Tài khoản thanh toán', val: '260 tr', sub: 'Hồ sơ thẻ TD chờ duyệt' }],
+          schedule: [],
+          notes: []
+        }
+      ];
+
+      let customers = JSON.parse(JSON.stringify(INITIAL_CUSTOMERS));
+      let activeFilter = 'all';
+      let sortDesc = true;
+      let maskPii = true;
+      let activeCustomerId = null;
+      let activeDrawerTab = 'products';
+      let nextSeq = 109;
+
+      const root = document.documentElement;
+      const appLogo = document.getElementById('appLogo');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      appLogo.src = LOGO_LIGHT;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('Không thể sao chép'); }
+        document.body.removeChild(ta);
+      }
+
+      function stripVi(s) {
+        return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+      }
+
+      function formatPhone(p) {
+        if (!maskPii) return p;
+        return p.slice(0, 4) + ' ••• ' + p.slice(-3);
+      }
+
+      function initials(name) {
+        const parts = name.trim().split(/\s+/);
+        return (parts[0][0] + (parts[parts.length - 1][0] || '')).toUpperCase();
+      }
+
+      function formatMoney(bn) {
+        if (!bn || bn === 0) return '—';
+        if (bn >= 1) return bn.toFixed(2).replace(/\.00$/, '') + ' tỷ';
+        return Math.round(bn * 1000) + ' tr';
+      }
+
+      function isUrgent(c) {
+        return !c.alert.resolved && (c.alert.tone === 'red' || c.alert.tone === 'amber');
+      }
+
+      function buildZaloTemplate(c) {
+        if (c.alert.type.includes('T-3')) {
+          return 'Chào anh/chị ' + c.name + ', kỳ trả nợ ' + c.alert.amount + ' tại IVB đến hạn ngày ' + c.alert.due + '. Anh/chị chuẩn bị số dư giúp em nhé!';
+        }
+        if (c.alert.type.includes('BH')) {
+          return 'Chào anh/chị ' + c.name + ', bảo hiểm xe thế chấp tại IVB sắp hết hạn (' + c.alert.due + '). Em hỗ trợ gia hạn nhanh ạ.';
+        }
+        return 'Chào anh/chị ' + c.name + ', em là RM IVB liên hệ hỗ trợ hồ sơ ' + c.id + ' (' + c.alert.type + ').';
+      }
+
+      function updateKpis() {
+        const totalLoan = customers.reduce((s, c) => s + c.loan, 0);
+        const totalDep = customers.reduce((s, c) => s + c.deposit, 0);
+        const urgentCnt = customers.filter(isUrgent).length;
+        document.getElementById('kpiTotal').textContent = String(customers.length);
+        document.getElementById('kpiLoan').textContent = totalLoan.toFixed(1) + ' tỷ';
+        document.getElementById('kpiDeposit').textContent = totalDep.toFixed(1) + ' tỷ';
+        document.getElementById('kpiUrgent').textContent = String(urgentCnt);
+        const navCount = document.getElementById('navAlertCount');
+        navCount.textContent = String(urgentCnt);
+        navCount.style.display = urgentCnt > 0 ? 'inline-flex' : 'none';
+      }
+
+      function renderTable() {
+        updateKpis();
+        const q = stripVi(document.getElementById('searchInput').value.trim());
+        const list = customers
+          .filter((c) => {
+            if (activeFilter === 'VIP') return c.tier === 'VIP';
+            if (activeFilter === 'urgent') return isUrgent(c);
+            if (activeFilter === 'pending') return c.alert.type === 'Chờ duyệt';
+            return true;
+          })
+          .filter((c) => !q || stripVi(c.name + ' ' + c.id + ' ' + c.phone + ' ' + c.products.join(' ')).includes(q))
+          .sort((a, b) => sortDesc ? (b.loan - a.loan) : (a.loan - b.loan));
+
+        const tbody = document.getElementById('customerTbody');
+        if (list.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--ds-text-muted);">Không có kết quả</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = list.map((c) => {
+          const tierTone = c.tier === 'VIP' ? 'blue' : (c.tier === 'Ưu tiên' ? 'green' : 'gray');
+          const alertLabel = c.alert.resolved && (c.alert.tone === 'red' || c.alert.tone === 'amber') ? 'Đã xử lý' : c.alert.type;
+          const alertTone = c.alert.resolved && (c.alert.tone === 'red' || c.alert.tone === 'amber') ? 'gray' : c.alert.tone;
+          return '<tr data-open-id="' + c.id + '">' +
+            '<td><div class="cust-cell">' +
+              '<span class="avatar">' + initials(c.name) + '</span>' +
+              '<div><div class="cust-name">' + c.name + '</div><div class="cust-sub mono">' + c.id + ' · ' + formatPhone(c.phone) + '</div></div>' +
+            '</div></td>' +
+            '<td><span class="pill pill--' + tierTone + '">' + c.tier + '</span></td>' +
+            '<td><div class="prod-tags">' + c.products.map((p) => '<span class="prod-tag">' + p + '</span>').join('') + '</div></td>' +
+            '<td class="num-right mono" style="font-weight:600;">' + formatMoney(c.loan) + '</td>' +
+            '<td class="num-right mono">' + formatMoney(c.deposit) + '</td>' +
+            '<td><span class="pill pill--' + alertTone + '">' + alertLabel + '</span></td>' +
+            '<td class="num-right"><div class="row-actions">' +
+              '<button type="button" class="btn btn--ghost btn--icon" data-quick-call="' + c.id + '" title="Gọi" aria-label="Gọi ' + c.name + '">☎</button>' +
+              '<button type="button" class="btn btn--secondary btn--icon" data-quick-zalo="' + c.id + '" title="Copy Zalo" aria-label="Copy tin Zalo ' + c.name + '">Z</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderAlerts() {
+        const urgentList = customers.filter((c) => c.alert.tone === 'red' || c.alert.tone === 'amber');
+        const el = document.getElementById('alertList');
+        el.innerHTML = urgentList.map((c) => {
+          const done = c.alert.resolved;
+          return '<div class="alert-row">' +
+            '<div class="alert-left">' +
+              '<span class="pill pill--' + (done ? 'gray' : c.alert.tone) + '">' + (done ? 'Đã xử lý' : c.alert.type) + '</span>' +
+              '<div>' +
+                '<strong>' + c.name + '</strong> <span class="mono" style="color:var(--ds-text-muted);">' + c.id + '</span>' +
+                '<div class="alert-meta mono" style="color:var(--ds-text-muted); margin-top:2px;">Hạn ' + c.alert.due + ' · ' + c.alert.amount + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px;">' +
+              '<button type="button" class="btn btn--secondary" data-alert-zalo="' + c.id + '">Copy Zalo</button>' +
+              '<button type="button" class="btn btn--primary" data-alert-done="' + c.id + '"' + (done ? ' disabled' : '') + '>' + (done ? 'Xong' : 'Hoàn tất') + '</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function openDrawer(id) {
+        activeCustomerId = id;
+        const c = customers.find((x) => x.id === id);
+        if (!c) return;
+        document.getElementById('dName').textContent = c.name;
+        document.getElementById('dTier').textContent = c.tier;
+        document.getElementById('dMeta').textContent = c.id + ' · ' + formatPhone(c.phone);
+        document.getElementById('dDoneBtn').disabled = c.alert.resolved;
+        document.getElementById('drawerBackdrop').classList.add('open');
+        renderDrawerBody();
+      }
+
+      function renderDrawerBody() {
+        const c = customers.find((x) => x.id === activeCustomerId);
+        if (!c) return;
+        const body = document.getElementById('drawerBody');
+        if (activeDrawerTab === 'products') {
+          body.innerHTML =
+            '<div class="zalo-box">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong>Mẫu Zalo 1 chạm</strong><button type="button" class="btn btn--primary" style="height:26px; font-size:11.5px;" id="copyDrawerZalo">Copy</button></div>' +
+              '<div>' + buildZaloTemplate(c) + '</div>' +
+            '</div>' +
+            c.details.map((d) =>
+              '<div class="mini-card"><div><strong>' + d.name + '</strong><div style="font-size:11.5px; color:var(--ds-text-muted);">' + d.sub + '</div></div><strong class="mono" style="color:var(--ds-text-brand);">' + d.val + '</strong></div>'
+            ).join('');
+          const zBtn = document.getElementById('copyDrawerZalo');
+          if (zBtn) zBtn.addEventListener('click', () => copyText(buildZaloTemplate(c), 'Đã copy mẫu Zalo!'));
+        } else if (activeDrawerTab === 'schedule') {
+          body.innerHTML = c.schedule.length
+            ? c.schedule.map((s) =>
+                '<div class="mini-card"><span class="mono">' + s.date + '</span><strong class="mono">' + s.total + '</strong><span class="pill pill--' + (s.status === 'T-3' ? 'red' : 'blue') + '">' + s.status + '</span></div>'
+              ).join('')
+            : '<div class="mini-card" style="color:var(--ds-text-muted);">Không có lịch trả nợ</div>';
+        } else {
+          body.innerHTML =
+            '<form id="quickNoteForm" style="display:flex; gap:6px;">' +
+              '<input id="quickNoteInput" class="input" type="text" placeholder="Ghi chú nhanh sau cuộc gọi..." required />' +
+              '<button type="submit" class="btn btn--primary">Lưu</button>' +
+            '</form>' +
+            (c.notes.length
+              ? c.notes.map((n) => '<div class="note-item"><div class="mono" style="color:var(--ds-text-muted); font-size:11px;">' + n.time + '</div><div>' + n.text + '</div></div>').join('')
+              : '<div class="mini-card" style="color:var(--ds-text-muted);">Chưa có ghi chú</div>');
+          const nf = document.getElementById('quickNoteForm');
+          nf.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('quickNoteInput').value.trim();
+            if (!val) return;
+            c.notes.unshift({ time: 'Vừa xong', text: val });
+            renderDrawerBody();
+            showToast('Đã lưu ghi chú');
+          });
+        }
+      }
+
+      /* DESIGN SYSTEM SWATCHES */
+      const DS_SWATCHES = [
+        { name: 'Canvas', token: '--ds-bg', hex: '#fcfdff' },
+        { name: 'Layer 1', token: '--ds-layer-1', hex: '#f1f8fe' },
+        { name: 'Primary', token: '--ds-primary', hex: '#0e70b8' },
+        { name: 'Heading', token: '--ds-text-brand', hex: '#073a5f' },
+        { name: 'CTA Vàng', token: '--ds-cta-yellow', hex: '#ffee50' },
+        { name: 'Focus', token: '--ds-focus', hex: '#0d98fd' },
+        { name: 'Thành công', token: '--ds-green-fg', hex: '#1e532e' },
+        { name: 'Cảnh báo', token: '--ds-amber-fg', hex: '#92400e' },
+        { name: 'Khẩn cấp', token: '--ds-danger', hex: '#da1e28' },
+        { name: 'Dark g100', token: '--ds-bg[dark]', hex: '#161616' }
+      ];
+      const dsSwatchGrid = document.getElementById('dsSwatchGrid');
+      dsSwatchGrid.innerHTML = DS_SWATCHES.map((s) =>
+        '<div class="swatch" data-copy-hex="' + s.hex + '" title="Copy ' + s.hex + '">' +
+          '<div class="swatch-color" style="background:' + s.hex + ';"></div>' +
+          '<div class="swatch-info"><div class="swatch-label">' + s.name + '</div><div class="swatch-hex">' + s.hex + '</div></div>' +
+        '</div>'
+      ).join('');
+
+      /* EVENTS */
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.nav-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          const v = tab.getAttribute('data-view');
+          document.querySelectorAll('.view').forEach((sec) => sec.classList.toggle('active', sec.id === 'view-' + v));
+          if (v === 'alerts') renderAlerts();
+        });
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        appLogo.src = next === 'dark' ? LOGO_DARK : LOGO_LIGHT;
+        showToast(next === 'dark' ? 'Giao diện Tối (g100)' : 'Giao diện Sáng (Sunlit Sky)');
+      });
+
+      document.getElementById('maskToggleBtn').addEventListener('click', () => {
+        maskPii = !maskPii;
+        renderTable();
+        if (activeCustomerId) openDrawer(activeCustomerId);
+        showToast(maskPii ? 'Đã che SĐT' : 'Đang hiện SĐT');
+      });
+
+      document.getElementById('searchInput').addEventListener('input', renderTable);
+
+      function setFilter(f) {
+        activeFilter = f;
+        document.querySelectorAll('#filterChips .chip').forEach((b) => b.classList.toggle('active', b.getAttribute('data-filter') === f));
+        renderTable();
+      }
+      document.querySelectorAll('#filterChips .chip').forEach((b) => b.addEventListener('click', () => setFilter(b.getAttribute('data-filter'))));
+      document.querySelectorAll('[data-kpi-filter]').forEach((k) => k.addEventListener('click', () => setFilter(k.getAttribute('data-kpi-filter'))));
+
+      document.getElementById('sortLoanBtn').addEventListener('click', (e) => {
+        sortDesc = !sortDesc;
+        e.currentTarget.textContent = sortDesc ? 'Dư nợ ↓' : 'Dư nợ ↑';
+        renderTable();
+      });
+
+      document.getElementById('customerTbody').addEventListener('click', (e) => {
+        const callBtn = e.target.closest('[data-quick-call]');
+        if (callBtn) {
+          e.stopPropagation();
+          const c = customers.find((x) => x.id === callBtn.getAttribute('data-quick-call'));
+          if (c) {
+            c.notes.unshift({ time: 'Vừa xong', text: 'Đã gọi ' + formatPhone(c.phone) });
+            activeDrawerTab = 'notes';
+            document.querySelectorAll('.d-tab').forEach((t) => t.classList.toggle('active', t.getAttribute('data-dtab') === 'notes'));
+            openDrawer(c.id);
+            showToast('Đang gọi ' + c.name);
+          }
+          return;
+        }
+        const zaloBtn = e.target.closest('[data-quick-zalo]');
+        if (zaloBtn) {
+          e.stopPropagation();
+          const c = customers.find((x) => x.id === zaloBtn.getAttribute('data-quick-zalo'));
+          if (c) copyText(buildZaloTemplate(c), 'Đã copy mẫu Zalo cho ' + c.name);
+          return;
+        }
+        const row = e.target.closest('[data-open-id]');
+        if (row) openDrawer(row.getAttribute('data-open-id'));
+      });
+
+      document.getElementById('alertList').addEventListener('click', (e) => {
+        const z = e.target.closest('[data-alert-zalo]');
+        if (z) {
+          const c = customers.find((x) => x.id === z.getAttribute('data-alert-zalo'));
+          if (c) copyText(buildZaloTemplate(c), 'Đã copy mẫu Zalo cho ' + c.name);
+          return;
+        }
+        const d = e.target.closest('[data-alert-done]');
+        if (d) {
+          const c = customers.find((x) => x.id === d.getAttribute('data-alert-done'));
+          if (c) {
+            c.alert.resolved = true;
+            renderAlerts();
+            renderTable();
+            showToast('Đã đánh dấu xong: ' + c.name);
+          }
+        }
+      });
+
+      document.getElementById('resetAlertsBtn').addEventListener('click', () => {
+        customers = JSON.parse(JSON.stringify(INITIAL_CUSTOMERS));
+        renderAlerts();
+        renderTable();
+        showToast('Đã khôi phục dữ liệu mẫu');
+      });
+
+      /* DRAWER EVENTS */
+      document.getElementById('closeDrawerBtn').addEventListener('click', () => document.getElementById('drawerBackdrop').classList.remove('open'));
+      document.getElementById('drawerBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'drawerBackdrop') e.currentTarget.classList.remove('open');
+      });
+      document.querySelectorAll('.d-tab').forEach((t) => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.d-tab').forEach((x) => x.classList.remove('active'));
+          t.classList.add('active');
+          activeDrawerTab = t.getAttribute('data-dtab');
+          renderDrawerBody();
+        });
+      });
+      document.getElementById('dCallBtn').addEventListener('click', () => {
+        const c = customers.find((x) => x.id === activeCustomerId);
+        if (!c) return;
+        c.notes.unshift({ time: 'Vừa xong', text: 'Gọi ra ' + formatPhone(c.phone) });
+        activeDrawerTab = 'notes';
+        document.querySelectorAll('.d-tab').forEach((x) => x.classList.toggle('active', x.getAttribute('data-dtab') === 'notes'));
+        renderDrawerBody();
+        showToast('Đã ghi nhận cuộc gọi');
+      });
+      document.getElementById('dZaloBtn').addEventListener('click', () => {
+        const c = customers.find((x) => x.id === activeCustomerId);
+        if (c) copyText(buildZaloTemplate(c), 'Đã copy mẫu Zalo!');
+      });
+      document.getElementById('dDoneBtn').addEventListener('click', () => {
+        const c = customers.find((x) => x.id === activeCustomerId);
+        if (!c) return;
+        c.alert.resolved = true;
+        document.getElementById('dDoneBtn').disabled = true;
+        renderTable();
+        renderAlerts();
+        showToast('Đã xử lý cảnh báo');
+      });
+
+      /* ADD CUSTOMER MODAL */
+      const addModal = document.getElementById('addModalBackdrop');
+      document.getElementById('openAddModalBtn').addEventListener('click', () => {
+        addModal.classList.add('open');
+        setTimeout(() => document.getElementById('newCustName').focus(), 40);
+      });
+      function closeAddModal() { addModal.classList.remove('open'); }
+      document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('cancelAddBtn').addEventListener('click', closeAddModal);
+      addModal.addEventListener('click', (e) => { if (e.target === addModal) closeAddModal(); });
+
+      document.getElementById('addCustomerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('newCustName').value.trim();
+        const phone = document.getElementById('newCustPhone').value.trim();
+        const tier = document.getElementById('newCustTier').value;
+        const prod = document.getElementById('newCustProd').value;
+        if (!name || !phone) return;
+        const newId = 'CIF-2026-00' + (nextSeq++);
+        customers.unshift({
+          id: newId, name, phone, tier,
+          products: [prod], loan: 0, deposit: 0,
+          alert: { type: 'Chờ duyệt', tone: 'blue', due: '2026-12-24', amount: 'Hồ sơ mới', resolved: true },
+          details: [{ name: prod, val: 'Mới mở', sub: 'Đang thẩm định CIF' }],
+          schedule: [],
+          notes: [{ time: 'Vừa xong', text: 'Khởi tạo hồ sơ ' + newId }]
+        });
+        e.target.reset();
+        closeAddModal();
+        setFilter('all');
+        showToast('Đã tạo ' + newId);
+      });
+
+      /* DS SHEET ACTIONS */
+      dsSwatchGrid.addEventListener('click', (e) => {
+        const sw = e.target.closest('[data-copy-hex]');
+        if (sw) copyText(sw.getAttribute('data-copy-hex'), 'Đã copy ' + sw.getAttribute('data-copy-hex'));
+      });
+      document.querySelectorAll('[data-ds-ping]').forEach((b) => {
+        b.addEventListener('click', () => showToast(b.getAttribute('data-ds-ping')));
+      });
+      document.getElementById('copyCssBtn').addEventListener('click', () => {
+        copyText(document.getElementById('lean-ds-tokens').textContent.trim(), 'Đã copy tokens.css!');
+      });
+      document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+        const payload = {
+          $schema: 'https://tr.designtokens.org/format/',
+          name: 'IVB Lean CRM Design System',
+          version: '1.0.0',
+          colors: Object.fromEntries(DS_SWATCHES.map((s) => [s.token, { $type: 'color', $value: s.hex }]))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ivb-lean-tokens.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Đã tải ivb-lean-tokens.json');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('drawerBackdrop').classList.remove('open');
+          closeAddModal();
+        }
+      });
+
+      /* ======================================================================
+         MOBILE APP MODE (SYNCED LIVE STATE)
+         ====================================================================== */
+      const mAppLogo = document.getElementById('mAppLogo');
+      const mPhoneBody = document.getElementById('mPhoneBody');
+      const mAlertBadge = document.getElementById('mAlertBadge');
+      const mDetailSheet = document.getElementById('mDetailSheet');
+      let mActiveTab = 'customers';
+      let mSearchVal = '';
+      let mDetailId = null;
+      let mDetailSubTab = 'products';
+
+      mAppLogo.src = LOGO_LIGHT;
+
+      function syncAllViews() {
+        renderTable();
+        renderAlerts();
+        renderMobileBody();
+        if (mDetailId && mDetailSheet.classList.contains('open')) renderMobileDetail();
+      }
+
+      function renderMobileBody() {
+        const urgentCnt = customers.filter(isUrgent).length;
+        mAlertBadge.textContent = String(urgentCnt);
+        mAlertBadge.style.display = urgentCnt > 0 ? 'inline-flex' : 'none';
+
+        if (mActiveTab === 'customers') {
+          const totalLoan = customers.reduce((s, c) => s + c.loan, 0);
+          const q = stripVi(mSearchVal.trim());
+          const list = customers
+            .filter((c) => {
+              if (activeFilter === 'VIP') return c.tier === 'VIP';
+              if (activeFilter === 'urgent') return isUrgent(c);
+              if (activeFilter === 'pending') return c.alert.type === 'Chờ duyệt';
+              return true;
+            })
+            .filter((c) => !q || stripVi(c.name + ' ' + c.id + ' ' + c.phone + ' ' + c.products.join(' ')).includes(q))
+            .sort((a, b) => sortDesc ? (b.loan - a.loan) : (a.loan - b.loan));
+
+          mPhoneBody.innerHTML =
+            '<div class="m-kpi-row">' +
+              '<div class="m-kpi"><span class="m-kpi-lbl">Tổng dư nợ</span><span class="m-kpi-num mono">' + totalLoan.toFixed(1) + ' tỷ</span></div>' +
+              '<div class="m-kpi clickable" id="mKpiUrgent"><span class="m-kpi-lbl">Cần xử lý</span><span class="m-kpi-num mono" style="color:var(--ds-danger);">' + urgentCnt + '</span></div>' +
+            '</div>' +
+            '<div class="search-box" style="max-width:none; flex:none;">' +
+              '<span class="search-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M15 14.3L10.7 10c1.9-2.3 1.6-5.8-.7-7.7S4.2.7 2.3 3 .7 8.8 3 10.7c2 1.7 5 1.7 7 0l4.3 4.3.7-.7zM2 6.5C2 4 4 2 6.5 2S11 4 11 6.5 9 11 6.5 11 2 9 2 6.5z"/></svg></span>' +
+              '<input id="mSearchInput" class="input" type="search" value="' + mSearchVal.replace(/"/g, '&quot;') + '" placeholder="CIF, tên, SĐT..." aria-label="Tìm trên App" />' +
+            '</div>' +
+            '<div class="m-chips">' +
+              ['all:Tất cả', 'VIP:VIP', 'urgent:Cần xử lý', 'pending:Hồ sơ mới'].map((pair) => {
+                const [val, lbl] = pair.split(':');
+                return '<button type="button" class="chip' + (activeFilter === val ? ' active' : '') + '" data-mfilter="' + val + '">' + lbl + '</button>';
+              }).join('') +
+            '</div>' +
+            (list.length ? list.map((c) => {
+              const tierTone = c.tier === 'VIP' ? 'blue' : (c.tier === 'Ưu tiên' ? 'green' : 'gray');
+              const doneUrgent = c.alert.resolved && (c.alert.tone === 'red' || c.alert.tone === 'amber');
+              const alertLabel = doneUrgent ? 'Đã xử lý' : c.alert.type;
+              const alertTone = doneUrgent ? 'gray' : c.alert.tone;
+              return '<div class="m-card" data-mopen="' + c.id + '">' +
+                '<div class="m-card-top">' +
+                  '<div class="cust-cell">' +
+                    '<span class="avatar">' + initials(c.name) + '</span>' +
+                    '<div><div class="cust-name">' + c.name + '</div><div class="cust-sub mono">' + c.id + ' · ' + formatPhone(c.phone) + '</div></div>' +
+                  '</div>' +
+                  '<span class="pill pill--' + tierTone + '">' + c.tier + '</span>' +
+                '</div>' +
+                '<div class="m-card-mid">' +
+                  '<div class="prod-tags">' + c.products.map((p) => '<span class="prod-tag">' + p + '</span>').join('') + '</div>' +
+                  '<strong class="mono" style="color:var(--ds-text-brand);">' + formatMoney(c.loan) + '</strong>' +
+                '</div>' +
+                '<div class="m-card-bot">' +
+                  '<span class="pill pill--' + alertTone + '">' + alertLabel + '</span>' +
+                  '<div style="display:flex; gap:6px;">' +
+                    '<button type="button" class="btn btn--ghost" style="height:28px; padding:0 10px; font-size:12px;" data-mcall="' + c.id + '">☎ Gọi</button>' +
+                    '<button type="button" class="btn btn--secondary" style="height:28px; padding:0 10px; font-size:12px;" data-mzalo="' + c.id + '">Zalo</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+            }).join('') : '<div class="mini-card" style="justify-content:center; color:var(--ds-text-muted);">Không có kết quả</div>');
+
+          const ms = document.getElementById('mSearchInput');
+          if (ms) {
+            ms.addEventListener('input', (e) => {
+              mSearchVal = e.target.value;
+              const pos = e.target.selectionStart;
+              renderMobileBody();
+              const nextInput = document.getElementById('mSearchInput');
+              if (nextInput) { nextInput.focus(); nextInput.setSelectionRange(pos, pos); }
+            });
+          }
+          const ku = document.getElementById('mKpiUrgent');
+          if (ku) ku.addEventListener('click', () => { setFilter('urgent'); renderMobileBody(); });
+        } else if (mActiveTab === 'alerts') {
+          const urgentList = customers.filter((c) => c.alert.tone === 'red' || c.alert.tone === 'amber');
+          mPhoneBody.innerHTML =
+            '<div style="display:flex; align-items:center; justify-content:space-between;">' +
+              '<strong style="font-size:13.5px; color:var(--ds-text-brand);">Việc cần xử lý</strong>' +
+              '<button id="mResetAlerts" type="button" class="btn btn--ghost" style="height:28px; font-size:11.5px;">Khôi phục</button>' +
+            '</div>' +
+            urgentList.map((c) => {
+              const done = c.alert.resolved;
+              return '<div class="m-card" data-mopen="' + c.id + '">' +
+                '<div class="m-card-top">' +
+                  '<span class="pill pill--' + (done ? 'gray' : c.alert.tone) + '">' + (done ? 'Đã xử lý' : c.alert.type) + '</span>' +
+                  '<span class="mono" style="color:var(--ds-text-muted);">' + c.alert.due + '</span>' +
+                '</div>' +
+                '<div><strong>' + c.name + '</strong> <span class="mono" style="color:var(--ds-text-muted);">· ' + c.alert.amount + '</span></div>' +
+                '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+                  '<button type="button" class="btn btn--secondary" style="height:34px;" data-mzalo="' + c.id + '">Copy Zalo</button>' +
+                  '<button type="button" class="btn btn--primary" style="height:34px;" data-mdone="' + c.id + '"' + (done ? ' disabled' : '') + '>' + (done ? 'Xong' : 'Hoàn tất') + '</button>' +
+                '</div>' +
+              '</div>';
+            }).join('');
+          const rb = document.getElementById('mResetAlerts');
+          if (rb) rb.addEventListener('click', () => {
+            customers = JSON.parse(JSON.stringify(INITIAL_CUSTOMERS));
+            syncAllViews();
+            showToast('Đã khôi phục mẫu');
+          });
+        } else if (mActiveTab === 'add') {
+          mPhoneBody.innerHTML =
+            '<div class="m-card" style="cursor:default;">' +
+              '<strong style="font-size:14px; color:var(--ds-text-brand);">Tạo nhanh khách hàng</strong>' +
+              '<form id="mAddForm">' +
+                '<div class="field"><label for="mName">Họ tên *</label><input id="mName" class="input" type="text" required placeholder="Trần Bảo Ngọc" /></div>' +
+                '<div class="field"><label for="mPhone">Số điện thoại *</label><input id="mPhone" class="input mono" type="tel" required placeholder="0908123456" /></div>' +
+                '<div class="field"><label for="mTier">Phân hạng</label><select id="mTier" class="select"><option value="VIP">VIP</option><option value="Ưu tiên" selected>Ưu tiên</option><option value="Phổ thông">Phổ thông</option></select></div>' +
+                '<div class="field"><label for="mProd">Sản phẩm</label><select id="mProd" class="select"><option value="Vay ô tô">Vay ô tô</option><option value="Vay mua nhà">Vay mua nhà</option><option value="Tiết kiệm">Tiết kiệm</option><option value="Thẻ TD">Thẻ TD</option></select></div>' +
+                '<button type="submit" class="btn btn--primary" style="width:100%; height:40px; margin-top:4px;">Tạo CIF</button>' +
+              '</form>' +
+            '</div>';
+          document.getElementById('mAddForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('mName').value.trim();
+            const phone = document.getElementById('mPhone').value.trim();
+            const tier = document.getElementById('mTier').value;
+            const prod = document.getElementById('mProd').value;
+            if (!name || !phone) return;
+            const newId = 'CIF-2026-00' + (nextSeq++);
+            customers.unshift({
+              id: newId, name, phone, tier,
+              products: [prod], loan: 0, deposit: 0,
+              alert: { type: 'Chờ duyệt', tone: 'blue', due: '2026-12-24', amount: 'Hồ sơ mới', resolved: true },
+              details: [{ name: prod, val: 'Mới mở', sub: 'Đang thẩm định CIF' }],
+              schedule: [],
+              notes: [{ time: 'Vừa xong', text: 'Khởi tạo hồ sơ ' + newId }]
+            });
+            mActiveTab = 'customers';
+            document.querySelectorAll('.m-nav-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-mtab') === 'customers'));
+            setFilter('all');
+            syncAllViews();
+            showToast('Đã tạo ' + newId);
+          });
+        } else {
+          mPhoneBody.innerHTML =
+            '<div class="m-card" style="cursor:default;">' +
+              '<div class="m-card-top"><strong style="color:var(--ds-text-brand);">Màu cốt lõi</strong><button id="mCopyCss" type="button" class="btn btn--secondary" style="height:26px; font-size:11px;">Copy CSS</button></div>' +
+              '<div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px;">' +
+                DS_SWATCHES.map((s) =>
+                  '<div class="swatch" data-mcopy="' + s.hex + '"><div class="swatch-color" style="height:24px; background:' + s.hex + ';"></div><div class="swatch-info"><div class="swatch-label">' + s.name + '</div><div class="swatch-hex">' + s.hex + '</div></div></div>'
+                ).join('') +
+              '</div>' +
+            '</div>' +
+            '<div class="m-card" style="cursor:default;">' +
+              '<strong style="color:var(--ds-text-brand);">Nút chạm (40px) &amp; Nhãn</strong>' +
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">' +
+                '<button type="button" class="btn btn--primary" style="height:40px;" data-mping="Primary 40px">Lưu</button>' +
+                '<button type="button" class="btn btn--yellow" style="height:40px;" data-mping="CTA Vàng 40px">+ KH</button>' +
+                '<button type="button" class="btn btn--secondary" style="height:40px;" data-mping="Secondary 40px">Zalo</button>' +
+                '<button type="button" class="btn btn--danger" style="height:40px;" data-mping="Danger 40px">Từ chối</button>' +
+              '</div>' +
+              '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
+                '<span class="pill pill--red">T-3 Nợ</span><span class="pill pill--amber">BH T-7</span><span class="pill pill--blue">Chờ duyệt</span><span class="pill pill--green">Ổn định</span>' +
+              '</div>' +
+            '</div>';
+          const mc = document.getElementById('mCopyCss');
+          if (mc) mc.addEventListener('click', () => copyText(document.getElementById('lean-ds-tokens').textContent.trim(), 'Đã copy tokens.css!'));
+        }
+      }
+
+      function openMobileDetail(id) {
+        mDetailId = id;
+        const c = customers.find((x) => x.id === id);
+        if (!c) return;
+        document.getElementById('mDetailTitle').textContent = c.name;
+        document.getElementById('mDetailTier').textContent = c.tier;
+        mDetailSheet.classList.add('open');
+        renderMobileDetail();
+      }
+
+      function renderMobileDetail() {
+        const c = customers.find((x) => x.id === mDetailId);
+        if (!c) return;
+        const body = document.getElementById('mDetailBody');
+        body.innerHTML =
+          '<div class="mini-card"><span class="mono">' + c.id + '</span><strong class="mono">' + formatPhone(c.phone) + '</strong></div>' +
+          '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">' +
+            '<button id="mdCall" type="button" class="btn btn--primary" style="height:38px;">☎ Gọi</button>' +
+            '<button id="mdZalo" type="button" class="btn btn--secondary" style="height:38px;">Zalo</button>' +
+            '<button id="mdDone" type="button" class="btn btn--ghost" style="height:38px;"' + (c.alert.resolved ? ' disabled' : '') + '>Xong</button>' +
+          '</div>' +
+          '<div style="display:flex; gap:6px;">' +
+            ['products:Sản phẩm', 'schedule:Lịch nợ', 'notes:Ghi chú'].map((p) => {
+              const [k, l] = p.split(':');
+              return '<button type="button" class="chip' + (mDetailSubTab === k ? ' active' : '') + '" data-mdsub="' + k + '">' + l + '</button>';
+            }).join('') +
+          '</div>' +
+          (mDetailSubTab === 'products'
+            ? '<div class="zalo-box">' + buildZaloTemplate(c) + '</div>' +
+              c.details.map((d) => '<div class="mini-card"><div><strong>' + d.name + '</strong><div style="font-size:11px; color:var(--ds-text-muted);">' + d.sub + '</div></div><strong class="mono" style="color:var(--ds-text-brand);">' + d.val + '</strong></div>').join('')
+            : mDetailSubTab === 'schedule'
+              ? (c.schedule.length ? c.schedule.map((s) => '<div class="mini-card"><span class="mono">' + s.date + '</span><strong class="mono">' + s.total + '</strong><span class="pill pill--' + (s.status === 'T-3' ? 'red' : 'blue') + '">' + s.status + '</span></div>').join('') : '<div class="mini-card" style="color:var(--ds-text-muted);">Không có lịch nợ</div>')
+              : '<form id="mdNoteForm" style="display:flex; gap:6px;"><input id="mdNoteInput" class="input" type="text" placeholder="Ghi chú nhanh..." required /><button type="submit" class="btn btn--primary">Lưu</button></form>' +
+                (c.notes.length ? c.notes.map((n) => '<div class="note-item"><div class="mono" style="font-size:11px; color:var(--ds-text-muted);">' + n.time + '</div><div>' + n.text + '</div></div>').join('') : '<div class="mini-card" style="color:var(--ds-text-muted);">Chưa có ghi chú</div>')
+          );
+
+        document.getElementById('mdCall').addEventListener('click', () => {
+          c.notes.unshift({ time: 'Vừa xong', text: 'Gọi ra ' + formatPhone(c.phone) });
+          mDetailSubTab = 'notes';
+          renderMobileDetail();
+          showToast('Đã ghi nhận cuộc gọi');
+        });
+        document.getElementById('mdZalo').addEventListener('click', () => copyText(buildZaloTemplate(c), 'Đã copy mẫu Zalo!'));
+        document.getElementById('mdDone').addEventListener('click', () => {
+          c.alert.resolved = true;
+          syncAllViews();
+          showToast('Đã xử lý cảnh báo');
+        });
+        body.querySelectorAll('[data-mdsub]').forEach((b) => b.addEventListener('click', () => {
+          mDetailSubTab = b.getAttribute('data-mdsub');
+          renderMobileDetail();
+        }));
+        const mnf = document.getElementById('mdNoteForm');
+        if (mnf) mnf.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const v = document.getElementById('mdNoteInput').value.trim();
+          if (!v) return;
+          c.notes.unshift({ time: 'Vừa xong', text: v });
+          renderMobileDetail();
+          showToast('Đã lưu ghi chú');
+        });
+      }
+
+      document.getElementById('mDetailBack').addEventListener('click', () => mDetailSheet.classList.remove('open'));
+
+      mPhoneBody.addEventListener('click', (e) => {
+        const mf = e.target.closest('[data-mfilter]');
+        if (mf) { setFilter(mf.getAttribute('data-mfilter')); renderMobileBody(); return; }
+        const mc = e.target.closest('[data-mcall]');
+        if (mc) {
+          e.stopPropagation();
+          const c = customers.find((x) => x.id === mc.getAttribute('data-mcall'));
+          if (c) { c.notes.unshift({ time: 'Vừa xong', text: 'Gọi ' + formatPhone(c.phone) }); mDetailSubTab = 'notes'; openMobileDetail(c.id); showToast('Đang gọi ' + c.name); }
+          return;
+        }
+        const mz = e.target.closest('[data-mzalo]');
+        if (mz) {
+          e.stopPropagation();
+          const c = customers.find((x) => x.id === mz.getAttribute('data-mzalo'));
+          if (c) copyText(buildZaloTemplate(c), 'Đã copy mẫu Zalo!');
+          return;
+        }
+        const md = e.target.closest('[data-mdone]');
+        if (md) {
+          e.stopPropagation();
+          const c = customers.find((x) => x.id === md.getAttribute('data-mdone'));
+          if (c) { c.alert.resolved = true; syncAllViews(); showToast('Đã xử lý xong'); }
+          return;
+        }
+        const mcp = e.target.closest('[data-mcopy]');
+        if (mcp) { copyText(mcp.getAttribute('data-mcopy'), 'Đã copy ' + mcp.getAttribute('data-mcopy')); return; }
+        const mpg = e.target.closest('[data-mping]');
+        if (mpg) { showToast(mpg.getAttribute('data-mping')); return; }
+        const mo = e.target.closest('[data-mopen]');
+        if (mo) openMobileDetail(mo.getAttribute('data-mopen'));
+      });
+
+      document.querySelectorAll('.m-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mDetailSheet.classList.remove('open');
+          document.querySelectorAll('.m-nav-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          mActiveTab = btn.getAttribute('data-mtab');
+          renderMobileBody();
+        });
+      });
+
+      document.querySelectorAll('[data-set-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-set-mode');
+          document.body.setAttribute('data-mode', mode);
+          document.querySelectorAll('[data-set-mode]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-set-mode') === mode));
+          if (mode === 'app') renderMobileBody();
+          else renderTable();
+        });
+      });
+
+      document.getElementById('mThemeBtn').addEventListener('click', () => document.getElementById('themeToggleBtn').click());
+      document.getElementById('mMaskBtn').addEventListener('click', () => document.getElementById('maskToggleBtn').click());
+
+      // Keep mobile logo and body synced when topbar buttons are clicked
+      const origThemeBtn = document.getElementById('themeToggleBtn');
+      origThemeBtn.addEventListener('click', () => {
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        mAppLogo.src = isDark ? LOGO_DARK : LOGO_LIGHT;
+      });
+      document.getElementById('maskToggleBtn').addEventListener('click', () => {
+        renderMobileBody();
+        if (mDetailId && mDetailSheet.classList.contains('open')) renderMobileDetail();
+      });
+
+      renderTable();
+      renderMobileBody();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-canvas="dots">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IVB Cobalt Liquid Glass — Diagramming Design System | UML 2.5 · BPMN 2.0 · ERD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style id="diagram-tokens-css">
+/* ==========================================================================
+   IVB Cobalt Liquid Glass — Diagramming Design System (Light-Only Official)
+   Kế thừa từ: IVB Cobalt Liquid Glass v2.0 (Retail RM CRM)
+   Chuẩn áp dụng: OMG UML 2.5 · OMG BPMN 2.0 · Crow's Foot ERD · ISO 5807
+   Quy chuẩn bắt buộc: Cỡ chữ mặc định 12px (12pt) cho mọi nhãn & thuộc tính sơ đồ
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 1. TOKEN KẾ THỪA — IVB COBALT LIQUID GLASS (CHẾ ĐỘ SÁNG DUY NHẤT) */
+  --cds-background: #f5f9fd;
+  --cds-background-hover: #e6f2fc;
+  --cds-background-active: #cde5fa;
+  --cds-background-inverse: #073a5f;
+  --cds-background-brand: #0e70b8;
+  --cds-layer-01: rgba(255, 255, 255, 0.56);
+  --cds-layer-02: rgba(255, 255, 255, 0.72);
+  --cds-layer-03: rgba(224, 242, 254, 0.65);
+  --cds-field-01: rgba(255, 255, 255, 0.82);
+
+  --cds-sunlit-mesh:
+    radial-gradient(circle at 12% 16%, rgba(56, 189, 248, 0.28) 0%, rgba(14, 112, 184, 0.14) 38%, transparent 72%),
+    radial-gradient(circle at 90% 84%, rgba(250, 204, 21, 0.28) 0%, rgba(250, 204, 21, 0) 46%),
+    linear-gradient(130deg, #eff7ff 0%, #dbeeff 55%, #fefce8 100%);
+
+  --ds-glass-blur: 24px;
+  --ds-glass-border: rgba(255, 255, 255, 0.80);
+  --ds-glass-specular: inset 0 1.5px 1px rgba(255, 255, 255, 0.94), inset 0 -1px 1px rgba(14, 112, 184, 0.08);
+
+  --cds-brand-sunlit: #38bdf8;
+  --cds-brand-sky-mid: #0e70b8;
+  --cds-brand-sky-pale: #e0f2fe;
+  --cds-brand-sky-soft: #bae6fd;
+  --cds-brand-yellow-cta: #facc15;
+  --cds-interactive: #0e70b8;
+
+  --cds-button-primary: #0e70b8;
+  --cds-button-primary-hover: #073a5f;
+  --cds-button-secondary: rgba(224, 242, 254, 0.82);
+  --cds-button-secondary-hover: #bae6fd;
+  --cds-button-secondary-text: #073a5f;
+  --cds-button-danger-primary: #e11d48;
+
+  --cds-text-primary: #0f172a;
+  --cds-text-heading-brand: #073a5f;
+  --cds-text-secondary: #475569;
+  --cds-text-helper: #64748b;
+  --cds-text-on-color: #ffffff;
+  --cds-text-error: #e11d48;
+
+  --cds-border-subtle-00: rgba(14, 112, 184, 0.14);
+  --cds-border-subtle-01: rgba(14, 112, 184, 0.24);
+  --cds-border-strong-01: #64748b;
+  --cds-border-brand: rgba(56, 189, 248, 0.45);
+  --cds-focus: #0e70b8;
+  --cds-focus-inset: #ffffff;
+
+  --cds-support-error: #e11d48;
+  --cds-support-success: #059669;
+  --cds-support-warning: #d97706;
+  --cds-support-info: #0e70b8;
+
+  --cds-tag-background-blue: rgba(14, 112, 184, 0.12);
+  --cds-tag-color-blue: #073a5f;
+  --cds-tag-border-blue: rgba(14, 112, 184, 0.28);
+  --cds-tag-background-green: rgba(16, 185, 129, 0.14);
+  --cds-tag-color-green: #047857;
+  --cds-tag-border-green: rgba(16, 185, 129, 0.30);
+  --cds-tag-background-red: rgba(225, 29, 72, 0.12);
+  --cds-tag-color-red: #9f1239;
+  --cds-tag-border-red: rgba(225, 29, 72, 0.28);
+  --cds-tag-background-amber: rgba(250, 204, 21, 0.22);
+  --cds-tag-color-amber: #854d0e;
+  --cds-tag-border-amber: rgba(217, 119, 6, 0.32);
+  --cds-tag-background-gray: rgba(100, 116, 139, 0.12);
+  --cds-tag-color-gray: #334155;
+  --cds-tag-border-gray: rgba(100, 116, 139, 0.24);
+
+  --cds-nav-bg: rgba(245, 249, 253, 0.78);
+  --cds-nav-border: rgba(14, 112, 184, 0.14);
+  --cds-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --cds-font-num: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --cds-font-mono: 'IBM Plex Mono', 'Cascadia Code', Consolas, monospace;
+
+  --cds-radius-none: 0px;
+  --cds-radius-xs: 6px;
+  --cds-radius-sm: 12px;
+  --cds-radius-md: 16px;
+  --cds-radius-lg: 22px;
+  --cds-radius-xl: 28px;
+  --cds-radius-pill: 9999px;
+
+  --cds-shadow-light: 0 10px 28px rgba(7, 58, 95, 0.07), 0 2px 6px rgba(7, 58, 95, 0.04);
+  --cds-shadow-light-0: 0 16px 40px rgba(7, 58, 95, 0.11);
+  --cds-shadow-blur-bg: 0 4px 20px rgba(14, 112, 184, 0.08);
+  --cds-shadow-modal: 0 14px 36px rgba(7, 58, 95, 0.22);
+  --cds-shadow-focus: 0 0 0 2px var(--cds-focus-inset), 0 0 0 4px var(--cds-focus);
+
+  /* 2. TOKEN NGỮ NGHĨA CHO SƠ ĐỒ (--diag-*) — COBALT LIQUID GLASS */
+  --diag-canvas: #f8fbff;
+  --diag-grid-dot: #bfd8ee;
+  --diag-grid-line: #e4eff9;
+  --diag-node-fill: #ffffff;
+  --diag-node-fill-tint: #eef7ff;
+  --diag-node-header-fill: #dbeeff;
+  --diag-pool-header-fill: #e0f2fe;
+  --diag-activation-fill: #dbeeff;
+  --diag-note-fill: #fefce8;
+  --diag-note-stroke: #facc15;
+
+  --diag-stroke-primary: #0e70b8;
+  --diag-stroke-strong: #073a5f;
+  --diag-stroke-connector: #334155;
+  --diag-stroke-muted: #64748b;
+  --diag-stroke-subtle: #cbd5e1;
+
+  --diag-event-start: #047857;
+  --diag-event-start-bg: #ecfdf5;
+  --diag-event-interm: #b45309;
+  --diag-event-interm-bg: #fef9c3;
+  --diag-event-end: #e11d48;
+  --diag-event-end-bg: #fff1f2;
+  --diag-gateway-stroke: #0e70b8;
+  --diag-gateway-fill: #eff8ff;
+  --diag-external-stroke: #64748b;
+
+  /* Kiểu chữ sơ đồ (KHÓA CỨNG MẶC ĐỊNH 12px / 12pt) */
+  --diag-font-sans: var(--cds-font-sans);
+  --diag-font-mono: var(--cds-font-mono);
+  --diag-font-size: 12px;
+  --diag-line-height: 16px;
+  --diag-text-primary: #0f172a;
+  --diag-text-brand: #073a5f;
+  --diag-text-secondary: #475569;
+
+  /* Độ dày nét & Mẫu nét đứt chuẩn OMG */
+  --diag-stroke-thin: 1.5px;
+  --diag-stroke-medium: 2px;
+  --diag-stroke-thick: 3.5px;
+  --diag-dash-uml: 6 4;
+  --diag-dash-bpmn-msg: 6 4;
+  --diag-dash-assoc: 2 3;
+
+  /* Kích thước nút & Lưới 8px */
+  --diag-grid-step: 8px;
+  --diag-node-pad-x: 16px;
+  --diag-node-pad-y: 12px;
+  --diag-task-w: 144px;
+  --diag-task-h: 72px;
+  --diag-event-d: 36px;
+  --diag-gateway-d: 44px;
+  --diag-class-min-w: 184px;
+  --diag-erd-min-w: 208px;
+}
+</style>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--cds-font-sans);
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--cds-text-primary);
+      background: radial-gradient(circle at 8% 12%, rgba(56,189,248,0.16), transparent 36%), radial-gradient(circle at 92% 85%, rgba(250,204,21,0.16), transparent 36%), #f5f9fd; background-attachment: fixed;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    code, pre, .mono {
+      font-family: var(--cds-font-mono);
+      font-size: 12px;
+      line-height: 16px;
+    }
+
+    /* KHUNG ỨNG DỤNG */
+    .ds-topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+      background: var(--cds-nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--cds-nav-border);
+      box-shadow: var(--cds-shadow-blur-bg);
+    }
+    .ds-topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .ds-topbar-logo { height: 26px; width: auto; display: block; flex-shrink: 0; }
+    .ds-topbar-divider { width: 1px; height: 22px; background: var(--cds-border-subtle-01); flex-shrink: 0; }
+    .ds-topbar-title {
+      font-size: 14px; font-weight: 700; color: var(--cds-text-heading-brand);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ds-topbar-badge {
+      padding: 2px 10px; border-radius: var(--cds-radius-pill);
+      background: var(--cds-tag-background-blue); color: var(--cds-tag-color-blue);
+      border: 1px solid var(--cds-tag-border-blue);
+      font-size: 11px; font-weight: 600; white-space: nowrap;
+    }
+    .ds-topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .ds-layout { display: grid; grid-template-columns: 272px 1fr; padding-top: 56px; min-height: 100vh; }
+
+    .ds-sidebar {
+      position: sticky; top: 56px; height: calc(100vh - 56px);
+      overflow-y: auto; padding: 16px;
+      background: var(--cds-layer-01); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-right: 1px solid var(--cds-border-subtle-00);
+    }
+    .ds-search-wrap { position: relative; margin-bottom: 16px; }
+    .ds-search-icon {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      color: var(--cds-text-helper); pointer-events: none; display: flex;
+    }
+    .ds-sidebar-search {
+      width: 100%; height: 36px; padding: 0 12px 0 34px;
+      border-radius: var(--cds-radius-md);
+      border: 1px solid var(--cds-border-subtle-00);
+      background: var(--cds-field-01); color: var(--cds-text-primary);
+      font-family: var(--cds-font-sans); font-size: 13px; outline: none;
+    }
+    .ds-sidebar-search:focus { border-color: var(--cds-focus); box-shadow: var(--cds-shadow-focus); }
+
+    .ds-nav-group-title {
+      margin: 16px 0 6px; padding: 0 10px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--cds-text-helper);
+    }
+    .ds-nav-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .ds-nav-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: var(--cds-radius-sm);
+      color: var(--cds-text-secondary); text-decoration: none;
+      font-size: 13px; font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .ds-nav-link:hover { background: var(--cds-layer-03); color: var(--cds-text-primary); }
+    .ds-nav-link.active { background: var(--cds-tag-background-blue); color: var(--cds-tag-color-blue); font-weight: 600; }
+    .ds-nav-count { font-family: var(--cds-font-mono); font-size: 11px; opacity: 0.85; }
+
+    .ds-main { padding: 28px 36px 72px; max-width: 1220px; width: 100%; margin: 0 auto; min-width: 0; }
+    .ds-section { margin-bottom: 56px; scroll-margin-top: 76px; }
+    .ds-section-header {
+      margin-bottom: 20px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--cds-border-subtle-00);
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;
+    }
+    .ds-eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cds-interactive); margin-bottom: 4px;
+    }
+    .ds-section-title { margin: 0 0 6px; font-size: 24px; line-height: 32px; font-weight: 700; color: var(--cds-text-heading-brand); }
+    .ds-section-desc { margin: 0; color: var(--cds-text-secondary); max-width: 76ch; }
+
+    /* NÚT BẤM & NHÃN */
+    .cds-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 38px; padding: 0 16px; border-radius: var(--cds-radius-md);
+      border: 1px solid transparent; font-family: var(--cds-font-sans);
+      font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+    .cds-btn:active { transform: translateY(1px); }
+    .cds-btn--sm { height: 32px; padding: 0 12px; font-size: 12px; border-radius: var(--cds-radius-sm); }
+    .cds-btn--primary { background: var(--cds-button-primary); color: var(--cds-text-on-color); }
+    .cds-btn--primary:hover { background: var(--cds-button-primary-hover); }
+    .cds-btn--secondary { background: var(--cds-button-secondary); color: var(--cds-button-secondary-text); border-color: var(--cds-border-brand); }
+    .cds-btn--secondary:hover { background: var(--cds-button-secondary-hover); }
+
+    .cds-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: var(--cds-radius-pill);
+      font-size: 12px; font-weight: 600; line-height: 16px;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .cds-badge--blue { background: var(--cds-tag-background-blue); color: var(--cds-tag-color-blue); border-color: var(--cds-tag-border-blue); }
+    .cds-badge--green { background: var(--cds-tag-background-green); color: var(--cds-tag-color-green); border-color: var(--cds-tag-border-green); }
+    .cds-badge--red { background: var(--cds-tag-background-red); color: var(--cds-tag-color-red); border-color: var(--cds-tag-border-red); }
+    .cds-badge--amber { background: var(--cds-tag-background-amber); color: var(--cds-tag-color-amber); border-color: var(--cds-tag-border-amber); }
+    .cds-badge--gray { background: var(--cds-tag-background-gray); color: var(--cds-tag-color-gray); border-color: var(--cds-tag-border-gray); }
+
+    /* HERO & LƯỚI */
+    .sunlit-hero {
+      border-radius: var(--cds-radius-xl); padding: 28px 32px;
+      background: var(--cds-sunlit-mesh); border: 1px solid var(--cds-border-brand);
+      box-shadow: var(--cds-shadow-light-0);
+      display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; align-items: center;
+      margin-bottom: 24px;
+    }
+    .sunlit-hero-title {
+      margin: 8px 0 10px; font-size: 32px; line-height: 40px; font-weight: 700;
+      letter-spacing: -0.025em; color: var(--cds-text-primary);
+    }
+    .sunlit-hero-sub { margin: 0 0 18px; font-size: 15px; line-height: 23px; color: var(--cds-text-secondary); max-width: 58ch; }
+    .sunlit-hero-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hero-glass-card {
+      padding: 14px 16px; border-radius: var(--cds-radius-lg);
+      background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(179, 220, 249, 0.9); color: #0f0f0f;
+    }
+    .hero-kpi-num { font-size: 21px; font-weight: 700; line-height: 1.2; color: var(--cds-text-heading-brand); }
+    .hero-kpi-label { font-size: 12px; font-weight: 600; color: var(--cds-text-secondary); margin-top: 3px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .surface-card {
+      background: var(--cds-layer-02); backdrop-filter: blur(var(--ds-glass-blur)) saturate(180%); -webkit-backdrop-filter: blur(var(--ds-glass-blur)) saturate(180%); border: 1px solid var(--ds-glass-border);
+      border-radius: var(--cds-radius-lg); padding: 18px; box-shadow: var(--ds-glass-specular), var(--cds-shadow-light);
+    }
+
+    .ds-table-wrap {
+      overflow-x: auto; background: var(--cds-layer-02);
+      border: 1px solid var(--cds-border-subtle-00); border-radius: var(--cds-radius-lg);
+      box-shadow: var(--cds-shadow-light);
+    }
+    .ds-spec-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+    .ds-spec-table th {
+      padding: 11px 14px; background: var(--cds-layer-01);
+      color: var(--cds-text-heading-brand); font-weight: 600;
+      border-bottom: 1px solid var(--cds-border-subtle-01); white-space: nowrap;
+    }
+    .ds-spec-table td { padding: 11px 14px; border-bottom: 1px solid var(--cds-border-subtle-00); vertical-align: top; }
+    .ds-spec-table tr:last-child td { border-bottom: none; }
+
+    /* Ô MÀU TOKEN */
+    .swatch-card {
+      border: 1px solid var(--cds-border-subtle-00); border-radius: var(--cds-radius-lg);
+      overflow: hidden; background: var(--cds-layer-02); box-shadow: var(--cds-shadow-light);
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .swatch-card:hover { transform: translateY(-2px); border-color: var(--cds-focus); }
+    .swatch-fill {
+      height: 60px; border-bottom: 1px solid var(--cds-border-subtle-00);
+      display: flex; align-items: flex-end; justify-content: flex-end;
+      padding: 6px 10px; font-family: var(--cds-font-mono); font-size: 11px; font-weight: 600;
+    }
+    .swatch-meta { padding: 10px 12px; }
+    .swatch-name { font-size: 13px; font-weight: 700; color: var(--cds-text-primary); }
+    .swatch-token { font-family: var(--cds-font-mono); font-size: 11px; color: var(--cds-interactive); margin-top: 2px; word-break: break-all; }
+    .swatch-role { font-size: 11px; color: var(--cds-text-secondary); margin-top: 4px; }
+
+    /* THẺ KÝ HIỆU SƠ ĐỒ */
+    .comp-block {
+      margin-bottom: 32px; background: var(--cds-layer-02); backdrop-filter: blur(var(--ds-glass-blur)) saturate(180%); -webkit-backdrop-filter: blur(var(--ds-glass-blur)) saturate(180%);
+      border: 1px solid var(--ds-glass-border); border-radius: var(--cds-radius-xl);
+      padding: 22px; box-shadow: var(--ds-glass-specular), var(--cds-shadow-light); scroll-margin-top: 76px;
+    }
+    .comp-header {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid var(--cds-border-subtle-00);
+    }
+    .comp-title { margin: 0 0 4px; font-size: 19px; font-weight: 700; color: var(--cds-text-heading-brand); }
+    .comp-sub { margin: 0; font-size: 13px; color: var(--cds-text-secondary); }
+
+    .notation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .notation-grid--wide { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+
+    .notation-card {
+      border: 1px solid var(--cds-border-subtle-00); border-radius: var(--cds-radius-lg);
+      background: var(--cds-layer-02); overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .notation-card:hover { border-color: var(--cds-focus); box-shadow: var(--cds-shadow-light); }
+    .notation-canvas {
+      position: relative; min-height: 128px; padding: 14px;
+      display: flex; align-items: center; justify-content: center;
+      background-color: var(--diag-canvas);
+      border-bottom: 1px solid var(--cds-border-subtle-00); overflow: hidden;
+    }
+    [data-canvas="dots"] .notation-canvas,
+    [data-canvas="dots"] .composed-stage {
+      background-image: radial-gradient(var(--diag-grid-dot) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    [data-canvas="lines"] .notation-canvas,
+    [data-canvas="lines"] .composed-stage {
+      background-image:
+        linear-gradient(to right, var(--diag-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--diag-grid-line) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .notation-footer { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .notation-footer-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .notation-name { font-size: 13px; font-weight: 700; color: var(--cds-text-heading-brand); }
+    .notation-spec { font-family: var(--cds-font-mono); font-size: 11px; color: var(--cds-text-helper); }
+    .notation-desc { font-size: 12px; color: var(--cds-text-secondary); line-height: 17px; }
+    .copy-svg-btn {
+      padding: 3px 8px; border-radius: var(--cds-radius-xs);
+      border: 1px solid var(--cds-border-subtle-01);
+      background: var(--cds-layer-01); color: var(--cds-text-secondary);
+      font-family: var(--cds-font-mono); font-size: 10px; font-weight: 600;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .copy-svg-btn:hover { background: var(--cds-button-primary); color: #ffffff; border-color: var(--cds-button-primary); }
+
+    /* SÂN KHẤU SƠ ĐỒ MẪU TỔNG HỢP */
+    .composed-wrap {
+      margin-top: 18px; border: 1px solid var(--cds-border-brand);
+      border-radius: var(--cds-radius-lg); overflow: hidden; background: var(--cds-layer-02);
+    }
+    .composed-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 16px; background: var(--cds-layer-01);
+      border-bottom: 1px solid var(--cds-border-subtle-00);
+    }
+    .composed-stage {
+      padding: 20px; background-color: var(--diag-canvas);
+      overflow-x: auto; display: flex; justify-content: center;
+    }
+    .composed-stage svg { max-width: 100%; height: auto; display: block; }
+
+    .seg-tabs {
+      display: inline-flex; padding: 3px; border-radius: var(--cds-radius-md);
+      background: var(--cds-layer-01); border: 1px solid var(--cds-border-subtle-00);
+      gap: 3px; flex-wrap: wrap;
+    }
+    .seg-tab {
+      padding: 6px 11px; border-radius: var(--cds-radius-sm); border: none;
+      background: transparent; color: var(--cds-text-secondary);
+      font-family: var(--cds-font-sans); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .seg-tab.active { background: var(--cds-button-primary); color: #ffffff; }
+
+    /* KHÓA CHỮ SVG MẶC ĐỊNH 12px (12pt) */
+    svg.diag-svg { font-family: var(--diag-font-sans); font-size: 12px; overflow: visible; }
+    svg.diag-svg text { font-family: var(--diag-font-sans); font-size: 12px; fill: var(--diag-text-primary); }
+    svg.diag-svg text.mono-lbl { font-family: var(--diag-font-mono); font-size: 12px; }
+    svg.diag-svg text.brand-lbl { fill: var(--diag-text-brand); font-weight: 700; }
+    svg.diag-svg text.muted-lbl { fill: var(--diag-text-secondary); }
+
+    .sandbox-controls {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      padding: 14px 16px; background: var(--cds-layer-01);
+      border-bottom: 1px solid var(--cds-border-subtle-00);
+    }
+    .sandbox-field { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--cds-text-secondary); }
+    .sandbox-select {
+      height: 30px; padding: 0 10px; border-radius: var(--cds-radius-sm);
+      border: 1px solid var(--cds-border-subtle-01); background: var(--cds-field-01);
+      color: var(--cds-text-primary); font-family: var(--cds-font-sans); font-size: 12px; font-weight: 600;
+    }
+
+    .ds-toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 90;
+      padding: 12px 18px; border-radius: var(--cds-radius-md);
+      background: #073a5f; color: #ffffff; font-size: 13px; font-weight: 600;
+      box-shadow: var(--cds-shadow-modal); border-left: 4px solid #ffee50;
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .ds-toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1020px) {
+      .ds-layout { grid-template-columns: 1fr; }
+      .ds-sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--cds-border-subtle-00); }
+      .sunlit-hero { grid-template-columns: 1fr; }
+      .ds-main { padding: 20px 16px 56px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .ds-topbar-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ĐỊNH NGHĨA ĐẦU MŨI TÊN CHUẨN OMG UML 2.5 & BPMN 2.0 -->
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+    <defs>
+      <marker id="m-open-v" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+        <path d="M 2 2 L 10 6 L 2 10" fill="none" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </marker>
+      <marker id="m-filled-tri" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+        <path d="M 1 2 L 10 6 L 1 10 Z" fill="var(--diag-stroke-connector)" />
+      </marker>
+      <marker id="m-filled-tri-primary" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+        <path d="M 1 2 L 10 6 L 1 10 Z" fill="var(--diag-stroke-primary)" />
+      </marker>
+      <marker id="m-hollow-tri" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+        <path d="M 1 2 L 12 7 L 1 12 Z" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-linejoin="round" />
+      </marker>
+      <marker id="m-comp-diamond" viewBox="0 0 18 12" refX="2" refY="6" markerWidth="14" markerHeight="10" orient="auto-start-reverse">
+        <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 Z" fill="var(--diag-stroke-strong)" stroke="var(--diag-stroke-strong)" stroke-width="1.2" />
+      </marker>
+      <marker id="m-aggr-diamond" viewBox="0 0 18 12" refX="2" refY="6" markerWidth="14" markerHeight="10" orient="auto-start-reverse">
+        <path d="M 1 6 L 8 1.5 L 15 6 L 8 10.5 Z" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5" />
+      </marker>
+      <marker id="m-bpmn-circle" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+        <circle cx="5" cy="5" r="3.5" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-connector)" stroke-width="1.5" />
+      </marker>
+      <marker id="m-bpmn-msg-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+        <path d="M 1 2 L 10 6 L 1 10 Z" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-linejoin="round" />
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- THANH ĐIỀU HƯỚNG TRÊN CÙNG -->
+  <header class="ds-topbar">
+    <div class="ds-topbar-left">
+      <img id="shellLogo" class="ds-topbar-logo" alt="Logo IVB" />
+      <span class="ds-topbar-divider" aria-hidden="true"></span>
+      <span class="ds-topbar-title">IVB Cobalt Glass — Diagramming DS</span>
+      <span class="ds-topbar-badge">Cobalt Light · UML 2.5 · BPMN 2.0 · Chuẩn 12px</span>
+    </div>
+    <div class="ds-topbar-actions">
+      <div class="seg-tabs" role="group" aria-label="Kiểu lưới nền sơ đồ">
+        <button type="button" class="seg-tab active" data-canvas-mode="dots">Lưới chấm</button>
+        <button type="button" class="seg-tab" data-canvas-mode="lines">Lưới kẻ</button>
+        <button type="button" class="seg-tab" data-canvas-mode="clean">Nền trơn</button>
+      </div>
+      <button id="copyMermaidBtn" class="cds-btn cds-btn--primary cds-btn--sm" type="button">Sao chép Mermaid Theme</button>
+    </div>
+  </header>
+
+  <div class="ds-layout">
+    <!-- THANH ĐIỀU HƯỚNG BÊN TRÁI -->
+    <aside class="ds-sidebar" aria-label="Danh mục Hệ thống Thiết kế Sơ đồ">
+      <div class="ds-search-wrap">
+        <span class="ds-search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M15 14.3L10.7 10c1.9-2.3 1.6-5.8-.7-7.7S4.2.7 2.3 3 .7 8.8 3 10.7c2 1.7 5 1.7 7 0l4.3 4.3.7-.7zM2 6.5C2 4 4 2 6.5 2S11 4 11 6.5 9 11 6.5 11 2 9 2 6.5z"/></svg>
+        </span>
+        <input id="sidebarFilter" class="ds-sidebar-search" type="search" placeholder="Lọc ký hiệu hoặc token..." aria-label="Lọc ký hiệu hoặc token" />
+      </div>
+
+      <div class="ds-nav-group-title">1. Tổng quan &amp; Quy tắc</div>
+      <ul class="ds-nav-list">
+        <li><a class="ds-nav-link active" href="#overview"><span>Tổng quan &amp; Kế thừa</span></a></li>
+        <li><a class="ds-nav-link" href="#usage-rules"><span>Bảng chọn loại sơ đồ</span><span class="ds-nav-count">8</span></a></li>
+        <li><a class="ds-nav-link" href="#do-dont"><span>Quy tắc Nên / Không nên</span></a></li>
+      </ul>
+
+      <div class="ds-nav-group-title">2. Design Tokens</div>
+      <ul class="ds-nav-list">
+        <li><a class="ds-nav-link" href="#tokens-color"><span>Bảng màu Sơ đồ</span><span class="ds-nav-count">16</span></a></li>
+        <li><a class="ds-nav-link" href="#tokens-type"><span>Kiểu chữ (Khóa 12px)</span><span class="ds-nav-count">6</span></a></li>
+        <li><a class="ds-nav-link" href="#tokens-strokes"><span>Nét vẽ &amp; Mẫu nét đứt</span><span class="ds-nav-count">7</span></a></li>
+        <li><a class="ds-nav-link" href="#tokens-sizing"><span>Kích thước nút &amp; Lưới 8px</span><span class="ds-nav-count">8</span></a></li>
+      </ul>
+
+      <div class="ds-nav-group-title">3. Ký hiệu UML 2.5</div>
+      <ul class="ds-nav-list">
+        <li><a class="ds-nav-link" href="#uml-usecase"><span>Sơ đồ Ca sử dụng (Use Case)</span><span class="ds-nav-count">6</span></a></li>
+        <li><a class="ds-nav-link" href="#uml-class"><span>Sơ đồ Lớp (Class)</span><span class="ds-nav-count">10</span></a></li>
+        <li><a class="ds-nav-link" href="#uml-sequence"><span>Sơ đồ Tuần tự (Sequence)</span><span class="ds-nav-count">6</span></a></li>
+        <li><a class="ds-nav-link" href="#uml-activity"><span>Hoạt động &amp; Trạng thái</span><span class="ds-nav-count">7</span></a></li>
+      </ul>
+
+      <div class="ds-nav-group-title">4. Ký hiệu BPMN 2.0</div>
+      <ul class="ds-nav-list">
+        <li><a class="ds-nav-link" href="#bpmn-events"><span>Sự kiện (Start / Interm / End)</span><span class="ds-nav-count">6</span></a></li>
+        <li><a class="ds-nav-link" href="#bpmn-activities"><span>Hoạt động &amp; Quy trình con</span><span class="ds-nav-count">4</span></a></li>
+        <li><a class="ds-nav-link" href="#bpmn-gateways"><span>Cổng rẽ nhánh (XOR/AND/OR)</span><span class="ds-nav-count">3</span></a></li>
+        <li><a class="ds-nav-link" href="#bpmn-lanes-data"><span>Pool/Lane, Đường nối &amp; Dữ liệu</span><span class="ds-nav-count">6</span></a></li>
+      </ul>
+
+      <div class="ds-nav-group-title">5. ERD &amp; Phân tích hệ thống</div>
+      <ul class="ds-nav-list">
+        <li><a class="ds-nav-link" href="#other-erd"><span>Sơ đồ ERD (Crow's Foot)</span><span class="ds-nav-count">6</span></a></li>
+        <li><a class="ds-nav-link" href="#other-dfd"><span>Luồng dữ liệu (DFD)</span><span class="ds-nav-count">4</span></a></li>
+        <li><a class="ds-nav-link" href="#other-flowchart"><span>Lưu đồ (Flowchart ISO 5807)</span><span class="ds-nav-count">6</span></a></li>
+        <li><a class="ds-nav-link" href="#other-arch"><span>Kiến trúc Hệ thống</span><span class="ds-nav-count">6</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="ds-main">
+
+      <!-- MỤC 1: TỔNG QUAN -->
+      <section id="overview" class="ds-section">
+        <div class="sunlit-hero">
+          <div>
+            <span class="cds-badge cds-badge--blue">Chuẩn Ký hiệu Kiến trúc Doanh nghiệp · v1.0</span>
+            <h1 class="sunlit-hero-title">Diagramming - Design System</h1>
+            <p class="sunlit-hero-sub">
+              Bộ thành phần ký hiệu rời rạc, dễ lắp ghép và tuân thủ nghiêm ngặt chuẩn quốc tế <strong>OMG UML 2.5</strong>, <strong>OMG BPMN 2.0</strong>, <strong>Crow's Foot ERD</strong>, <strong>DFD</strong>, <strong>Lưu đồ</strong> và <strong>Kiến trúc Hệ thống</strong> — kế thừa trực tiếp ngôn ngữ thị giác từ <code>IVB Cobalt Liquid Glass</code> với cỡ chữ mặc định bắt buộc <strong>12px (12pt)</strong>.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a href="#uml-usecase" class="cds-btn cds-btn--primary">Xem bộ UML 2.5</a>
+              <a href="#bpmn-events" class="cds-btn cds-btn--secondary">Xem bộ BPMN 2.0</a>
+              <a href="#other-erd" class="cds-btn cds-btn--secondary">Xem ERD &amp; Khác</a>
+            </div>
+          </div>
+          <div class="sunlit-hero-kpis">
+            <div class="hero-glass-card">
+              <div class="hero-kpi-num">Khóa 12px</div>
+              <div class="hero-kpi-label">Cỡ chữ mặc định bắt buộc cho mọi nhãn &amp; thuộc tính</div>
+            </div>
+            <div class="hero-glass-card">
+              <div class="hero-kpi-num">Chuẩn OMG</div>
+              <div class="hero-kpi-label">Hình học chính xác UML 2.5, BPMN 2.0 &amp; Crow's Foot</div>
+            </div>
+            <div class="hero-glass-card">
+              <div class="hero-kpi-num">Cobalt Glass</div>
+              <div class="hero-kpi-label">Plus Jakarta Sans, Space Grotesk, Cobalt Light</div>
+            </div>
+            <div class="hero-glass-card">
+              <div class="hero-kpi-num">60+ Ký hiệu</div>
+              <div class="hero-kpi-label">Nhấn Sao chép SVG trên từng thẻ để tái sử dụng ngay</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="surface-card">
+            <div class="ds-eyebrow">Kế thừa Thị giác</div>
+            <h3 style="margin:4px 0 6px; font-size:16px;">Đồng bộ IVB Cobalt Liquid Glass</h3>
+            <p style="margin:0; color:var(--cds-text-secondary); font-size:13px;">
+              Mọi sơ đồ dùng chung nền <code>#f5f9fd</code>, bề mặt kính mờ Cobalt <code>#eef7ff</code>, xanh chủ đạo <code>#0e70b8</code>, navy <code>#073a5f</code>, điểm nhấn Solar <code>#facc15</code> và chế độ Sáng duy nhất.
+            </p>
+          </div>
+          <div class="surface-card">
+            <div class="ds-eyebrow">Kỷ luật Hình học</div>
+            <h3 style="margin:4px 0 6px; font-size:16px;">Không pha trộn ký hiệu</h3>
+            <p style="margin:0; color:var(--cds-text-secondary); font-size:13px;">
+              Bo góc giao diện UI (<code>16px</code>) không ghi đè hình học chuẩn OMG: Lớp UML giữ góc vuông (<code>0px</code>), Tác vụ BPMN bo <code>10px</code>, và mũi tên đặc/rỗng mang ngữ nghĩa bắt buộc.
+            </p>
+          </div>
+          <div class="surface-card">
+            <div class="ds-eyebrow">Đảm bảo Độ rõ nét</div>
+            <h3 style="margin:4px 0 6px; font-size:16px;">Cỡ chữ tối thiểu 12px (12pt)</h3>
+            <p style="margin:0; color:var(--cds-text-secondary); font-size:13px;">
+              Toàn bộ nhãn sơ đồ — từ thuộc tính bảng, stereotype (<code>«include»</code>), thông điệp tuần tự đến bản số Crow's Foot — khóa chuẩn <code>12px</code> <code>Plus Jakarta Sans</code> / <code>IBM Plex Mono</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BẢNG CHỌN LOẠI SƠ ĐỒ -->
+      <section id="usage-rules" class="ds-section">
+        <div class="ds-section-header">
+          <div>
+            <span class="ds-eyebrow">1. Tổng quan &amp; Quy tắc sử dụng</span>
+            <h2 class="ds-section-title">Khi nào dùng từng loại sơ đồ?</h2>
+            <p class="ds-section-desc">Hướng dẫn chọn đúng họ ký hiệu phù hợp với mục tiêu phân tích nghiệp vụ hoặc thiết kế kiến trúc kỹ thuật.</p>
+          </div>
+        </div>
+        <div class="ds-table-wrap">
+          <table class="ds-spec-table">
+            <thead>
+              <tr>
+                <th>Họ ký hiệu</th>
+                <th>Loại sơ đồ</th>
+                <th>Mục đích chính</th>
+                <th>Đối tượng đọc</th>
+                <th>Chuẩn tham chiếu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="cds-badge cds-badge--blue">UML 2.5</span></td>
+                <td><strong>Use Case (Ca sử dụng)</strong></td>
+                <td>Xác định phạm vi chức năng, tác nhân và quan hệ (<code>«include»</code> / <code>«extend»</code>).</td>
+                <td>BA, PO, Các bên liên quan</td>
+                <td class="mono">OMG UML 2.5.1 §18</td>
+              </tr>
+              <tr>
+                <td><span class="cds-badge cds-badge--blue">UML 2.5</span></td>
+                <td><strong>Class (Lớp)</strong></td>
+                <td>Mô hình hóa thực thể nghiệp vụ, thuộc tính, phương thức, interface và quan hệ đối tượng.</td>
+                <td>Kiến trúc sư, Lập trình viên</td>
+                <td class="mono">OMG UML 2.5.1 §11</td>
+              </tr>
+              <tr>
+                <td><span class="cds-badge cds-badge--blue">UML 2.5</span></td>
+                <td><strong>Sequence (Tuần tự)</strong></td>
+                <td>Đặc tả trình tự gọi API đồng bộ/bất đồng bộ và phản hồi giữa các dịch vụ theo thời gian.</td>
+                <td>Lập trình viên, Tích hợp</td>
+                <td class="mono">OMG UML 2.5.1 §17</td>
+              </tr>
+              <tr>
+                <td><span class="cds-badge cds-badge--blue">UML 2.5</span></td>
+                <td><strong>Activity &amp; State Machine</strong></td>
+                <td>Mô tả luồng rẽ nhánh, xử lý song song (Fork/Join) hoặc vòng đời trạng thái đối tượng.</td>
+                <td>BA, QA, Lập trình viên</td>
+                <td class="mono">OMG UML 2.5.1 §14–15</td>
+              </tr>
+              <tr>
+                <td><span class="cds-badge cds-badge--green">BPMN 2.0</span></td>
+                <td><strong>Quy trình Nghiệp vụ</strong></td>
+                <td>Điều phối quy trình liên phòng ban với Pool, Lane, Sự kiện, Cổng rẽ nhánh và Luồng thông điệp.</td>
+                <td>Vận hành, BA, BPM</td>
+                <td class="mono">OMG BPMN 2.0.2</td>
+              </tr>
+              <tr>
+                <td><span class="cds-badge cds-badge--amber">Dữ liệu</span></td>
+                <td><strong>ERD (Crow's Foot)</strong></td>
+                <td>Thiết kế lược đồ cơ sở dữ liệu quan hệ kèm khóa PK/FK/UK và bản số chính xác.</td>
+                <td>Kiến trúc sư Dữ liệu, DBA</td>
+                <td class="mono">IE / Crow's Foot</td>
+              </tr>
+              <tr>
+                <td><span class="cds-badge cds-badge--gray">Phân tích</span></td>
+                <td><strong>DFD &amp; Lưu đồ (Flowchart)</strong></td>
+                <td>Truy vết dòng chảy dữ liệu qua kho lưu trữ (DFD) hoặc logic từng bước (Flowchart).</td>
+                <td>BA, Tuân thủ, Vận hành</td>
+                <td class="mono">Gane-Sarson / ISO 5807</td>
+              </tr>
+              <tr>
+                <td><span class="cds-badge cds-badge--gray">Hệ thống</span></td>
+                <td><strong>Kiến trúc Hệ thống</strong></td>
+                <td>Biểu diễn cấu trúc triển khai: Client, API Gateway, Microservice, CSDL, Hàng đợi, Hệ thống ngoài.</td>
+                <td>Kiến trúc sư Doanh nghiệp</td>
+                <td class="mono">C4 / Enterprise Topology</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- QUY TẮC NÊN / KHÔNG NÊN -->
+      <section id="do-dont" class="ds-section">
+        <div class="ds-section-header">
+          <div>
+            <span class="ds-eyebrow">1. Tổng quan &amp; Quản trị</span>
+            <h2 class="ds-section-title">Quy tắc Nên / Không nên khi vẽ sơ đồ</h2>
+            <p class="ds-section-desc">Các nguyên tắc bắt buộc nhằm tránh sai lệch chuẩn ký hiệu, chữ quá nhỏ hoặc đường nối gây hiểu nhầm.</p>
+          </div>
+        </div>
+        <div class="ds-table-wrap">
+          <table class="ds-spec-table">
+            <thead>
+              <tr>
+                <th>Hạng mục</th>
+                <th>NÊN (Đúng chuẩn)</th>
+                <th>KHÔNG NÊN (Cần tránh)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kiểu chữ &amp; Cỡ chữ</strong></td>
+                <td>Giữ toàn bộ nhãn nút, thuộc tính, điều kiện bảo vệ <code>[guard]</code> và bản số ở cỡ <strong>12px (12pt)</strong> với <code>Plus Jakarta Sans</code> / <code>IBM Plex Mono</code>.</td>
+                <td>Thu nhỏ chữ xuống 8px–10px để nhồi nhét thêm nhiều khối vào cùng một trang vẽ.</td>
+              </tr>
+              <tr>
+                <td><strong>Đầu mũi tên UML</strong></td>
+                <td>Dùng <strong>tam giác rỗng khép kín</strong> cho Kế thừa/Thực thi, <strong>tam giác đặc</strong> cho gọi Đồng bộ, và <strong>chữ V mở</strong> cho Bất đồng bộ/Phản hồi/Phụ thuộc.</td>
+                <td>Dùng lẫn lộn mũi tên đặc và rỗng, hoặc vẽ nét liền cho quan hệ <code>«include»</code> / <code>«extend»</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Vòng tròn Sự kiện BPMN</strong></td>
+                <td>Phân biệt rõ Bắt đầu (viền đơn <code>1.5px</code>), Trung gian (viền đôi <code>1.5px</code>) và Kết thúc (viền dày <code>3.5px</code>) bằng cả hình học lẫn màu sắc.</td>
+                <td>Chỉ phân biệt bằng màu xanh/đỏ với cùng độ dày nét — sẽ sai chuẩn BPMN 2.0 và khó đọc khi in đen trắng.</td>
+              </tr>
+              <tr>
+                <td><strong>Luồng giữa các Pool BPMN</strong></td>
+                <td>Dùng <strong>Sequence Flow</strong> (nét liền) trong cùng 1 Pool, và <strong>Message Flow</strong> (nét đứt, tròn rỗng đầu nguồn, tam giác rỗng đích) khi vượt ranh giới Pool.</td>
+                <td>Vẽ nét liền Sequence Flow xuyên từ Pool này sang Pool khác, hoặc dùng Message Flow trong cùng một Pool.</td>
+              </tr>
+              <tr>
+                <td><strong>Bản số ERD (Crow's Foot)</strong></td>
+                <td>Luôn thể hiện đủ cả ký hiệu tối thiểu và tối đa ở mỗi đầu (<code>||</code>, <code>|o</code>, <code>|&lt;</code>, <code>o&lt;</code>) và gắn rõ nhãn <code>PK</code>/<code>FK</code>/<code>UK</code>.</td>
+                <td>Nối các bảng dữ liệu bằng mũi tên trơn không ghi rõ bản số tùy chọn (<code>0</code> hay <code>1</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Bố cục &amp; Đường nối</strong></td>
+                <td>Căn nút theo <strong>lưới 8px</strong>, đi dây vuông góc 90°, chiều đọc từ trái sang phải (BPMN/DFD) hoặc trên xuống dưới (Lưu đồ/Lớp).</td>
+                <td>Kéo đường chéo cắt ngang chữ của nút khác hoặc trộn lẫn ký hiệu UML, BPMN và Flowchart trong cùng một sơ đồ.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MỤC 2: DESIGN TOKENS -->
+      <section id="tokens-color" class="ds-section">
+        <div class="ds-section-header">
+          <div>
+            <span class="ds-eyebrow">2. Design Tokens · Màu sắc</span>
+            <h2 class="ds-section-title">Bảng màu Sơ đồ (Kế thừa từ IVB Cobalt Liquid Glass)</h2>
+            <p class="ds-section-desc">Nhấn vào từng ô màu để sao chép mã HEX. Xuất trực tiếp biến CSS hoặc tệp JSON chuẩn W3C để tích hợp vào công cụ vẽ sơ đồ.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="copyTokensCssBtn" type="button" class="cds-btn cds-btn--secondary cds-btn--sm">Sao chép diagram-tokens.css</button>
+            <button id="downloadTokensJsonBtn" type="button" class="cds-btn cds-btn--secondary cds-btn--sm">Tải diagram-tokens.json</button>
+          </div>
+        </div>
+        <div id="colorGrid" class="grid-4"></div>
+      </section>
+
+      <section id="tokens-type" class="ds-section">
+        <div class="ds-section-header">
+          <div>
+            <span class="ds-eyebrow">2. Design Tokens · Kiểu chữ</span>
+            <h2 class="ds-section-title">Thang Kiểu chữ (Khóa mặc định bắt buộc 12px / 12pt)</h2>
+            <p class="ds-section-desc">Toàn bộ nhãn nút, thuộc tính, phương thức, điều kiện và chú thích mũi tên mặc định ở <strong>12px</strong>. Chỉ tiêu đề khung sơ đồ ngoài cùng mới lớn hơn 12px.</p>
+          </div>
+        </div>
+        <div id="typeTableWrap" class="ds-table-wrap"></div>
+      </section>
+
+      <section id="tokens-strokes" class="ds-section">
+        <div class="ds-section-header">
+          <div>
+            <span class="ds-eyebrow">2. Design Tokens · Nét vẽ &amp; Mẫu nét đứt</span>
+            <h2 class="ds-section-title">Độ dày nét, Mẫu nét đứt &amp; Đường nối chuẩn</h2>
+            <p class="ds-section-desc">Thông số <code>stroke-width</code> và <code>stroke-dasharray</code> chuẩn xác đảm bảo đúng hình học OMG UML 2.5 và BPMN 2.0.</p>
+          </div>
+        </div>
+        <div id="strokeTableWrap" class="ds-table-wrap"></div>
+      </section>
+
+      <section id="tokens-sizing" class="ds-section">
+        <div class="ds-section-header">
+          <div>
+            <span class="ds-eyebrow">2. Design Tokens · Kích thước nút &amp; Khoảng cách</span>
+            <h2 class="ds-section-title">Lưới 8px &amp; Kích thước chuẩn của các khối</h2>
+            <p class="ds-section-desc">Mọi khối ký hiệu đều căn theo lưới 8px giúp đầu dây nối khớp tâm mượt mà và không bị mờ nét khi xuất ảnh.</p>
+          </div>
+        </div>
+        <div id="sizingGrid" class="grid-4"></div>
+      </section>
+
+      <!-- MỤC 3: UML 2.5 -->
+      <section id="uml-section" class="ds-section">
+        <div class="ds-section-header">
+          <div>
+            <span class="ds-eyebrow">3. Bản xem trước tương tác · OMG UML 2.5</span>
+            <h2 class="ds-section-title">Thư viện Ký hiệu UML 2.5</h2>
+            <p class="ds-section-desc">Các thành phần UML 2.5 rời rạc, khóa chữ 12px. Nhấn <strong>Sao chép SVG</strong> ở mỗi thẻ để lấy mã vector sạch.</p>
+          </div>
+        </div>
+
+        <!-- 3.1 USE CASE -->
+        <article id="uml-usecase" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">3.1 Sơ đồ Ca sử dụng (Use Case Diagram)</h3>
+              <p class="comp-sub">Tác nhân (Actor), Ranh giới hệ thống (System Boundary), Ca sử dụng (Use Case), Liên kết, <code>«include»</code> và <code>«extend»</code>.</p>
+            </div>
+            <span class="cds-badge cds-badge--blue">OMG UML 2.5 §18</span>
+          </div>
+          <div id="grid-uml-usecase" class="notation-grid"></div>
+          <div class="composed-wrap">
+            <div class="composed-bar">
+              <strong style="font-size:13px; color:var(--cds-text-heading-brand);">Sơ đồ mẫu lắp ghép: Sơ đồ Ca sử dụng IVB Retail RM CRM</strong>
+              <button type="button" class="copy-svg-btn" data-copy-composed="composed-uml-usecase">Sao chép toàn bộ SVG</button>
+            </div>
+            <div class="composed-stage" id="composed-uml-usecase"></div>
+          </div>
+        </article>
+
+        <!-- 3.2 CLASS -->
+        <article id="uml-class" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">3.2 Sơ đồ Lớp (Class Diagram)</h3>
+              <p class="comp-sub">Lớp (Class), Lớp trừu tượng (Abstract Class), Giao diện (Interface), Kiểu liệt kê (Enumeration) và đủ 6 loại mũi tên quan hệ chuẩn UML.</p>
+            </div>
+            <span class="cds-badge cds-badge--blue">OMG UML 2.5 §11</span>
+          </div>
+          <div id="grid-uml-class" class="notation-grid notation-grid--wide"></div>
+          <div class="composed-wrap">
+            <div class="composed-bar">
+              <strong style="font-size:13px; color:var(--cds-text-heading-brand);">Sơ đồ mẫu lắp ghép: Mô hình Lớp Nghiệp vụ Retail RM CRM</strong>
+              <button type="button" class="copy-svg-btn" data-copy-composed="composed-uml-class">Sao chép toàn bộ SVG</button>
+            </div>
+            <div class="composed-stage" id="composed-uml-class"></div>
+          </div>
+        </article>
+
+        <!-- 3.3 SEQUENCE -->
+        <article id="uml-sequence" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">3.3 Sơ đồ Tuần tự (Sequence Diagram)</h3>
+              <p class="comp-sub">Đường sinh mạng (Lifeline), Thanh kích hoạt (Activation Bar), Thông điệp Đồng bộ, Bất đồng bộ, Phản hồi và Khung kết hợp (<code>alt</code>/<code>opt</code>).</p>
+            </div>
+            <span class="cds-badge cds-badge--blue">OMG UML 2.5 §17</span>
+          </div>
+          <div id="grid-uml-sequence" class="notation-grid"></div>
+          <div class="composed-wrap">
+            <div class="composed-bar">
+              <strong style="font-size:13px; color:var(--cds-text-heading-brand);">Sơ đồ mẫu lắp ghép: Luồng Tuần tự Gọi 1 chạm &amp; Lưu ghi chú sau gọi</strong>
+              <button type="button" class="copy-svg-btn" data-copy-composed="composed-uml-sequence">Sao chép toàn bộ SVG</button>
+            </div>
+            <div class="composed-stage" id="composed-uml-sequence"></div>
+          </div>
+        </article>
+
+        <!-- 3.4 ACTIVITY & STATE MACHINE -->
+        <article id="uml-activity" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">3.4 Sơ đồ Hoạt động &amp; Máy trạng thái (Activity &amp; State Machine)</h3>
+              <p class="comp-sub">Nút Bắt đầu (Initial), Nút Kết thúc (Final), Hành động / Trạng thái, Rẽ nhánh / Hợp nhất (Decision/Merge), Tách / Nhập song song (Fork/Join).</p>
+            </div>
+            <span class="cds-badge cds-badge--blue">OMG UML 2.5 §14–15</span>
+          </div>
+          <div id="grid-uml-activity" class="notation-grid"></div>
+          <div class="composed-wrap">
+            <div class="composed-bar">
+              <strong style="font-size:13px; color:var(--cds-text-heading-brand);">Sơ đồ mẫu lắp ghép: Hoạt động sau gọi &amp; Vòng đời Khách hàng (Lead → CIF → Vay)</strong>
+              <div class="seg-tabs" role="group" aria-label="Chuyển đổi chế độ Activity hoặc State Machine">
+                <button type="button" class="seg-tab active" data-uml-as="activity">Sơ đồ Hoạt động</button>
+                <button type="button" class="seg-tab" data-uml-as="state">Máy Trạng thái</button>
+              </div>
+            </div>
+            <div class="composed-stage" id="composed-uml-activity"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- MỤC 4: BPMN 2.0 -->
+      <section id="bpmn-section" class="ds-section">
+        <div class="ds-section-header">
+          <div>
+            <span class="ds-eyebrow">4. Bản xem trước tương tác · OMG BPMN 2.0</span>
+            <h2 class="ds-section-title">Thư viện Ký hiệu BPMN 2.0</h2>
+            <p class="ds-section-desc">Độ dày vòng tròn sự kiện chuẩn BPMN 2.0 (mảnh / kép / dày), tác vụ phân loại, cổng rẽ nhánh, phân làn Swimlane, đường nối và dữ liệu.</p>
+          </div>
+        </div>
+
+        <article id="bpmn-events" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">4.1 Sự kiện BPMN (Bắt đầu, Trung gian, Kết thúc)</h3>
+              <p class="comp-sub">Đường kính chuẩn 36px: Bắt đầu (viền mảnh <code>1.5px</code>), Trung gian (viền kép <code>1.5px</code>), Kết thúc (viền dày <code>3.5px</code>).</p>
+            </div>
+            <span class="cds-badge cds-badge--green">OMG BPMN 2.0 §10.4</span>
+          </div>
+          <div id="grid-bpmn-events" class="notation-grid"></div>
+        </article>
+
+        <article id="bpmn-activities" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">4.2 Hoạt động BPMN (Tác vụ Người dùng, Dịch vụ, Thủ công &amp; Quy trình con)</h3>
+              <p class="comp-sub">Hình chữ nhật bo góc chuẩn <code>144×72px</code> (<code>rx=10</code>) kèm biểu tượng loại tác vụ ở góc trái trên và dấu <code>[+]</code> cho quy trình con thu gọn.</p>
+            </div>
+            <span class="cds-badge cds-badge--green">OMG BPMN 2.0 §10.2</span>
+          </div>
+          <div id="grid-bpmn-activities" class="notation-grid"></div>
+        </article>
+
+        <article id="bpmn-gateways" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">4.3 Cổng rẽ nhánh BPMN (XOR, AND, OR)</h3>
+              <p class="comp-sub">Hình thoi 44×44px điều phối rẽ nhánh loại trừ (<code>×</code>), thực thi song song (<code>+</code>) và rẽ nhánh bao hàm (<code>○</code>).</p>
+            </div>
+            <span class="cds-badge cds-badge--green">OMG BPMN 2.0 §10.5</span>
+          </div>
+          <div id="grid-bpmn-gateways" class="notation-grid"></div>
+        </article>
+
+        <article id="bpmn-lanes-data" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">4.4 Swimlanes (Pool &amp; Lane), Đường nối &amp; Đối tượng Dữ liệu</h3>
+              <p class="comp-sub">Khung Pool/Lane, Luồng tuần tự (Sequence Flow), Luồng thông điệp (Message Flow), Liên kết (Association), Đối tượng dữ liệu &amp; Kho dữ liệu.</p>
+            </div>
+            <span class="cds-badge cds-badge--green">OMG BPMN 2.0 §11</span>
+          </div>
+          <div id="grid-bpmn-lanes-data" class="notation-grid"></div>
+
+          <div class="composed-wrap">
+            <div class="composed-bar">
+              <strong style="font-size:13px; color:var(--cds-text-heading-brand);">Sơ đồ mẫu lắp ghép: Quy trình Chăm sóc & Nhắc đáo hạn RM CRM (BPMN 2.0) (2 Pool, 2 Lane)</strong>
+              <button type="button" class="copy-svg-btn" data-copy-composed="composed-bpmn-collab">Sao chép toàn bộ SVG</button>
+            </div>
+            <div class="composed-stage" id="composed-bpmn-collab"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- MỤC 5: ERD, DFD, LƯU ĐỒ & KIẾN TRÚC -->
+      <section id="other-section" class="ds-section">
+        <div class="ds-section-header">
+          <div>
+            <span class="ds-eyebrow">5. Bản xem trước tương tác · Phân tích Dữ liệu &amp; Hệ thống</span>
+            <h2 class="ds-section-title">ERD (Crow's Foot), DFD, Lưu đồ &amp; Kiến trúc Hệ thống</h2>
+            <p class="ds-section-desc">Bộ ký hiệu chuẩn hóa cho thiết kế cơ sở dữ liệu quan hệ, phân tích luồng dữ liệu, lưu đồ thuật toán và kiến trúc triển khai hệ thống.</p>
+          </div>
+        </div>
+
+        <article id="other-erd" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">5.1 Sơ đồ Thực thể Liên kết — ERD (Ký hiệu Crow's Foot)</h3>
+              <p class="comp-sub">Khối Thực thể với khóa <code>PK</code>, <code>FK</code>, <code>UK</code> và đủ 4 bản số Crow's Foot chuẩn: <code>1</code>, <code>0..1</code>, <code>1..*</code>, <code>0..*</code>.</p>
+            </div>
+            <span class="cds-badge cds-badge--amber">Chuẩn IE Crow's Foot</span>
+          </div>
+          <div id="grid-other-erd" class="notation-grid"></div>
+
+          <div class="composed-wrap">
+            <div class="sandbox-controls">
+              <strong style="font-size:13px; color:var(--cds-text-heading-brand); margin-right:auto;">Vùng thử nghiệm Bản số ERD tương tác</strong>
+              <label class="sandbox-field">Đầu trái (KHACH_HANG):
+                <select id="erdLeftCard" class="sandbox-select">
+                  <option value="1" selected>1 (Đúng một ||)</option>
+                  <option value="0..1">0..1 (Không hoặc một |o)</option>
+                  <option value="1..*">1..* (Một hoặc nhiều |&lt;)</option>
+                  <option value="0..*">0..* (Không hoặc nhiều o&lt;)</option>
+                </select>
+              </label>
+              <label class="sandbox-field">Đầu phải (NHAT_KY_GOI):
+                <select id="erdRightCard" class="sandbox-select">
+                  <option value="1">1 (Đúng một ||)</option>
+                  <option value="0..1">0..1 (Không hoặc một |o)</option>
+                  <option value="1..*">1..* (Một hoặc nhiều |&lt;)</option>
+                  <option value="0..*" selected>0..* (Không hoặc nhiều o&lt;)</option>
+                </select>
+              </label>
+              <button type="button" class="copy-svg-btn" data-copy-composed="composed-erd-live">Sao chép SVG</button>
+            </div>
+            <div class="composed-stage" id="composed-erd-live"></div>
+          </div>
+        </article>
+
+        <article id="other-dfd" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">5.2 Sơ đồ Luồng dữ liệu (DFD — Chuẩn Gane &amp; Sarson)</h3>
+              <p class="comp-sub">Thực thể ngoài (External Entity), Tiến trình đánh số (Process), Kho dữ liệu mở cạnh phải (Data Store) và Luồng dữ liệu (Data Flow).</p>
+            </div>
+            <span class="cds-badge cds-badge--gray">Chuẩn Gane &amp; Sarson</span>
+          </div>
+          <div id="grid-other-dfd" class="notation-grid"></div>
+        </article>
+
+        <article id="other-flowchart" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">5.3 Lưu đồ Thuật toán / Quy trình (Flowchart ISO 5807)</h3>
+              <p class="comp-sub">Điểm Bắt đầu/Kết thúc (Terminator), Bước xử lý (Process), Quyết định (Decision), Nhập/Xuất (Hình bình hành), Tài liệu (Đáy lượn sóng) và Điểm nối.</p>
+            </div>
+            <span class="cds-badge cds-badge--gray">Chuẩn ISO 5807</span>
+          </div>
+          <div id="grid-other-flowchart" class="notation-grid"></div>
+        </article>
+
+        <article id="other-arch" class="comp-block">
+          <div class="comp-header">
+            <div>
+              <h3 class="comp-title">5.4 Khối Kiến trúc Hệ thống (System Architecture Nodes)</h3>
+              <p class="comp-sub">Các nút kiến trúc doanh nghiệp: Ứng dụng Web/Mobile, API Gateway, Microservice, Cơ sở dữ liệu, Hàng đợi thông điệp (Message Queue) và Hệ thống ngoài.</p>
+            </div>
+            <span class="cds-badge cds-badge--blue">C4 / Kiến trúc Doanh nghiệp</span>
+          </div>
+          <div id="grid-other-arch" class="notation-grid"></div>
+
+          <div class="composed-wrap">
+            <div class="composed-bar">
+              <strong style="font-size:13px; color:var(--cds-text-heading-brand);">Sơ đồ mẫu lắp ghép: Kiến trúc Hệ thống IVB Retail RM CRM</strong>
+              <button type="button" class="copy-svg-btn" data-copy-composed="composed-sys-arch">Sao chép toàn bộ SVG</button>
+            </div>
+            <div class="composed-stage" id="composed-sys-arch"></div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="dsToast" class="ds-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const LOGO_LIGHT = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGwAAAA6CAYAAABVsbwnAAALMklEQVR4AexbTWwcSRX+Xk3WsR3bOysIEUjgscQdW+IWpHgum0xgFfuIQMRG/K2ESM+yC8fMXJGQ2wcWUILijcQRJRG7SXxyfAaR4cgFt6UVmwXtbvsvDlm5i/e6p8fjcXdXz0zPOKym1K+rq+q9+vvq59WrGYWBeyF7YMx6MDth3bfHrYdrE9bqJxPWw8cctgaAvUBw5a07+TFr9foEA6RAa4C6RsAsoPMApgF1XWHgTrwHZDaNW6t3PIx8oqArdYCi6uUOAIvqlj7F5a0HhQnrwYri2UTQc8nFknsANa+SmQapveqBCeuh5UE9BugqzM45ABX37FdrA8DMnZUph8yqcVYkONMlQMvexJ9xD7nMU1XYnxGwhGsAmPRCn+hMefWqx7OKfEUivlBeHtc1vPlt++Ir23ap4trzDFzAPwAs6Ieev8dY+8tpvcIzJnZWCVCsdBS37NLsjn35blSlBoBF9UrGcQIWA1GJyzYEyp389tz7kz8q7NtfubVvf3mN6ZZeyueb5T4jgDU36cX6TgKrGagPpn54YZ8mNnJEt7gFCwDx+YsWnmKcfTTcALBGV2T/kQCWwzOuKDMqBApaVQg4Mps0wOeuXA1NTjV9Dz4z7AHRBhmUiGXQWxat71+TP56WGRUFlFRDwPK0Ko6UHUfCIQ0AC3siY98DosAqfzj5ffuDws/uEGGJWmYU6k5rWietZsbKTq0e1fAGgDW6IrsPMTXhyIGYxEox82TyJ9A0JIflWUQ4AYpnXHG0vDnbOrNC9gFgYU9k6HOnstIQZihgUfHjqR9coZhZ1QLUo1Ayyue8o6IHcd31AF0I5RUfgAUsT+PYEhkC9aVNe+7s5m8xbt2fy7PFHgluAFhC53SSlLfWRNMrBLK6KspFK1iiUCit5wOgfn/Bw+iG8g3Aii32w1YgG/1W0dGD2M574JkAJuLOh5OLK7IMSiAkDbo7otXU5zZvfi0ASvPM06EMs2mXX7HPALDYrukuQUNXPbxUac7F0171rHOj+vLm79YUNKfpJqAAAGyN/y+br5qljn4PADvaH12HXLvkcCbOvycXHymixtWJgPXFzZtuDnqN06eZWh4tVvlis6G3hcEPDgDzuyHz17LG0FyYq4B1bvMPmsPHrlQ4ki8w949Z5Zk38vEBG+abTzk7mEj4mnORsElG0ptluv02lSnpYRny3SlJvYVC+TDPND5bMlYYCH8Wad6zZGYFS+ChtNgRn0NP7diXFk2z6lAKUGNs9h8C+VqKYk0liYRPVE/JoB25ceuhGDRFrCtKU+YQYINdyDvEbeuEwn4IZfmGWHM71ti3BEQuIvYRABgQf3/6tfvaMjPyzOK3/xArFV75/cnXKx9Pvm49XSrYeqng8/rJhpdqRd7ADwItCI8C5pDSEbAgozUleySbqMtcZqLKK4Ia8O+R0vCiTcftEAvF0hAPgjFrdSnpzKRBDAxWfuV+63pTMc7F0b8WnxR+euGUojVSdE3oKSD5Io3jdqVhO+QhwB8NBO8VtOF4YMy1wX6M9QDPWF77ZR9LPIxwPwXqlgIjL7px3B7Lw8jjuNnG/VS7vXP+HvshGLU/nbMXb5+7yXZEzW1plO6cKTv+IGvEJHwwYCQjIYElOsnjURadEherriaNyDipMJ5AzSM1jD7ia55dzwItjeOpo3axYDtPgWfbWhRoI1Arb370vXCAOQxW+fzoP+5w5gUm/+H6rsPTRT+Q8qVYaJGAvxP0JoJpjDSO1dN25fIeTi+kybuVp76cNhramh6GP4Wuht8HoGIn7Qrl2/ALL4GO7dFUdlwu36/zG/l3FwUsDvsAcp/7QI1e24g18saVr3bsi3e37EvTW3apoODNxDG2xst5Y6suJz8W4XTZXNlLenJXk1Lj0ngZMALNA279cHYBe/artbB+KdvFl4U0r6CLTIsIwL8XV6fmeAZitj6omqPB9XYYnJVf5t+9zjwBWETlL2y8Xfn85m86WgE4zyNldBxQOM0nd5O4no5qWJJU3nrAo5SMQHtAooUAZue6PHh5ID5iWtm2S5Vt+9IcgzfFog5T4kPRS/ajt/LvrYNI9jHnj9vn58/98+0rirXxHE4dm5WJBdQTVd3v2nPtosujqb7hx2dH0Q2LFTgApLEwOGfHLnULWGQRDJ7jQfOMi0xuRJL/2/dG0P8Q2Z+//GfpF/et/3yn/MZH35VLS789GgdVn6nNV2aASbk6WEbkM5a4YbPtKB+UAuA05cZWKEXCKQzXYHb+ktfKxoM4/5f9qXdu735DzmIFWboPoGZ2Yn7G1irfGs4UsF279IgraJxlHoaN5ymp6Li1Osd+gSnpaVLlk9g6T3N59ehU+gxrrq89+YWIczu85S27NLvH+6tEdEKZAiYVICDFRk3XhNdEBM+obPAAudusbJjy7He6aIuswBS4nrwvXk41UJPqmDlgCqd5LyGTBpQ3KR/yqyOArsDgmlV5A2vHyaa6BhlTLfAj37UbZ29s7S9PbewvFQqRHCkjMwfM9ZcP/Y6pfDLsTR5QgcER9BFV3sDeUbIMHBVxzmrNTMOLPdYoDNtfP70hIgWt6HE7tkMRaibVHMjq24M2mloIMCgfdMFUHwaVZ7OJK326zKSQxq0HCxPWfduDesw5FJiSHufQJHacTQbxV9/8m8VWjUUNrAfL5HG+NDE9AWy3S+VDOosrb+ykjFV5NhwQ3wQHRP6sUrzX6kjtj+vXeHh2ldPsoyNlZ+XMtQ1RpBqy7X70BLCgEhS7RATp8ibuEPFbiYwHZQ0YtVH0xenqTioVPZvK9AywHIa4Q6lt5UP2DAJmYXD9UDYMVZBkORQbrSDCmBX1DDDXVz7iN+KwAdSifPC+VAnT4n19L80SFC+fWUqe639rjO/GMsvRkFHPAJNyFWtH4icR8Ww6Y703fchDRmVDQ2WqbByW3dkX2xut8Yxu1U01UCaGbtJllqXZa3KgBSknvbJx8a7wZ0xsrddsM9RVPugyectybEhbBgGiVXZ9MDaV11PApHCdwr4IhJeblELZkA6VnDMnttaX2BpRYiu90GVLzEgK+3yz7pUBMu3HANT1vHXHqFUyY8dPzwHbZRUf5sbK5WaFeHmEwSWddwyiHSXLD2q27cv2AYhvhskEWv4Ao0aFqaOK1IV6DlhQjpdCxZczT8Ad9+bldeWklI0932Cbph3aaE6La1+a+L4AFigfxtFprG8O2mjyMmbSBQMrOzWTOIGmTTzdpPcFMDdQ8VNY8ROb4vCFIJ/tEnl6mpiDVzMXoP+/97CwgR4QqYojpUunvKTMrGM2LwUYZNrnOi5dBPsyw6SgXVY+NNDpDHFyeNYLVR7tOL4pNi53BG+rnTzb5e0bYFIxSnW5KZxHSYAWbe1obH9Doq5Ti1Umqga8EtSi4rOK6ytgKt3l5rG2nbTdUOybHkbkb0KFY5VriVCgnq4EqqW8ngZdX/loT9OjPlxS1hvt34IfvQ97KCanNS/4lbNxOeR8eq4Y9RUwbhAUDtpSPrwulRUpMyXlFYK7MPHJvw9D42dp5jzIfQ7Nh2szZzccqhvhTmRd+5s12ZNSyvbs94Ypy0/NpnGw2I9Dfd8Bkx7gjbkqvpn0iR6UzfULOLg9izt9usQ8EcB2WcWH2b6I5/1bDtGhc1jVn9np0a+Oo+rUAtgwH/qIKYo1iPOCDTgIdPX2Eu2LvGxmaDc0tyt9U8gVRYjvwIrb9qWpPd/GiPTiXXIeAcxlLU75/2CRpSiSqjns81VDl6Wy+LZdqrBXlsa3EuAtZ1UOlwFplwdvnr/vtZYVF4Zvt9S8JHs8sHRVQS8qqBn5p86WXZo9KTPZ/wAAAP//F9yOWgAAAAZJREFUAwCojmmKbETW3gAAAABJRU5ErkJggg==";
+
+      const root = document.documentElement;
+      const shellLogo = document.getElementById('shellLogo');
+      shellLogo.src = LOGO_LIGHT;
+
+      const toastEl = document.getElementById('dsToast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('Trình duyệt không hỗ trợ sao chép tự động'); }
+        document.body.removeChild(ta);
+      }
+
+      const copyMermaidBtn = document.getElementById('copyMermaidBtn');
+      copyMermaidBtn.addEventListener('click', () => {
+        const mermaidTheme = "%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#eef7ff', 'primaryTextColor': '#073a5f', 'primaryBorderColor': '#0e70b8', 'lineColor': '#334155', 'secondaryColor': '#dbeeff', 'tertiaryColor': '#fefce8', 'fontFamily': 'Plus Jakarta Sans, sans-serif', 'fontSize': '12px'}}}%%";
+        copyText(mermaidTheme, 'Đã sao chép Mermaid Cobalt Glass Theme!');
+      });
+
+      document.querySelectorAll('[data-canvas-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-canvas-mode]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          root.setAttribute('data-canvas', btn.getAttribute('data-canvas-mode'));
+        });
+      });
+
+      const sidebarFilter = document.getElementById('sidebarFilter');
+      const navLinks = Array.from(document.querySelectorAll('.ds-nav-link'));
+      sidebarFilter.addEventListener('input', () => {
+        const q = sidebarFilter.value.trim().toLowerCase();
+        navLinks.forEach((link) => {
+          link.parentElement.style.display = link.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          navLinks.forEach((l) => l.classList.remove('active'));
+          link.classList.add('active');
+        });
+      });
+
+      /* 3. DESIGN TOKENS */
+      const colorTokens = [
+        { name: 'Nền Sơ đồ (Canvas)', token: '--diag-canvas', hex: '#f8fbff', fg: '#0f0f0f', role: 'Kế thừa nền IVB Sunlit Sky' },
+        { name: 'Bề mặt Khối (Node)', token: '--diag-node-fill', hex: '#ffffff', fg: '#0f0f0f', role: 'Nền mặc định cho khối UML, BPMN, ERD' },
+        { name: 'Bề mặt Xanh nhạt', token: '--diag-node-fill-tint', hex: '#eef7ff', fg: '#073a5f', role: 'Cổng Gateway, Interface, nền Lane' },
+        { name: 'Nền Tiêu đề Khối', token: '--diag-node-header-fill', hex: '#dbeeff', fg: '#0a5285', role: 'Tiêu đề bảng ERD, Thanh kích hoạt' },
+        { name: 'Nền Thanh Pool', token: '--diag-pool-header-fill', hex: '#e0f2fe', fg: '#073a5f', role: 'Thanh tiêu đề dọc BPMN Pool/Lane' },
+        { name: 'Viền Chính (Primary)', token: '--diag-stroke-primary', hex: '#0e70b8', fg: '#ffffff', role: 'Khối Lớp, Tác vụ BPMN, Cổng rẽ nhánh' },
+        { name: 'Viền Đậm Thương hiệu', token: '--diag-stroke-strong', hex: '#073a5f', fg: '#ffffff', role: 'Ranh giới hệ thống, Fork/Join, hình thoi' },
+        { name: 'Đường nối (Connector)', token: '--diag-stroke-connector', hex: '#30343b', fg: '#ffffff', role: 'Luồng tuần tự, Liên kết, Lifeline' },
+        { name: 'Viền Phụ / Hệ thống ngoài', token: '--diag-stroke-muted', hex: '#8f96a3', fg: '#ffffff', role: 'Hệ thống ngoài, đường phân cách nhẹ' },
+        { name: 'Sự kiện Bắt đầu BPMN', token: '--diag-event-start', hex: '#047857', fg: '#ffffff', role: 'Vòng tròn Start (nền #e5f6ea)' },
+        { name: 'Sự kiện Trung gian BPMN', token: '--diag-event-interm', hex: '#b45309', fg: '#ffffff', role: 'Vòng kép Intermediate (nền #fef3c7)' },
+        { name: 'Sự kiện Kết thúc BPMN', token: '--diag-event-end', hex: '#e11d48', fg: '#ffffff', role: 'Vòng dày 3.5px End (nền #fde8e8)' },
+        { name: 'Chữ Nhãn chính', token: '--diag-text-primary', hex: '#0f0f0f', fg: '#ffffff', role: 'Chữ 12px thuộc tính, thông điệp, nhãn' },
+        { name: 'Chữ Tiêu đề Khối', token: '--diag-text-brand', hex: '#073a5f', fg: '#ffffff', role: 'Tên Lớp, Bảng ERD, Pool 12px đậm' },
+        { name: 'Ghi chú (Annotation)', token: '--diag-note-fill', hex: '#fefce8', fg: '#713f12', role: 'Thẻ ghi chú UML/BPMN (viền #eab308)' },
+        { name: 'Điểm nhấn Solar', token: '--cds-brand-yellow-cta', hex: '#facc15', fg: '#0f172a', role: 'Điểm nhấn Solar Yellow IVB cho ghi chú & CTA' }
+      ];
+
+      const colorGrid = document.getElementById('colorGrid');
+      colorTokens.forEach((c) => {
+        const card = document.createElement('div');
+        card.className = 'swatch-card';
+        card.title = 'Nhấn để sao chép ' + c.hex;
+        card.innerHTML =
+          '<div class="swatch-fill" style="background:' + c.hex + '; color:' + c.fg + ';">' + c.hex + '</div>' +
+          '<div class="swatch-meta">' +
+            '<div class="swatch-name">' + c.name + '</div>' +
+            '<div class="swatch-token">' + c.token + '</div>' +
+            '<div class="swatch-role">' + c.role + '</div>' +
+          '</div>';
+        card.addEventListener('click', () => copyText(c.hex, 'Đã sao chép ' + c.hex + ' (' + c.token + ')'));
+        colorGrid.appendChild(card);
+      });
+
+      const typeSpecs = [
+        { token: '--diag-font-size (KHÓA)', family: 'Plus Jakarta Sans', spec: '12px / 16px · 500', role: 'Mặc định bắt buộc cho mọi nhãn khối, tác vụ, hành động và luồng', sample: 'Gọi &amp; Ghi chú 1 chạm' },
+        { token: 'Tiêu đề Khối (Class / ERD)', family: 'Plus Jakarta Sans', spec: '12px / 16px · 700', role: 'Tên Lớp, tên Bảng ERD, tên Pool/Lane, Ranh giới hệ thống', sample: 'HoSoKhachHang' },
+        { token: 'Lớp / Phương thức Trừu tượng', family: 'Plus Jakarta Sans Italic', spec: '12px / 16px · 700i', role: 'Chuẩn OMG UML 2.5 cho lớp và phương thức trừu tượng (in nghiêng)', sample: 'HoSoTinDung' },
+        { token: 'Thuộc tính & Phương thức', family: 'IBM Plex Mono', spec: '12px / 16px · 400', role: 'Phạm vi truy cập (-, +, #), kiểu dữ liệu và cột bảng ERD', sample: '- maKH: UUID' },
+        { token: 'Stereotype & Điều kiện', family: 'IBM Plex Mono', spec: '12px / 16px · 500', role: 'UML «include», «extend», «interface», [điều kiện], khóa PK/FK/UK', sample: '«include»  [duNoVay <= 5]' },
+        { token: 'Tiêu đề Khung Sơ đồ', family: 'Plus Jakarta Sans', spec: '16px / 22px · 700', role: 'Chỉ dùng cho tiêu đề khung ngoài cùng (không dùng trong nút)', sample: 'UC-01: IVB Retail RM CRM' }
+      ];
+      document.getElementById('typeTableWrap').innerHTML =
+        '<table class="ds-spec-table"><thead><tr><th>Token / Vai trò</th><th>Phông chữ</th><th>Cỡ / Dòng / Độ đậm</th><th>Phạm vi áp dụng</th><th>Mẫu thực tế (12px)</th></tr></thead><tbody>' +
+        typeSpecs.map((t) => {
+          const isMono = t.family.includes('Mono');
+          const isItalic = t.family.includes('Italic');
+          const isTitle = t.spec.startsWith('16px');
+          const st = 'font-family:' + (isMono ? 'var(--cds-font-mono)' : 'var(--cds-font-sans)') + '; font-size:' + (isTitle ? '16px' : '12px') + '; font-weight:' + (t.spec.includes('700') ? '700' : '500') + ';' + (isItalic ? 'font-style:italic;' : '');
+          return '<tr><td class="mono">' + t.token + '</td><td>' + t.family + '</td><td class="mono">' + t.spec + '</td><td>' + t.role + '</td><td style="' + st + '">' + t.sample + '</td></tr>';
+        }).join('') +
+        '</tbody></table>';
+
+      const strokeSpecs = [
+        { token: '--diag-stroke-thin', value: '1.5px · nét liền', usage: 'Khối UML, Liên kết, Gọi đồng bộ, BPMN Start Event, Sequence Flow', svg: '<line x1="8" y1="14" x2="112" y2="14" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' },
+        { token: '--diag-stroke-medium', value: '2.0px · nét liền', usage: 'Cổng Gateway BPMN, viền Pool, khối Kiến trúc trọng tâm', svg: '<line x1="8" y1="14" x2="112" y2="14" stroke="var(--diag-stroke-primary)" stroke-width="2" />' },
+        { token: '--diag-stroke-thick', value: '3.5px · nét liền', usage: 'Vòng tròn BPMN End Event, thanh đồng bộ UML Fork / Join', svg: '<line x1="8" y1="14" x2="112" y2="14" stroke="var(--diag-event-end)" stroke-width="3.5" />' },
+        { token: '--diag-dash-uml', value: '1.5px · 6 4', usage: 'UML «include», «extend», Phụ thuộc, Thực thi, Phản hồi, Lifeline', svg: '<line x1="8" y1="14" x2="112" y2="14" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-open-v)"/>' },
+        { token: '--diag-dash-bpmn-msg', value: '1.5px · 6 4', usage: 'BPMN Message Flow (tròn rỗng đầu nguồn + tam giác rỗng đích)', svg: '<line x1="12" y1="14" x2="108" y2="14" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#m-bpmn-circle)" marker-end="url(#m-bpmn-msg-arrow)"/>' },
+        { token: '--diag-dash-assoc', value: '1.5px · 2 3', usage: 'BPMN Data Association & đường nối ghi chú văn bản', svg: '<line x1="8" y1="14" x2="112" y2="14" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="2 3" marker-end="url(#m-open-v)"/>' },
+        { token: 'Kế thừa UML', value: '1.5px · nét liền', usage: 'Kế thừa (nét liền) / Thực thi Interface (nét đứt) + tam giác rỗng', svg: '<line x1="8" y1="14" x2="106" y2="14" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-hollow-tri)"/>' }
+      ];
+      document.getElementById('strokeTableWrap').innerHTML =
+        '<table class="ds-spec-table"><thead><tr><th>Token / Mẫu nét</th><th>Thông số nét</th><th>Mẫu hiển thị</th><th>Ứng dụng chuẩn</th></tr></thead><tbody>' +
+        strokeSpecs.map((s) =>
+          '<tr><td class="mono">' + s.token + '</td><td class="mono">' + s.value + '</td><td><svg width="124" height="28" viewBox="0 0 124 28">' + s.svg + '</svg></td><td>' + s.usage + '</td></tr>'
+        ).join('') +
+        '</tbody></table>';
+
+      const sizingTokens = [
+        { token: '--diag-grid-step', val: '8px', desc: 'Bước lưới căn chỉnh nút và điểm nối dây' },
+        { token: '--diag-node-pad', val: '12px / 16px', desc: 'Khoảng đệm dọc / ngang bên trong nút' },
+        { token: '--diag-task-size', val: '144 × 72px', desc: 'Kích thước chuẩn Tác vụ BPMN & Hành động UML' },
+        { token: '--diag-event-d', val: '36 × 36px', desc: 'Đường kính chuẩn Sự kiện Start / Interm / End' },
+        { token: '--diag-gateway-d', val: '44 × 44px', desc: 'Kích thước hình thoi Gateway BPMN & Decision' },
+        { token: '--diag-class-min-w', val: '184px', desc: 'Chiều rộng tối thiểu khối Class / Interface' },
+        { token: '--diag-erd-min-w', val: '208px', desc: 'Chiều rộng tối thiểu bảng ERD (PK/FK/Kiểu)' },
+        { token: '--diag-gutter', val: '48px – 64px', desc: 'Khoảng hở tối thiểu giữa các khối liền kề' }
+      ];
+      document.getElementById('sizingGrid').innerHTML = sizingTokens.map((sz) =>
+        '<div class="surface-card" style="padding:14px;">' +
+          '<div style="font-size:18px; font-weight:700; color:var(--cds-text-heading-brand);">' + sz.val + '</div>' +
+          '<div class="mono" style="color:var(--cds-interactive); margin:4px 0;">' + sz.token + '</div>' +
+          '<div style="font-size:12px; color:var(--cds-text-secondary);">' + sz.desc + '</div>' +
+        '</div>'
+      ).join('');
+
+      document.getElementById('copyTokensCssBtn').addEventListener('click', () => {
+        const css = document.getElementById('diagram-tokens-css').textContent.trim();
+        copyText(css, 'Đã sao chép diagram-tokens.css vào clipboard!');
+      });
+
+      document.getElementById('downloadTokensJsonBtn').addEventListener('click', () => {
+        const payload = {
+          $schema: 'https://tr.designtokens.org/format/',
+          name: 'Diagramming - Design System (VN)',
+          version: '1.0.0',
+          inheritsFrom: 'IVB Cobalt Liquid Glass v2.0 (Light-Only)',
+          mandatoryTypographyDefault: '12px',
+          colors: Object.fromEntries(colorTokens.map((c) => [c.token, { $type: 'color', $value: c.hex, $description: c.role }])),
+          typography: {
+            defaultFontFamily: 'Plus Jakarta Sans, sans-serif',
+            monoFontFamily: 'IBM Plex Mono, monospace',
+            defaultFontSize: '12px',
+            defaultLineHeight: '16px'
+          },
+          strokes: {
+            thin: '1.5px', medium: '2px', thick: '3.5px',
+            dashUml: '6 4', dashBpmnMessage: '6 4', dashAssociation: '2 3'
+          },
+          sizing: Object.fromEntries(sizingTokens.map((s) => [s.token, s.val]))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ivb-cobalt-diagram-tokens.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống ivb-cobalt-diagram-tokens.json!');
+      });
+
+      /* 4. TẠO THẺ KÝ HIỆU */
+      function renderNotationCards(containerId, items) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = items.map((item, idx) => {
+          const svgId = containerId + '-svg-' + idx;
+          return '<div class="notation-card">' +
+            '<div class="notation-canvas">' +
+              '<svg id="' + svgId + '" class="diag-svg" width="' + item.w + '" height="' + item.h + '" viewBox="0 0 ' + item.w + ' ' + item.h + '">' + item.svg + '</svg>' +
+            '</div>' +
+            '<div class="notation-footer">' +
+              '<div class="notation-footer-top">' +
+                '<span class="notation-name">' + item.name + '</span>' +
+                '<button type="button" class="copy-svg-btn" data-copy-svg="' + svgId + '">Sao chép SVG</button>' +
+              '</div>' +
+              '<div class="notation-spec">' + item.spec + '</div>' +
+              '<div class="notation-desc">' + item.desc + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* 5. UML 2.5 */
+      renderNotationCards('grid-uml-usecase', [
+        {
+          name: 'Tác nhân (Actor)', spec: 'Hình người que · Nhãn 12px', desc: 'Người dùng hoặc hệ thống bên ngoài tương tác với hệ thống.',
+          w: 120, h: 92,
+          svg: '<circle cx="60" cy="18" r="9" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<line x1="60" y1="27" x2="60" y2="52" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<line x1="42" y1="36" x2="78" y2="36" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<line x1="60" y1="52" x2="45" y2="69" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<line x1="60" y1="52" x2="75" y2="69" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<text x="60" y="86" text-anchor="middle" class="brand-lbl">Chuyên viên RM</text>'
+        },
+        {
+          name: 'Ranh giới Hệ thống', spec: 'Chữ nhật rx=0 · Nét liền 1.5px', desc: 'Khung góc vuông xác định phạm vi chức năng thuộc hệ thống.',
+          w: 184, h: 96,
+          svg: '<rect x="10" y="8" width="164" height="80" rx="0" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<text x="92" y="26" text-anchor="middle" class="brand-lbl">IVB RM App</text>' +
+               '<ellipse cx="92" cy="58" rx="58" ry="18" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="92" y="62" text-anchor="middle">Tạo Lead nhanh</text>'
+        },
+        {
+          name: 'Ca sử dụng (Use Case)', spec: 'Hình bầu dục · Viền 1.5px', desc: 'Một mục tiêu/chức năng nghiệp vụ hoàn chỉnh (Động từ + Danh từ).',
+          w: 176, h: 72,
+          svg: '<ellipse cx="88" cy="36" rx="76" ry="24" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="88" y="40" text-anchor="middle">Xem hồ sơ 360°</text>'
+        },
+        {
+          name: 'Liên kết (Association)', spec: 'Nét liền · Không mũi tên', desc: 'Đường giao tiếp giữa Tác nhân và Ca sử dụng.',
+          w: 180, h: 52,
+          svg: '<line x1="16" y1="26" x2="164" y2="26" stroke="var(--diag-stroke-connector)" stroke-width="1.5"/>' +
+               '<text x="90" y="18" text-anchor="middle" class="muted-lbl">tương tác</text>'
+        },
+        {
+          name: 'Quan hệ «include»', spec: 'Nét đứt 6 4 · Mũi tên V mở', desc: 'Hành vi con bắt buộc luôn chạy cùng Ca sử dụng gốc.',
+          w: 184, h: 56,
+          svg: '<line x1="14" y1="34" x2="164" y2="34" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-open-v)"/>' +
+               '<text x="90" y="22" text-anchor="middle" class="mono-lbl">«include»</text>'
+        },
+        {
+          name: 'Quan hệ «extend»', spec: 'Nét đứt 6 4 · Mũi tên V mở', desc: 'Hành vi mở rộng tùy chọn khi thỏa điều kiện đặc biệt.',
+          w: 184, h: 56,
+          svg: '<line x1="14" y1="34" x2="164" y2="34" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-open-v)"/>' +
+               '<text x="90" y="22" text-anchor="middle" class="mono-lbl">«extend»</text>'
+        }
+      ]);
+
+      renderNotationCards('grid-uml-class', [
+        {
+          name: 'Lớp (Class — 3 ngăn)', spec: 'Chữ nhật rx=0 · Chữ 12px', desc: 'Lớp cụ thể gồm: Tên lớp, Thuộc tính và Phương thức.',
+          w: 210, h: 122,
+          svg: '<rect x="5" y="4" width="200" height="114" rx="0" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<rect x="5" y="4" width="200" height="28" rx="0" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="105" y="22" text-anchor="middle" class="brand-lbl">HoSoKhachHang</text>' +
+               '<text x="14" y="48" class="mono-lbl">- maKH: UUID</text>' +
+               '<text x="14" y="65" class="mono-lbl">- duNoVay: Decimal</text>' +
+               '<line x1="5" y1="74" x2="205" y2="74" stroke="var(--diag-stroke-primary)" stroke-width="1.2"/>' +
+               '<text x="14" y="91" class="mono-lbl">+ goiNhanh(): void</text>' +
+               '<text x="14" y="108" class="mono-lbl">+ luuGhiChu(): Boolean</text>'
+        },
+        {
+          name: 'Lớp Trừu tượng (Abstract)', spec: 'Tên in nghiêng · «abstract»', desc: 'Không khởi tạo trực tiếp; định nghĩa khuôn mẫu cho lớp con.',
+          w: 210, h: 112,
+          svg: '<rect x="5" y="4" width="200" height="104" rx="0" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<rect x="5" y="4" width="200" height="40" rx="0" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<text x="105" y="20" text-anchor="middle" class="mono-lbl muted-lbl">«abstract»</text>' +
+               '<text x="105" y="36" text-anchor="middle" class="brand-lbl" font-style="italic">HoSoTinDung</text>' +
+               '<text x="14" y="62" class="mono-lbl"># ngayTao: Date</text>' +
+               '<line x1="5" y1="72" x2="205" y2="72" stroke="var(--diag-stroke-strong)" stroke-width="1.2"/>' +
+               '<text x="14" y="92" class="mono-lbl" font-style="italic">+ kiemTra(): Boolean</text>'
+        },
+        {
+          name: 'Giao diện (Interface)', spec: 'Stereotype «interface»', desc: 'Hợp đồng phương thức công khai do các lớp thực thi.',
+          w: 210, h: 102,
+          svg: '<rect x="5" y="4" width="200" height="94" rx="0" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<rect x="5" y="4" width="200" height="40" rx="0" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="105" y="20" text-anchor="middle" class="mono-lbl muted-lbl">«interface»</text>' +
+               '<text x="105" y="36" text-anchor="middle" class="brand-lbl">IThongBao</text>' +
+               '<text x="14" y="64" class="mono-lbl">+ guiEmail(to): void</text>' +
+               '<text x="14" y="82" class="mono-lbl">+ guiPush(id): void</text>'
+        },
+        {
+          name: 'Kiểu Liệt kê (Enumeration)', spec: 'Stereotype «enumeration»', desc: 'Tập hợp đóng các hằng số giá trị hợp lệ.',
+          w: 200, h: 112,
+          svg: '<rect x="5" y="4" width="190" height="104" rx="0" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<rect x="5" y="4" width="190" height="40" rx="0" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="100" y="20" text-anchor="middle" class="mono-lbl muted-lbl">«enumeration»</text>' +
+               '<text x="100" y="36" text-anchor="middle" class="brand-lbl">PhanKhucKH</text>' +
+               '<text x="14" y="62" class="mono-lbl">LEAD_MOI</text>' +
+               '<text x="14" y="79" class="mono-lbl">KHACH_CIF</text>' +
+               '<text x="14" y="96" class="mono-lbl">KHACH_VAY</text>'
+        },
+        {
+          name: 'Liên kết (Association)', spec: 'Nét liền · Bản số', desc: 'Liên kết cấu trúc giữa các lớp kèm vai trò và bản số.',
+          w: 210, h: 52,
+          svg: '<line x1="14" y1="28" x2="196" y2="28" stroke="var(--diag-stroke-connector)" stroke-width="1.5"/>' +
+               '<text x="20" y="20" class="mono-lbl">1</text>' +
+               '<text x="105" y="18" text-anchor="middle" class="muted-lbl">có nhật ký</text>' +
+               '<text x="174" y="20" class="mono-lbl">0..*</text>'
+        },
+        {
+          name: 'Kế thừa (Inheritance)', spec: 'Nét liền + Tam giác rỗng', desc: 'Quan hệ "là một" trỏ từ lớp con lên lớp cha.',
+          w: 210, h: 52,
+          svg: '<line x1="14" y1="28" x2="188" y2="28" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-hollow-tri)"/>' +
+               '<text x="98" y="18" text-anchor="middle" class="muted-lbl">kế thừa</text>'
+        },
+        {
+          name: 'Thực thi (Realization)', spec: 'Nét đứt 6 4 + Tam giác rỗng', desc: 'Lớp cài đặt hợp đồng do một Interface quy định.',
+          w: 210, h: 52,
+          svg: '<line x1="14" y1="28" x2="188" y2="28" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-hollow-tri)"/>' +
+               '<text x="98" y="18" text-anchor="middle" class="muted-lbl">thực thi</text>'
+        },
+        {
+          name: 'Hợp thành (Composition)', spec: 'Nét liền + Thoi đặc', desc: 'Sở hữu vòng đời chặt; thành phần bị hủy theo đối tượng chủ.',
+          w: 210, h: 52,
+          svg: '<line x1="20" y1="28" x2="196" y2="28" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-start="url(#m-comp-diamond)"/>' +
+               '<text x="108" y="18" text-anchor="middle" class="muted-lbl">sở hữu chặt</text>' +
+               '<text x="174" y="44" class="mono-lbl">1..*</text>'
+        },
+        {
+          name: 'Tập hợp (Aggregation)', spec: 'Nét liền + Thoi rỗng', desc: 'Quan hệ chứa lỏng; thành phần có thể tồn tại độc lập.',
+          w: 210, h: 52,
+          svg: '<line x1="20" y1="28" x2="196" y2="28" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-start="url(#m-aggr-diamond)"/>' +
+               '<text x="108" y="18" text-anchor="middle" class="muted-lbl">bao gồm</text>' +
+               '<text x="174" y="44" class="mono-lbl">0..*</text>'
+        },
+        {
+          name: 'Phụ thuộc (Dependency)', spec: 'Nét đứt 6 4 + Mũi tên V mở', desc: 'Tham chiếu tạm thời (ví dụ qua tham số hoặc gọi dịch vụ).',
+          w: 210, h: 52,
+          svg: '<line x1="14" y1="28" x2="192" y2="28" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-open-v)"/>' +
+               '<text x="102" y="18" text-anchor="middle" class="mono-lbl">«use»</text>'
+        }
+      ]);
+
+      renderNotationCards('grid-uml-sequence', [
+        {
+          name: 'Đường sinh mạng (Lifeline)', spec: 'Hộp tên gạch chân + Nét đứt', desc: 'Biểu diễn một đối tượng/dịch vụ tham gia theo trục thời gian dọc.',
+          w: 150, h: 100,
+          svg: '<rect x="18" y="6" width="114" height="32" rx="0" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="75" y="26" text-anchor="middle" class="brand-lbl" text-decoration="underline">:RMCRMAPI</text>' +
+               '<line x1="75" y1="38" x2="75" y2="94" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4"/>'
+        },
+        {
+          name: 'Thanh kích hoạt (Activation)', spec: 'Chữ nhật rộng 12px', desc: 'Khoảng thời gian đối tượng đang thực thi xử lý tác vụ.',
+          w: 150, h: 100,
+          svg: '<line x1="75" y1="6" x2="75" y2="94" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4"/>' +
+               '<rect x="69" y="22" width="12" height="54" rx="0" fill="var(--diag-activation-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="90" y="53" class="muted-lbl">đang xử lý</text>'
+        },
+        {
+          name: 'Thông điệp Đồng bộ (Sync)', spec: 'Nét liền + Tam giác đặc', desc: 'Bên gọi chờ cho đến khi nhận được kết quả phản hồi.',
+          w: 196, h: 56,
+          svg: '<line x1="14" y1="34" x2="178" y2="34" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+               '<text x="98" y="22" text-anchor="middle" class="mono-lbl">luuGhiChuGoi(dto)</text>'
+        },
+        {
+          name: 'Thông điệp Bất đồng bộ', spec: 'Nét liền + Mũi tên V mở', desc: 'Gửi sự kiện không chặn (fire-and-forget).',
+          w: 196, h: 56,
+          svg: '<line x1="14" y1="34" x2="178" y2="34" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-open-v)"/>' +
+               '<text x="98" y="22" text-anchor="middle" class="mono-lbl">dongNhacViec(T3)</text>'
+        },
+        {
+          name: 'Thông điệp Phản hồi (Return)', spec: 'Nét đứt 6 4 + Mũi tên V mở', desc: 'Trả quyền điều khiển và dữ liệu về cho bên gọi.',
+          w: 196, h: 56,
+          svg: '<line x1="182" y1="34" x2="18" y2="34" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-open-v)"/>' +
+               '<text x="98" y="22" text-anchor="middle" class="mono-lbl">201 Created {maKH}</text>'
+        },
+        {
+          name: 'Khung Kết hợp (alt / opt)', spec: 'Thẻ ngũ giác + [Điều kiện]', desc: 'Rẽ nhánh có điều kiện (alt / opt / loop) trong sơ đồ tuần tự.',
+          w: 196, h: 98,
+          svg: '<rect x="8" y="6" width="180" height="86" rx="0" fill="none" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<polygon points="8,6 48,6 48,20 40,28 8,28" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<text x="24" y="21" text-anchor="middle" class="mono-lbl brand-lbl">alt</text>' +
+               '<text x="58" y="22" class="mono-lbl">[coNhacViecT3]</text>' +
+               '<line x1="8" y1="54" x2="188" y2="54" stroke="var(--diag-stroke-strong)" stroke-width="1.2" stroke-dasharray="5 4"/>' +
+               '<text x="18" y="74" class="mono-lbl">[else] Chỉ lưu nhật ký</text>'
+        }
+      ]);
+
+      renderNotationCards('grid-uml-activity', [
+        {
+          name: 'Nút Bắt đầu (Initial)', spec: 'Chấm tròn đặc r=9px', desc: 'Điểm khởi đầu của Sơ đồ Hoạt động hoặc Máy trạng thái.',
+          w: 120, h: 76,
+          svg: '<circle cx="60" cy="28" r="9" fill="var(--diag-stroke-strong)"/>' +
+               '<text x="60" y="60" text-anchor="middle" class="muted-lbl">Bắt đầu</text>'
+        },
+        {
+          name: 'Nút Kết thúc (Final)', spec: 'Vòng tâm r=12 / r=7', desc: 'Kết thúc toàn bộ luồng hoạt động hoặc vòng đời đối tượng.',
+          w: 120, h: 76,
+          svg: '<circle cx="60" cy="28" r="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<circle cx="60" cy="28" r="7" fill="var(--diag-stroke-strong)"/>' +
+               '<text x="60" y="60" text-anchor="middle" class="muted-lbl">Kết thúc</text>'
+        },
+        {
+          name: 'Hành động (Action)', spec: 'Chữ nhật bo tròn rx=14', desc: 'Bước xử lý nguyên tử bên trong Sơ đồ Hoạt động.',
+          w: 170, h: 72,
+          svg: '<rect x="13" y="14" width="144" height="44" rx="14" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="85" y="40" text-anchor="middle">Đồng bộ Core / LOS</text>'
+        },
+        {
+          name: 'Trạng thái (State)', spec: 'Bo tròn + Ngăn hành vi', desc: 'Trạng thái đối tượng kèm hành vi entry / do / exit.',
+          w: 176, h: 86,
+          svg: '<rect x="8" y="6" width="160" height="74" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="88" y="25" text-anchor="middle" class="brand-lbl">ChoPheDuyet</text>' +
+               '<line x1="8" y1="34" x2="168" y2="34" stroke="var(--diag-stroke-primary)" stroke-width="1.2"/>' +
+               '<text x="18" y="52" class="mono-lbl">entry / baoQuanLy()</text>' +
+               '<text x="18" y="69" class="mono-lbl">exit / ghiNhatKy()</text>'
+        },
+        {
+          name: 'Rẽ nhánh / Hợp nhất', spec: 'Hình thoi 36×36 + [Guard]', desc: 'Điều hướng luồng theo các điều kiện loại trừ lẫn nhau.',
+          w: 176, h: 84,
+          svg: '<polygon points="88,16 108,36 88,56 68,36" fill="var(--diag-gateway-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<line x1="108" y1="36" x2="160" y2="36" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+               '<text x="132" y="26" text-anchor="middle" class="mono-lbl">[hợp lệ]</text>' +
+               '<text x="88" y="76" text-anchor="middle" class="muted-lbl">Decision / Merge</text>'
+        },
+        {
+          name: 'Thanh Tách / Nhập (Fork/Join)', spec: 'Thanh đặc dày 6px', desc: 'Tách thành nhiều luồng song song (Fork) hoặc chờ đồng bộ (Join).',
+          w: 170, h: 84,
+          svg: '<line x1="85" y1="6" x2="85" y2="30" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+               '<rect x="25" y="34" width="120" height="6" rx="1" fill="var(--diag-stroke-strong)"/>' +
+               '<line x1="50" y1="40" x2="50" y2="74" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+               '<line x1="120" y1="40" x2="120" y2="74" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>'
+        },
+        {
+          name: 'Kết thúc nhánh (Flow Final)', spec: 'Tròn r=11 + Dấu chéo ×', desc: 'Dừng riêng một nhánh song song mà không kết thúc toàn bộ quy trình.',
+          w: 120, h: 76,
+          svg: '<circle cx="60" cy="28" r="11" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<line x1="52" y1="20" x2="68" y2="36" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<line x1="68" y1="20" x2="52" y2="36" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<text x="60" y="60" text-anchor="middle" class="muted-lbl">Kết nhánh</text>'
+        }
+      ]);
+
+      /* 6. BPMN 2.0 */
+      renderNotationCards('grid-bpmn-events', [
+        {
+          name: 'Sự kiện Bắt đầu (Start)', spec: 'Tròn 36px · Viền mảnh 1.5px', desc: 'Khởi tạo một phiên quy trình mới (vòng tròn đơn mảnh).',
+          w: 140, h: 82,
+          svg: '<circle cx="70" cy="30" r="18" fill="var(--diag-event-start-bg)" stroke="var(--diag-event-start)" stroke-width="1.5"/>' +
+               '<text x="70" y="68" text-anchor="middle">Nhận lịch T-3</text>'
+        },
+        {
+          name: 'Bắt đầu — Thông điệp', spec: 'Viền mảnh + Phong bì rỗng', desc: 'Quy trình kích hoạt khi nhận được thông điệp đến.',
+          w: 140, h: 82,
+          svg: '<circle cx="70" cy="30" r="18" fill="var(--diag-event-start-bg)" stroke="var(--diag-event-start)" stroke-width="1.5"/>' +
+               '<rect x="61" y="24" width="18" height="12" fill="none" stroke="var(--diag-event-start)" stroke-width="1.4"/>' +
+               '<polyline points="61,24 70,31 79,24" fill="none" stroke="var(--diag-event-start)" stroke-width="1.4"/>' +
+               '<text x="70" y="68" text-anchor="middle">Nhận yêu cầu</text>'
+        },
+        {
+          name: 'Sự kiện Trung gian', spec: 'Vòng kép mảnh 1.5px', desc: 'Xảy ra giữa Bắt đầu và Kết thúc (2 vòng đồng tâm).',
+          w: 150, h: 82,
+          svg: '<circle cx="75" cy="30" r="18" fill="var(--diag-event-interm-bg)" stroke="var(--diag-event-interm)" stroke-width="1.5"/>' +
+               '<circle cx="75" cy="30" r="14.5" fill="none" stroke="var(--diag-event-interm)" stroke-width="1.5"/>' +
+               '<text x="75" y="68" text-anchor="middle">Hẹn gọi lại</text>'
+        },
+        {
+          name: 'Trung gian — Hẹn giờ', spec: 'Vòng kép 1.5px + Đồng hồ', desc: 'Chờ đến hạn SLA hoặc mốc thời gian định kỳ.',
+          w: 150, h: 82,
+          svg: '<circle cx="75" cy="30" r="18" fill="var(--diag-event-interm-bg)" stroke="var(--diag-event-interm)" stroke-width="1.5"/>' +
+               '<circle cx="75" cy="30" r="14.5" fill="none" stroke="var(--diag-event-interm)" stroke-width="1.5"/>' +
+               '<circle cx="75" cy="30" r="8" fill="none" stroke="var(--diag-event-interm)" stroke-width="1.2"/>' +
+               '<polyline points="75,25 75,30 79,32" fill="none" stroke="var(--diag-event-interm)" stroke-width="1.3"/>' +
+               '<text x="75" y="68" text-anchor="middle">Nhắc lại sau 24h</text>'
+        },
+        {
+          name: 'Sự kiện Kết thúc (End)', spec: 'Tròn 36px · Viền dày 3.5px', desc: 'Hoàn tất một nhánh quy trình (vòng ngoài dày).',
+          w: 140, h: 82,
+          svg: '<circle cx="70" cy="30" r="17" fill="var(--diag-event-end-bg)" stroke="var(--diag-event-end)" stroke-width="3.5"/>' +
+               '<text x="70" y="68" text-anchor="middle">Hoàn tất T-3</text>'
+        },
+        {
+          name: 'Kết thúc — Hủy toàn bộ', spec: 'Viền dày 3.5px + Tâm đặc', desc: 'Dừng ngay lập tức mọi nhánh đang chạy trong quy trình.',
+          w: 140, h: 82,
+          svg: '<circle cx="70" cy="30" r="17" fill="var(--diag-event-end-bg)" stroke="var(--diag-event-end)" stroke-width="3.5"/>' +
+               '<circle cx="70" cy="30" r="9.5" fill="var(--diag-event-end)"/>' +
+               '<text x="70" y="68" text-anchor="middle">Khách từ chối</text>'
+        }
+      ]);
+
+      renderNotationCards('grid-bpmn-activities', [
+        {
+          name: 'Tác vụ Người dùng (User)', spec: '144×72 · rx=10 · Biểu tượng người', desc: 'Bước xử lý do con người thao tác trên giao diện phần mềm.',
+          w: 164, h: 88,
+          svg: '<rect x="10" y="8" width="144" height="72" rx="10" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<circle cx="25" cy="21" r="4" fill="none" stroke="var(--diag-stroke-primary)" stroke-width="1.3"/>' +
+               '<path d="M18 31 C18 26.5 32 26.5 32 31" fill="none" stroke="var(--diag-stroke-primary)" stroke-width="1.3"/>' +
+               '<text x="82" y="48" text-anchor="middle">Gọi &amp; Ghi chú</text>' +
+               '<text x="82" y="63" text-anchor="middle">khách hàng</text>'
+        },
+        {
+          name: 'Tác vụ Dịch vụ (Service)', spec: '144×72 · rx=10 · Bánh răng', desc: 'Bước gọi API tự động, microservice hoặc hệ thống lõi.',
+          w: 164, h: 88,
+          svg: '<rect x="10" y="8" width="144" height="72" rx="10" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<circle cx="25" cy="24" r="5" fill="none" stroke="var(--diag-stroke-primary)" stroke-width="1.4" stroke-dasharray="2.5 1.5"/>' +
+               '<circle cx="25" cy="24" r="2" fill="var(--diag-stroke-primary)"/>' +
+               '<text x="82" y="48" text-anchor="middle">Lưu nhật ký gọi</text>' +
+               '<text x="82" y="63" text-anchor="middle">qua LOS API</text>'
+        },
+        {
+          name: 'Tác vụ Thủ công (Manual)', spec: '144×72 · rx=10 · Bàn tay', desc: 'Công việc ngoại tuyến / giấy tờ nằm ngoài phần mềm.',
+          w: 164, h: 88,
+          svg: '<rect x="10" y="8" width="144" height="72" rx="10" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<path d="M19 28 V21 M22 28 V19 M25 28 V20 M28 28 V22 M19 28 C19 31 28 31 28 28" fill="none" stroke="var(--diag-stroke-primary)" stroke-width="1.3" stroke-linecap="round"/>' +
+               '<text x="82" y="48" text-anchor="middle">Thu giấy tờ xe</text>' +
+               '<text x="82" y="63" text-anchor="middle">tại chi nhánh</text>'
+        },
+        {
+          name: 'Quy trình con (Sub-process)', spec: '144×72 · rx=10 · Dấu [+]', desc: 'Đóng gói một quy trình con có thể mở rộng riêng biệt.',
+          w: 164, h: 88,
+          svg: '<rect x="10" y="8" width="144" height="72" rx="10" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="82" y="42" text-anchor="middle" class="brand-lbl">Quy trình Tái tục</text>' +
+               '<rect x="75" y="61" width="14" height="14" rx="1" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.3"/>' +
+               '<line x1="78" y1="68" x2="86" y2="68" stroke="var(--diag-stroke-primary)" stroke-width="1.4"/>' +
+               '<line x1="82" y1="64" x2="82" y2="72" stroke="var(--diag-stroke-primary)" stroke-width="1.4"/>'
+        }
+      ]);
+
+      renderNotationCards('grid-bpmn-gateways', [
+        {
+          name: 'Cổng Loại trừ (XOR)', spec: 'Hình thoi 44×44 · Dấu ×', desc: 'Chỉ chọn duy nhất một nhánh đầu ra thỏa điều kiện.',
+          w: 150, h: 86,
+          svg: '<polygon points="75,8 99,32 75,56 51,32" fill="var(--diag-gateway-fill)" stroke="var(--diag-gateway-stroke)" stroke-width="1.75"/>' +
+               '<line x1="67" y1="24" x2="83" y2="40" stroke="var(--diag-stroke-strong)" stroke-width="2.2" stroke-linecap="round"/>' +
+               '<line x1="83" y1="24" x2="67" y2="40" stroke="var(--diag-stroke-strong)" stroke-width="2.2" stroke-linecap="round"/>' +
+               '<text x="75" y="76" text-anchor="middle">Đã chốt đơn? (XOR)</text>'
+        },
+        {
+          name: 'Cổng Song song (AND)', spec: 'Hình thoi 44×44 · Dấu +', desc: 'Kích hoạt đồng thời mọi nhánh hoặc chờ tất cả hoàn tất.',
+          w: 150, h: 86,
+          svg: '<polygon points="75,8 99,32 75,56 51,32" fill="var(--diag-gateway-fill)" stroke="var(--diag-gateway-stroke)" stroke-width="1.75"/>' +
+               '<line x1="75" y1="22" x2="75" y2="42" stroke="var(--diag-stroke-strong)" stroke-width="2.2" stroke-linecap="round"/>' +
+               '<line x1="65" y1="32" x2="85" y2="32" stroke="var(--diag-stroke-strong)" stroke-width="2.2" stroke-linecap="round"/>' +
+               '<text x="75" y="76" text-anchor="middle">Song song (AND)</text>'
+        },
+        {
+          name: 'Cổng Bao hàm (OR)', spec: 'Hình thoi 44×44 · Vòng ○', desc: 'Kích hoạt một hoặc nhiều nhánh thỏa điều kiện đồng thời.',
+          w: 150, h: 86,
+          svg: '<polygon points="75,8 99,32 75,56 51,32" fill="var(--diag-gateway-fill)" stroke="var(--diag-gateway-stroke)" stroke-width="1.75"/>' +
+               '<circle cx="75" cy="32" r="8.5" fill="none" stroke="var(--diag-stroke-strong)" stroke-width="2.2"/>' +
+               '<text x="75" y="76" text-anchor="middle">Gửi kênh báo (OR)</text>'
+        }
+      ]);
+
+      renderNotationCards('grid-bpmn-lanes-data', [
+        {
+          name: 'Pool & Lane (Swimlanes)', spec: 'Khung + Thanh tiêu đề dọc', desc: 'Pool đại diện tổ chức/hệ thống; Lane phân tách vai trò nội bộ.',
+          w: 204, h: 98,
+          svg: '<rect x="6" y="6" width="192" height="86" rx="0" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<rect x="6" y="6" width="24" height="86" fill="var(--diag-pool-header-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<text x="18" y="49" text-anchor="middle" class="brand-lbl" transform="rotate(-90 18 49)">IVB Bank</text>' +
+               '<rect x="30" y="6" width="24" height="43" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-subtle)" stroke-width="1.2"/>' +
+               '<text x="42" y="28" text-anchor="middle" transform="rotate(-90 42 28)">NV</text>' +
+               '<rect x="30" y="49" width="24" height="43" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-subtle)" stroke-width="1.2"/>' +
+               '<text x="42" y="71" text-anchor="middle" transform="rotate(-90 42 71)">QL</text>' +
+               '<line x1="30" y1="49" x2="198" y2="49" stroke="var(--diag-stroke-subtle)" stroke-width="1.2"/>' +
+               '<text x="122" y="32" text-anchor="middle" class="muted-lbl">Nội dung Làn 1</text>' +
+               '<text x="122" y="74" text-anchor="middle" class="muted-lbl">Nội dung Làn 2</text>'
+        },
+        {
+          name: 'Luồng Tuần tự (Sequence)', spec: 'Nét liền 1.5px + Tam giác đặc', desc: 'Xác định thứ tự thực thi bên trong cùng một Pool BPMN.',
+          w: 196, h: 56,
+          svg: '<line x1="14" y1="34" x2="178" y2="34" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+               '<text x="96" y="20" text-anchor="middle">bước kế tiếp</text>'
+        },
+        {
+          name: 'Luồng Thông điệp (Message)', spec: 'Nét đứt 6 4 · ○ → Tam giác rỗng', desc: 'Giao tiếp xuyên ranh giới giữa hai Pool độc lập.',
+          w: 196, h: 56,
+          svg: '<line x1="18" y1="34" x2="176" y2="34" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#m-bpmn-circle)" marker-end="url(#m-bpmn-msg-arrow)"/>' +
+               '<text x="98" y="20" text-anchor="middle">email phê duyệt</text>'
+        },
+        {
+          name: 'Liên kết Dữ liệu (Association)', spec: 'Nét chấm 2 3 · Mũi tên V mở', desc: 'Gắn kết Đối tượng dữ liệu hoặc Kho dữ liệu với Tác vụ.',
+          w: 196, h: 56,
+          svg: '<line x1="14" y1="34" x2="178" y2="34" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="2 3" marker-end="url(#m-open-v)"/>' +
+               '<text x="96" y="20" text-anchor="middle" class="muted-lbl">đọc / ghi</text>'
+        },
+        {
+          name: 'Đối tượng Dữ liệu', spec: 'Trang giấy gấp góc trên phải', desc: 'Tài liệu hoặc gói dữ liệu tạm thời phát sinh trong luồng.',
+          w: 150, h: 92,
+          svg: '<path d="M53 10 H83 L95 22 V62 H53 Z" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5" stroke-linejoin="round"/>' +
+               '<polyline points="83,10 83,22 95,22" fill="none" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<text x="75" y="82" text-anchor="middle">Ghi chú gọi [JSON]</text>'
+        },
+        {
+          name: 'Kho Dữ liệu (Data Store)', spec: 'Hình trụ (3 vòng cung đỉnh)', desc: 'Cơ sở dữ liệu lưu trữ bền vững vượt ngoài phiên quy trình.',
+          w: 150, h: 92,
+          svg: '<path d="M49 20 V56 C49 62 101 62 101 56 V20" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<ellipse cx="75" cy="20" rx="26" ry="7" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<path d="M49 27 C49 33 101 33 101 27" fill="none" stroke="var(--diag-stroke-strong)" stroke-width="1.2"/>' +
+               '<path d="M49 34 C49 40 101 40 101 34" fill="none" stroke="var(--diag-stroke-strong)" stroke-width="1.2"/>' +
+               '<text x="75" y="82" text-anchor="middle">CSDL Core / LOS</text>'
+        }
+      ]);
+
+      /* 7. ERD, DFD, LƯU ĐỒ, KIẾN TRÚC */
+      renderNotationCards('grid-other-erd', [
+        {
+          name: 'Khối Thực thể (PK / FK / UK)', spec: 'Rộng >=208px · Khóa Mono 12px', desc: 'Bảng dữ liệu quan hệ với ký hiệu Khóa chính, Khóa ngoại, Duy nhất.',
+          w: 224, h: 122,
+          svg: '<rect x="6" y="4" width="212" height="114" rx="4" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<path d="M6 8 Q6 4 10 4 H214 Q218 4 218 8 V32 H6 Z" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="112" y="22" text-anchor="middle" class="brand-lbl">NHAT_KY_GOI</text>' +
+               '<text x="14" y="50" class="mono-lbl brand-lbl">PK</text><text x="40" y="50" class="mono-lbl">ma_cuoc_goi       UUID</text>' +
+               '<line x1="6" y1="58" x2="218" y2="58" stroke="var(--diag-stroke-subtle)" stroke-width="1"/>' +
+               '<text x="14" y="74" class="mono-lbl" fill="var(--diag-stroke-primary)">FK</text><text x="40" y="74" class="mono-lbl">ma_khach_hang UUID</text>' +
+               '<text x="14" y="92" class="mono-lbl muted-lbl">UK</text><text x="40" y="92" class="mono-lbl">ket_qua_goi TEXT</text>' +
+               '<text x="40" y="110" class="mono-lbl">ngay_goi DATE</text>'
+        },
+        {
+          name: 'Bản số: 1 (Đúng một)', spec: 'Hai gạch đứng ||', desc: 'Bắt buộc tồn tại duy nhất một bản ghi liên kết.',
+          w: 196, h: 60,
+          svg: '<line x1="20" y1="30" x2="176" y2="30" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<line x1="158" y1="20" x2="158" y2="40" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<line x1="166" y1="20" x2="166" y2="40" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<text x="86" y="20" text-anchor="middle" class="mono-lbl">1 (đúng một)</text>'
+        },
+        {
+          name: 'Bản số: 0..1 (Không hoặc một)', spec: 'Tròn + Gạch o|', desc: 'Có thể không có hoặc có tối đa một bản ghi liên kết.',
+          w: 196, h: 60,
+          svg: '<line x1="20" y1="30" x2="176" y2="30" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<circle cx="152" cy="30" r="5" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<line x1="166" y1="20" x2="166" y2="40" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<text x="84" y="20" text-anchor="middle" class="mono-lbl">0..1 (không/một)</text>'
+        },
+        {
+          name: 'Bản số: 1..* (Một hoặc nhiều)', spec: 'Gạch + Chân quạ |<', desc: 'Ít nhất một và có thể có nhiều bản ghi liên kết.',
+          w: 196, h: 60,
+          svg: '<line x1="20" y1="30" x2="176" y2="30" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<line x1="154" y1="20" x2="154" y2="40" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<line x1="160" y1="30" x2="176" y2="20" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<line x1="160" y1="30" x2="176" y2="40" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<text x="84" y="20" text-anchor="middle" class="mono-lbl">1..* (một/nhiều)</text>'
+        },
+        {
+          name: 'Bản số: 0..* (Không hoặc nhiều)', spec: 'Tròn + Chân quạ o<', desc: 'Có thể không có, có một hoặc nhiều bản ghi liên kết.',
+          w: 196, h: 60,
+          svg: '<line x1="20" y1="30" x2="176" y2="30" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<circle cx="150" cy="30" r="5" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<line x1="160" y1="30" x2="176" y2="20" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<line x1="160" y1="30" x2="176" y2="40" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<text x="84" y="20" text-anchor="middle" class="mono-lbl">0..* (không/nhiều)</text>'
+        },
+        {
+          name: 'Định danh vs. Không định danh', spec: 'Nét liền vs. Nét đứt', desc: 'Nét liền: FK nằm trong PK bảng con; Nét đứt: FK không thuộc PK.',
+          w: 196, h: 68,
+          svg: '<line x1="18" y1="22" x2="178" y2="22" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<text x="98" y="15" text-anchor="middle" class="muted-lbl">Định danh (nét liền)</text>' +
+               '<line x1="18" y1="54" x2="178" y2="54" stroke="var(--diag-stroke-strong)" stroke-width="1.5" stroke-dasharray="6 4"/>' +
+               '<text x="98" y="46" text-anchor="middle" class="muted-lbl">Không định danh (đứt)</text>'
+        }
+      ]);
+
+      renderNotationCards('grid-other-dfd', [
+        {
+          name: 'Thực thể ngoài (External)', spec: 'Chữ nhật vuông · Nguồn/Đích', desc: 'Cá nhân, phòng ban hoặc hệ thống ngoài trao đổi dữ liệu.',
+          w: 160, h: 72,
+          svg: '<rect x="16" y="14" width="128" height="44" rx="0" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+               '<text x="80" y="40" text-anchor="middle" class="brand-lbl">Chuyên viên RM</text>'
+        },
+        {
+          name: 'Tiến trình (DFD Process)', spec: 'Bo tròn + Ngăn mã số', desc: 'Biến đổi dòng dữ liệu đầu vào thành dữ liệu đầu ra.',
+          w: 164, h: 82,
+          svg: '<rect x="10" y="8" width="144" height="66" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<line x1="10" y1="30" x2="154" y2="30" stroke="var(--diag-stroke-primary)" stroke-width="1.2"/>' +
+               '<text x="82" y="23" text-anchor="middle" class="mono-lbl brand-lbl">1.0</text>' +
+               '<text x="82" y="50" text-anchor="middle">Tính nhắc hẹn</text>' +
+               '<text x="82" y="65" text-anchor="middle">đáo hạn T-3</text>'
+        },
+        {
+          name: 'Kho Dữ liệu (DFD Store)', spec: 'Chữ nhật mở cạnh phải + Mã', desc: 'Nơi lưu trữ dữ liệu tĩnh (bỏ nét viền bên phải).',
+          w: 176, h: 64,
+          svg: '<path d="M164 12 H12 V52 H164" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<line x1="46" y1="12" x2="46" y2="52" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<text x="29" y="36" text-anchor="middle" class="mono-lbl brand-lbl">D1</text>' +
+               '<text x="104" y="36" text-anchor="middle">CSDL Khách hàng</text>'
+        },
+        {
+          name: 'Luồng Dữ liệu (Data Flow)', spec: 'Nét liền + Tam giác đặc', desc: 'Gói dữ liệu có định danh di chuyển giữa các thành phần DFD.',
+          w: 184, h: 54,
+          svg: '<line x1="12" y1="34" x2="168" y2="34" stroke="var(--diag-stroke-primary)" stroke-width="1.5" marker-end="url(#m-filled-tri-primary)"/>' +
+               '<text x="90" y="22" text-anchor="middle">HoSoHoSoKhachHang</text>'
+        }
+      ]);
+
+      renderNotationCards('grid-other-flowchart', [
+        {
+          name: 'Bắt đầu / Kết thúc', spec: 'Hình viên thuốc rx=22', desc: 'Điểm vào hoặc điểm thoát của lưu đồ quy trình.',
+          w: 160, h: 68,
+          svg: '<rect x="16" y="12" width="128" height="44" rx="22" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="80" y="38" text-anchor="middle" class="brand-lbl">Bắt đầu</text>'
+        },
+        {
+          name: 'Bước Xử lý (Process)', spec: 'Chữ nhật vuông rx=0', desc: 'Một phép tính hoặc bước thao tác nghiệp vụ cụ thể.',
+          w: 164, h: 68,
+          svg: '<rect x="10" y="12" width="144" height="44" rx="0" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="82" y="38" text-anchor="middle">Kiểm tra lịch T-3</text>'
+        },
+        {
+          name: 'Quyết định (Decision)', spec: 'Hình thoi · Có / Không', desc: 'Điểm kiểm tra điều kiện rẽ nhánh nhị phân hoặc đa nhánh.',
+          w: 170, h: 82,
+          svg: '<polygon points="85,8 145,41 85,74 25,41" fill="var(--diag-gateway-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="85" y="45" text-anchor="middle">Khách nghe máy?</text>'
+        },
+        {
+          name: 'Nhập / Xuất (I/O)', spec: 'Hình bình hành (nghiêng 14px)', desc: 'Dữ liệu người dùng nhập vào hoặc xuất ra màn hình/tệp.',
+          w: 174, h: 68,
+          svg: '<polygon points="24,12 162,12 148,56 10,56" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="86" y="38" text-anchor="middle">Chọn thẻ kết quả</text>'
+        },
+        {
+          name: 'Tài liệu (Document)', spec: 'Chữ nhật đáy lượn sóng', desc: 'Biên lai, biểu mẫu in ấn hoặc tệp PDF xuất ra.',
+          w: 164, h: 74,
+          svg: '<path d="M16 10 H148 V54 Q115 44 82 54 T16 54 Z" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="82" y="36" text-anchor="middle">Mẫu tin Zalo T-3</text>'
+        },
+        {
+          name: 'Điểm nối cùng trang', spec: 'Tròn r=16 · Chữ cái ID', desc: 'Kết nối hai nhánh ở xa nhau mà không phải kéo dây cắt ngang.',
+          w: 120, h: 68,
+          svg: '<circle cx="60" cy="34" r="16" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<text x="60" y="38" text-anchor="middle" class="brand-lbl">A</text>'
+        }
+      ]);
+
+      renderNotationCards('grid-other-arch', [
+        {
+          name: 'Ứng dụng Web / Mobile', spec: 'Khung trình duyệt · 12px', desc: 'Giao diện iOS Liquid Glass, ứng dụng di động hoặc cổng nội bộ.',
+          w: 168, h: 86,
+          svg: '<rect x="12" y="8" width="144" height="70" rx="8" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<path d="M12 16 Q12 8 20 8 H148 Q156 8 156 16 V24 H12 Z" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<circle cx="22" cy="16" r="2.2" fill="var(--diag-stroke-primary)"/><circle cx="30" cy="16" r="2.2" fill="var(--diag-stroke-primary)"/>' +
+               '<text x="84" y="48" text-anchor="middle" class="brand-lbl">IVB RM App</text>' +
+               '<text x="84" y="64" text-anchor="middle" class="mono-lbl muted-lbl">React / HTTPS</text>'
+        },
+        {
+          name: 'API Gateway', spec: 'Nền xanh nhạt · Định tuyến', desc: 'Lớp xác thực biên, giới hạn lưu lượng và định tuyến API.',
+          w: 168, h: 86,
+          svg: '<rect x="12" y="8" width="144" height="70" rx="8" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-primary)" stroke-width="1.75"/>' +
+               '<text x="84" y="32" text-anchor="middle" class="mono-lbl muted-lbl">«gateway»</text>' +
+               '<text x="84" y="50" text-anchor="middle" class="brand-lbl">IVB API Gateway</text>' +
+               '<text x="84" y="66" text-anchor="middle" class="mono-lbl muted-lbl">OAuth2 / REST</text>'
+        },
+        {
+          name: 'Microservice / Backend', spec: 'Khối dịch vụ · Thanh trái', desc: 'Dịch vụ nghiệp vụ phi trạng thái chạy phía máy chủ.',
+          w: 168, h: 86,
+          svg: '<rect x="12" y="8" width="144" height="70" rx="8" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+               '<rect x="12" y="8" width="6" height="70" rx="2" fill="var(--diag-stroke-primary)"/>' +
+               '<text x="88" y="32" text-anchor="middle" class="mono-lbl muted-lbl">«service»</text>' +
+               '<text x="88" y="50" text-anchor="middle" class="brand-lbl">RM CRM Service</text>' +
+               '<text x="88" y="66" text-anchor="middle" class="mono-lbl muted-lbl">Spring Boot</text>'
+        },
+        {
+          name: 'Cơ sở dữ liệu (Database)', spec: 'Hình trụ · Lưu trữ', desc: 'Hệ quản trị cơ sở dữ liệu quan hệ hoặc NoSQL.',
+          w: 160, h: 88,
+          svg: '<path d="M30 22 V66 C30 74 130 74 130 66 V22" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<ellipse cx="80" cy="22" rx="50" ry="10" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="80" y="48" text-anchor="middle" class="brand-lbl">CSDL RM CRM</text>' +
+               '<text x="80" y="63" text-anchor="middle" class="mono-lbl muted-lbl">PostgreSQL</text>'
+        },
+        {
+          name: 'Hàng đợi / Event Bus', spec: 'Hình trụ ngang', desc: 'Truyền tải sự kiện bất đồng bộ giúp tách rời dịch vụ.',
+          w: 176, h: 74,
+          svg: '<path d="M22 14 H146 C158 14 158 60 146 60 H22 C10 60 10 14 22 14 Z" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<ellipse cx="146" cy="37" rx="9" ry="23" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+               '<text x="78" y="35" text-anchor="middle" class="brand-lbl">Event Bus</text>' +
+               '<text x="78" y="50" text-anchor="middle" class="mono-lbl muted-lbl">Kafka Topic</text>'
+        },
+        {
+          name: 'Hệ thống Bên ngoài', spec: 'Viền nét đứt · Màu phụ', desc: 'Hệ thống đối tác, HRIS lõi hoặc máy chủ gửi email SMTP.',
+          w: 168, h: 86,
+          svg: '<rect x="12" y="8" width="144" height="70" rx="8" fill="var(--diag-node-fill)" stroke="var(--diag-external-stroke)" stroke-width="1.5" stroke-dasharray="6 4"/>' +
+               '<text x="84" y="32" text-anchor="middle" class="mono-lbl muted-lbl">«external»</text>' +
+               '<text x="84" y="50" text-anchor="middle" class="brand-lbl">Core &amp; LOS API</text>' +
+               '<text x="84" y="66" text-anchor="middle" class="mono-lbl muted-lbl">REST / TLS</text>'
+        }
+      ]);
+
+      /* 8. SƠ ĐỒ MẪU LẮP GHÉP */
+      document.getElementById('composed-uml-usecase').innerHTML =
+        '<svg class="diag-svg" width="760" height="270" viewBox="0 0 760 270">' +
+          '<circle cx="62" cy="84" r="10" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<line x1="62" y1="94" x2="62" y2="124" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<line x1="42" y1="104" x2="82" y2="104" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<line x1="62" y1="124" x2="46" y2="144" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<line x1="62" y1="124" x2="78" y2="144" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<text x="62" y="164" text-anchor="middle" class="brand-lbl">Chuyên viên RM</text>' +
+          '<rect x="148" y="14" width="464" height="242" rx="0" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<text x="380" y="34" text-anchor="middle" class="brand-lbl">IVB Retail RM CRM</text>' +
+          '<ellipse cx="264" cy="96" rx="84" ry="26" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="264" y="100" text-anchor="middle">Gọi &amp; Ghi chú 1 chạm</text>' +
+          '<ellipse cx="504" cy="96" rx="76" ry="26" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="504" y="100" text-anchor="middle">Đồng bộ Core / LOS</text>' +
+          '<ellipse cx="264" cy="196" rx="84" ry="26" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="264" y="200" text-anchor="middle">Gửi mẫu Zalo T-3</text>' +
+          '<ellipse cx="504" cy="196" rx="76" ry="26" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="504" y="200" text-anchor="middle">Xem báo cáo nhóm</text>' +
+          '<circle cx="696" cy="164" r="10" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<line x1="696" y1="174" x2="696" y2="204" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<line x1="676" y1="184" x2="716" y2="184" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<line x1="696" y1="204" x2="680" y2="224" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<line x1="696" y1="204" x2="712" y2="224" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<text x="696" y="244" text-anchor="middle" class="brand-lbl">Trưởng nhóm RM</text>' +
+          '<line x1="88" y1="106" x2="180" y2="96" stroke="var(--diag-stroke-connector)" stroke-width="1.5"/>' +
+          '<line x1="348" y1="96" x2="424" y2="96" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-open-v)"/>' +
+          '<text x="388" y="88" text-anchor="middle" class="mono-lbl">«include»</text>' +
+          '<line x1="264" y1="170" x2="264" y2="126" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-open-v)"/>' +
+          '<text x="308" y="152" text-anchor="middle" class="mono-lbl">«extend»</text>' +
+          '<line x1="670" y1="196" x2="580" y2="196" stroke="var(--diag-stroke-connector)" stroke-width="1.5"/>' +
+        '</svg>';
+
+      document.getElementById('composed-uml-class').innerHTML =
+        '<svg class="diag-svg" width="760" height="232" viewBox="0 0 760 232">' +
+          '<rect x="16" y="34" width="196" height="120" rx="0" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<rect x="16" y="34" width="196" height="28" rx="0" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="114" y="52" text-anchor="middle" class="brand-lbl">KhachHangCIF</text>' +
+          '<text x="26" y="80" class="mono-lbl">- maNV: UUID</text>' +
+          '<text x="26" y="98" class="mono-lbl">- hoTen: String</text>' +
+          '<line x1="16" y1="108" x2="212" y2="108" stroke="var(--diag-stroke-primary)" stroke-width="1.2"/>' +
+          '<text x="26" y="128" class="mono-lbl">+ xemQuyPhep(): Dec</text>' +
+          '<text x="26" y="145" class="mono-lbl">+ taoDon(): Don</text>' +
+          '<rect x="292" y="20" width="210" height="148" rx="0" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<rect x="292" y="20" width="210" height="28" rx="0" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="397" y="38" text-anchor="middle" class="brand-lbl">HoSoKhachHang</text>' +
+          '<text x="302" y="66" class="mono-lbl">- maKH: UUID</text>' +
+          '<text x="302" y="84" class="mono-lbl">- ngayBatDau: Date</text>' +
+          '<text x="302" y="102" class="mono-lbl">- trangThai: Enum</text>' +
+          '<line x1="292" y1="112" x2="502" y2="112" stroke="var(--diag-stroke-primary)" stroke-width="1.2"/>' +
+          '<text x="302" y="132" class="mono-lbl">+ pheDuyet(ql): void</text>' +
+          '<text x="302" y="150" class="mono-lbl">+ tuChoi(lyDo): void</text>' +
+          '<rect x="576" y="28" width="168" height="128" rx="0" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<rect x="576" y="28" width="168" height="40" rx="0" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="660" y="44" text-anchor="middle" class="mono-lbl muted-lbl">«enumeration»</text>' +
+          '<text x="660" y="60" text-anchor="middle" class="brand-lbl">PhanKhucKH</text>' +
+          '<text x="588" y="86" class="mono-lbl">LEAD_MOI</text>' +
+          '<text x="588" y="104" class="mono-lbl">KHACH_CIF</text>' +
+          '<text x="588" y="122" class="mono-lbl">KHACH_VAY</text>' +
+          '<text x="588" y="140" class="mono-lbl">KHACH_VIP</text>' +
+          '<line x1="216" y1="94" x2="292" y2="94" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-start="url(#m-comp-diamond)"/>' +
+          '<text x="256" y="84" text-anchor="middle" class="muted-lbl">sở hữu</text>' +
+          '<text x="272" y="112" class="mono-lbl">0..*</text>' +
+          '<line x1="502" y1="94" x2="572" y2="94" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-open-v)"/>' +
+          '<text x="538" y="84" text-anchor="middle" class="mono-lbl">«use»</text>' +
+          '<text x="380" y="212" text-anchor="middle" class="muted-lbl">Tất cả khối lớp giữ góc vuông 0px &amp; chữ 12px Plus Jakarta Sans / IBM Plex Mono</text>' +
+        '</svg>';
+
+      document.getElementById('composed-uml-sequence').innerHTML =
+        '<svg class="diag-svg" width="740" height="270" viewBox="0 0 740 270">' +
+          '<rect x="30" y="10" width="128" height="32" rx="0" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="94" y="30" text-anchor="middle" class="brand-lbl" text-decoration="underline">:CongKhachHangCIF</text>' +
+          '<line x1="94" y1="42" x2="94" y2="256" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4"/>' +
+          '<rect x="298" y="10" width="136" height="32" rx="0" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="366" y="30" text-anchor="middle" class="brand-lbl" text-decoration="underline">:RMCRMService</text>' +
+          '<line x1="366" y1="42" x2="366" y2="256" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4"/>' +
+          '<rect x="572" y="10" width="136" height="32" rx="0" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="640" y="30" text-anchor="middle" class="brand-lbl" text-decoration="underline">:CoreLOSAdapter</text>' +
+          '<line x1="640" y1="42" x2="640" y2="256" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4"/>' +
+          '<rect x="88" y="64" width="12" height="162" fill="var(--diag-activation-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<rect x="360" y="76" width="12" height="136" fill="var(--diag-activation-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<rect x="634" y="138" width="12" height="44" fill="var(--diag-activation-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<line x1="100" y1="84" x2="356" y2="84" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<text x="230" y="75" text-anchor="middle" class="mono-lbl">1: POST /call-logs (đồng bộ)</text>' +
+          '<rect x="312" y="104" width="388" height="90" fill="none" stroke="var(--diag-stroke-strong)" stroke-width="1.2"/>' +
+          '<polygon points="312,104 352,104 352,118 344,126 312,126" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.2"/>' +
+          '<text x="328" y="119" text-anchor="middle" class="mono-lbl brand-lbl">opt</text>' +
+          '<text x="362" y="120" class="mono-lbl">[có nhắc việc T-3]</text>' +
+          '<line x1="372" y1="150" x2="630" y2="150" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-open-v)"/>' +
+          '<text x="502" y="142" text-anchor="middle" class="mono-lbl">2: capNhatTrangThai(Done)</text>' +
+          '<line x1="360" y1="208" x2="104" y2="208" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-open-v)"/>' +
+          '<text x="230" y="200" text-anchor="middle" class="mono-lbl">3: 200 OK {LOG-2026-0912}</text>' +
+        '</svg>';
+
+      const umlActivitySvg =
+        '<svg class="diag-svg" width="760" height="176" viewBox="0 0 760 176">' +
+          '<circle cx="28" cy="88" r="9" fill="var(--diag-stroke-strong)"/>' +
+          '<line x1="37" y1="88" x2="72" y2="88" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<rect x="76" y="66" width="128" height="44" rx="14" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="140" y="92" text-anchor="middle">Kết thúc gọi</text>' +
+          '<line x1="204" y1="88" x2="244" y2="88" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<polygon points="270,64 294,88 270,112 246,88" fill="var(--diag-gateway-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<line x1="294" y1="88" x2="364" y2="88" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<text x="330" y="78" text-anchor="middle" class="mono-lbl">[chốt xong]</text>' +
+          '<rect x="368" y="36" width="6" height="104" rx="1" fill="var(--diag-stroke-strong)"/>' +
+          '<line x1="374" y1="54" x2="416" y2="54" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<line x1="374" y1="122" x2="416" y2="122" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<rect x="420" y="32" width="144" height="44" rx="14" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="492" y="58" text-anchor="middle">Lưu nhật ký gọi</text>' +
+          '<rect x="420" y="100" width="144" height="44" rx="14" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="492" y="126" text-anchor="middle">Báo cho Chuyên viên RM</text>' +
+          '<line x1="564" y1="54" x2="606" y2="54" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<line x1="564" y1="122" x2="606" y2="122" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<rect x="610" y="36" width="6" height="104" rx="1" fill="var(--diag-stroke-strong)"/>' +
+          '<line x1="616" y1="88" x2="672" y2="88" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<circle cx="690" cy="88" r="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<circle cx="690" cy="88" r="7" fill="var(--diag-stroke-strong)"/>' +
+        '</svg>';
+
+      const umlStateSvg =
+        '<svg class="diag-svg" width="760" height="176" viewBox="0 0 760 176">' +
+          '<circle cx="28" cy="88" r="9" fill="var(--diag-stroke-strong)"/>' +
+          '<line x1="37" y1="88" x2="82" y2="88" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-open-v)"/>' +
+          '<rect x="86" y="58" width="120" height="60" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="146" y="80" text-anchor="middle" class="brand-lbl">Lead mới</text>' +
+          '<line x1="86" y1="88" x2="206" y2="88" stroke="var(--diag-stroke-primary)" stroke-width="1"/>' +
+          '<text x="96" y="106" class="mono-lbl">do / tuVan</text>' +
+          '<line x1="206" y1="88" x2="290" y2="88" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-open-v)"/>' +
+          '<text x="248" y="78" text-anchor="middle" class="mono-lbl">goiNhanh()</text>' +
+          '<rect x="294" y="58" width="136" height="60" rx="12" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="362" y="80" text-anchor="middle" class="brand-lbl">Khách CIF</text>' +
+          '<line x1="294" y1="88" x2="430" y2="88" stroke="var(--diag-stroke-primary)" stroke-width="1"/>' +
+          '<text x="304" y="106" class="mono-lbl">entry / syncCore()</text>' +
+          '<path d="M430 74 H486 V42 H524" fill="none" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-open-v)"/>' +
+          '<text x="478" y="34" text-anchor="middle" class="mono-lbl">giaiNgan()</text>' +
+          '<rect x="528" y="20" width="116" height="44" rx="12" fill="var(--diag-event-start-bg)" stroke="var(--diag-event-start)" stroke-width="1.5"/>' +
+          '<text x="586" y="46" text-anchor="middle" class="brand-lbl">Khách vay</text>' +
+          '<path d="M430 102 H486 V134 H524" fill="none" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-open-v)"/>' +
+          '<text x="478" y="152" text-anchor="middle" class="mono-lbl">khongNhuCau()</text>' +
+          '<rect x="528" y="112" width="116" height="44" rx="12" fill="var(--diag-event-end-bg)" stroke="var(--diag-event-end)" stroke-width="1.5"/>' +
+          '<text x="586" y="138" text-anchor="middle" class="brand-lbl">Lưu trữ</text>' +
+          '<path d="M644 42 H686 V74" fill="none" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-open-v)"/>' +
+          '<path d="M644 134 H686 V102" fill="none" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-open-v)"/>' +
+          '<circle cx="686" cy="88" r="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<circle cx="686" cy="88" r="7" fill="var(--diag-stroke-strong)"/>' +
+        '</svg>';
+
+      const composedActivityEl = document.getElementById('composed-uml-activity');
+      composedActivityEl.innerHTML = umlActivitySvg;
+      document.querySelectorAll('[data-uml-as]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-uml-as]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          composedActivityEl.innerHTML = btn.getAttribute('data-uml-as') === 'state' ? umlStateSvg : umlActivitySvg;
+        });
+      });
+
+      document.getElementById('composed-bpmn-collab').innerHTML =
+        '<svg class="diag-svg" width="820" height="320" viewBox="0 0 820 320">' +
+          '<rect x="10" y="10" width="800" height="214" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+          '<rect x="10" y="10" width="28" height="214" fill="var(--diag-pool-header-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<text x="24" y="117" text-anchor="middle" class="brand-lbl" transform="rotate(-90 24 117)">Quy trình RM CRM IVB</text>' +
+          '<rect x="38" y="10" width="26" height="107" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-subtle)" stroke-width="1.2"/>' +
+          '<text x="51" y="64" text-anchor="middle" transform="rotate(-90 51 64)">Chuyên viên RM</text>' +
+          '<rect x="38" y="117" width="26" height="107" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-subtle)" stroke-width="1.2"/>' +
+          '<text x="51" y="170" text-anchor="middle" transform="rotate(-90 51 170)">Hệ thống</text>' +
+          '<line x1="38" y1="117" x2="810" y2="117" stroke="var(--diag-stroke-subtle)" stroke-width="1.2"/>' +
+          '<circle cx="104" cy="64" r="18" fill="var(--diag-event-start-bg)" stroke="var(--diag-event-start)" stroke-width="1.5"/>' +
+          '<text x="104" y="98" text-anchor="middle">Cảnh báo T-3</text>' +
+          '<line x1="122" y1="64" x2="162" y2="64" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<rect x="166" y="28" width="144" height="72" rx="10" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<circle cx="180" cy="41" r="3.5" fill="none" stroke="var(--diag-stroke-primary)" stroke-width="1.3"/>' +
+          '<path d="M174 50 C174 46 186 46 186 50" fill="none" stroke="var(--diag-stroke-primary)" stroke-width="1.3"/>' +
+          '<text x="238" y="68" text-anchor="middle">Gọi khách 1 chạm</text>' +
+          '<path d="M238 100 V170 H334" fill="none" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<rect x="338" y="134" width="144" height="72" rx="10" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<circle cx="352" cy="147" r="3.5" fill="none" stroke="var(--diag-stroke-primary)" stroke-width="1.3"/>' +
+          '<path d="M346 156 C346 152 358 152 358 156" fill="none" stroke="var(--diag-stroke-primary)" stroke-width="1.3"/>' +
+          '<text x="410" y="174" text-anchor="middle">Ghi chú sau gọi</text>' +
+          '<line x1="482" y1="170" x2="516" y2="170" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<polygon points="542,148 564,170 542,192 520,170" fill="var(--diag-gateway-fill)" stroke="var(--diag-gateway-stroke)" stroke-width="1.75"/>' +
+          '<line x1="535" y1="163" x2="549" y2="177" stroke="var(--diag-stroke-strong)" stroke-width="2"/>' +
+          '<line x1="549" y1="163" x2="535" y2="177" stroke="var(--diag-stroke-strong)" stroke-width="2"/>' +
+          '<line x1="564" y1="170" x2="604" y2="170" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<text x="584" y="160" text-anchor="middle">Đã chốt</text>' +
+          '<rect x="608" y="134" width="128" height="72" rx="10" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<circle cx="622" cy="148" r="4.5" fill="none" stroke="var(--diag-stroke-primary)" stroke-width="1.3" stroke-dasharray="2.5 1.5"/>' +
+          '<text x="672" y="174" text-anchor="middle">Cập nhật LOS</text>' +
+          '<line x1="736" y1="170" x2="762" y2="170" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<circle cx="782" cy="170" r="16" fill="var(--diag-event-end-bg)" stroke="var(--diag-event-end)" stroke-width="3.5"/>' +
+          '<rect x="10" y="256" width="800" height="54" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>' +
+          '<text x="410" y="288" text-anchor="middle" class="brand-lbl">Pool Hệ thống Lõi (Core Banking &amp; LOS)</text>' +
+          '<line x1="672" y1="206" x2="672" y2="252" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#m-bpmn-circle)" marker-end="url(#m-bpmn-msg-arrow)"/>' +
+          '<text x="734" y="242" text-anchor="middle" class="mono-lbl">dongBoHoSoVay</text>' +
+        '</svg>';
+
+      function drawCrowsFootEnd(type, x, y, side) {
+        const dir = side === 'left' ? 1 : -1;
+        let s = '';
+        if (type === '1') {
+          s += '<line x1="' + (x + dir * 8) + '" y1="' + (y - 10) + '" x2="' + (x + dir * 8) + '" y2="' + (y + 10) + '" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>';
+          s += '<line x1="' + (x + dir * 16) + '" y1="' + (y - 10) + '" x2="' + (x + dir * 16) + '" y2="' + (y + 10) + '" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>';
+        } else if (type === '0..1') {
+          s += '<line x1="' + (x + dir * 8) + '" y1="' + (y - 10) + '" x2="' + (x + dir * 8) + '" y2="' + (y + 10) + '" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>';
+          s += '<circle cx="' + (x + dir * 20) + '" cy="' + y + '" r="5" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>';
+        } else if (type === '1..*') {
+          s += '<line x1="' + (x + dir * 16) + '" y1="' + y + '" x2="' + x + '" y2="' + (y - 10) + '" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>';
+          s += '<line x1="' + (x + dir * 16) + '" y1="' + y + '" x2="' + x + '" y2="' + (y + 10) + '" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>';
+          s += '<line x1="' + (x + dir * 20) + '" y1="' + (y - 10) + '" x2="' + (x + dir * 20) + '" y2="' + (y + 10) + '" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>';
+        } else if (type === '0..*') {
+          s += '<line x1="' + (x + dir * 16) + '" y1="' + y + '" x2="' + x + '" y2="' + (y - 10) + '" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>';
+          s += '<line x1="' + (x + dir * 16) + '" y1="' + y + '" x2="' + x + '" y2="' + (y + 10) + '" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>';
+          s += '<circle cx="' + (x + dir * 24) + '" cy="' + y + '" r="5" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.75"/>';
+        }
+        return s;
+      }
+
+      const erdLeftSel = document.getElementById('erdLeftCard');
+      const erdRightSel = document.getElementById('erdRightCard');
+      const composedErdEl = document.getElementById('composed-erd-live');
+
+      function renderLiveErd() {
+        const lc = erdLeftSel.value;
+        const rc = erdRightSel.value;
+        composedErdEl.innerHTML =
+          '<svg class="diag-svg" width="720" height="164" viewBox="0 0 720 164">' +
+            '<rect x="16" y="16" width="216" height="128" rx="4" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+            '<path d="M16 20 Q16 16 20 16 H228 Q232 16 232 20 V44 H16 Z" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+            '<text x="124" y="34" text-anchor="middle" class="brand-lbl">KHACH_HANG</text>' +
+            '<text x="26" y="64" class="mono-lbl brand-lbl">PK</text><text x="52" y="64" class="mono-lbl">ma_khach_hang UUID</text>' +
+            '<line x1="16" y1="74" x2="232" y2="74" stroke="var(--diag-stroke-subtle)" stroke-width="1"/>' +
+            '<text x="26" y="94" class="mono-lbl muted-lbl">UK</text><text x="52" y="94" class="mono-lbl">so_cif_ivb    VARCHAR</text>' +
+            '<text x="52" y="114" class="mono-lbl">ho_ten       VARCHAR</text>' +
+            '<text x="52" y="134" class="mono-lbl">phan_khuc VARCHAR</text>' +
+            '<rect x="468" y="16" width="236" height="128" rx="4" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+            '<path d="M468 20 Q468 16 472 16 H700 Q704 16 704 20 V44 H468 Z" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+            '<text x="586" y="34" text-anchor="middle" class="brand-lbl">NHAT_KY_GOI</text>' +
+            '<text x="478" y="64" class="mono-lbl brand-lbl">PK</text><text x="504" y="64" class="mono-lbl">ma_cuoc_goi       UUID</text>' +
+            '<line x1="468" y1="74" x2="704" y2="74" stroke="var(--diag-stroke-subtle)" stroke-width="1"/>' +
+            '<text x="478" y="94" class="mono-lbl" fill="var(--diag-stroke-primary)">FK</text><text x="504" y="94" class="mono-lbl">ma_khach_hang UUID</text>' +
+            '<text x="478" y="114" class="mono-lbl muted-lbl">UK</text><text x="504" y="114" class="mono-lbl">ket_qua_goi TEXT</text>' +
+            '<text x="504" y="134" class="mono-lbl">thoi_luong_giay DECIMAL</text>' +
+            '<line x1="232" y1="80" x2="468" y2="80" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+            drawCrowsFootEnd(lc, 232, 80, 'left') +
+            drawCrowsFootEnd(rc, 468, 80, 'right') +
+            '<text x="350" y="68" text-anchor="middle" class="brand-lbl">có nhật ký</text>' +
+            '<text x="252" y="106" class="mono-lbl muted-lbl">' + lc + '</text>' +
+            '<text x="434" y="106" class="mono-lbl muted-lbl">' + rc + '</text>' +
+          '</svg>';
+      }
+      erdLeftSel.addEventListener('change', renderLiveErd);
+      erdRightSel.addEventListener('change', renderLiveErd);
+      renderLiveErd();
+
+      document.getElementById('composed-sys-arch').innerHTML =
+        '<svg class="diag-svg" width="780" height="194" viewBox="0 0 780 194">' +
+          '<rect x="12" y="54" width="136" height="72" rx="8" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<path d="M12 62 Q12 54 20 54 H140 Q148 54 148 62 V70 H12 Z" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="80" y="94" text-anchor="middle" class="brand-lbl">IVB RM App</text>' +
+          '<text x="80" y="110" text-anchor="middle" class="mono-lbl muted-lbl">iOS Liquid Glass</text>' +
+          '<line x1="148" y1="90" x2="196" y2="90" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<text x="172" y="80" text-anchor="middle" class="mono-lbl">HTTPS</text>' +
+          '<rect x="200" y="54" width="132" height="72" rx="8" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-primary)" stroke-width="1.75"/>' +
+          '<text x="266" y="78" text-anchor="middle" class="mono-lbl muted-lbl">«gateway»</text>' +
+          '<text x="266" y="96" text-anchor="middle" class="brand-lbl">API Gateway</text>' +
+          '<text x="266" y="112" text-anchor="middle" class="mono-lbl muted-lbl">JWT / OAuth2</text>' +
+          '<line x1="332" y1="90" x2="380" y2="90" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<text x="356" y="80" text-anchor="middle" class="mono-lbl">REST</text>' +
+          '<rect x="384" y="54" width="140" height="72" rx="8" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-strong)" stroke-width="1.5"/>' +
+          '<rect x="384" y="54" width="6" height="72" rx="2" fill="var(--diag-stroke-primary)"/>' +
+          '<text x="456" y="78" text-anchor="middle" class="mono-lbl muted-lbl">«service»</text>' +
+          '<text x="456" y="96" text-anchor="middle" class="brand-lbl">RM CRM Service</text>' +
+          '<text x="456" y="112" text-anchor="middle" class="mono-lbl muted-lbl">Spring Boot</text>' +
+          '<path d="M524 76 H572 V48 H618" fill="none" stroke="var(--diag-stroke-connector)" stroke-width="1.5" marker-end="url(#m-filled-tri)"/>' +
+          '<text x="568" y="40" text-anchor="middle" class="mono-lbl">JDBC</text>' +
+          '<path d="M622 26 V66 C622 74 742 74 742 66 V26" fill="var(--diag-node-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<ellipse cx="682" cy="26" rx="60" ry="10" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="682" y="52" text-anchor="middle" class="brand-lbl">PostgreSQL</text>' +
+          '<path d="M524 104 H572 V140 H614" fill="none" stroke="var(--diag-stroke-connector)" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#m-open-v)"/>' +
+          '<text x="570" y="156" text-anchor="middle" class="mono-lbl">async</text>' +
+          '<path d="M626 116 H734 C746 116 746 164 734 164 H626 C614 164 614 116 626 116 Z" fill="var(--diag-node-fill-tint)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<ellipse cx="734" cy="140" rx="9" ry="24" fill="var(--diag-node-header-fill)" stroke="var(--diag-stroke-primary)" stroke-width="1.5"/>' +
+          '<text x="676" y="144" text-anchor="middle" class="brand-lbl">Kafka Bus</text>' +
+        '</svg>';
+
+      document.addEventListener('click', (e) => {
+        const atomicBtn = e.target.closest('[data-copy-svg]');
+        if (atomicBtn) {
+          const svgEl = document.getElementById(atomicBtn.getAttribute('data-copy-svg'));
+          if (svgEl) {
+            copyText(svgEl.outerHTML, 'Đã sao chép mã SVG (' + atomicBtn.previousElementSibling.textContent + ')');
+          }
+          return;
+        }
+        const compBtn = e.target.closest('[data-copy-composed]');
+        if (compBtn) {
+          const stage = document.getElementById(compBtn.getAttribute('data-copy-composed'));
+          const svgEl = stage ? stage.querySelector('svg') : null;
+          if (svgEl) {
+            copyText(svgEl.outerHTML, 'Đã sao chép toàn bộ sơ đồ SVG!');
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

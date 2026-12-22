@@ -1,0 +1,42 @@
+/* IVB Retail RM CRM — Official Cobalt Liquid Glass Design System (Light Only) */
+:root {
+  /* Typography */
+  --ds-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --ds-font-num: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, sans-serif;
+
+  /* Brand & Accent */
+  --ds-color-primary: #0e70b8;
+  --ds-color-primary-deep: #073a5f;
+  --ds-color-sky: #38bdf8;
+  --ds-color-solar: #facc15;
+  --ds-gradient-primary: linear-gradient(135deg, #073a5f 0%, #0e70b8 100%);
+  --ds-gradient-call: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+  /* Glass Surfaces (Cobalt Light) */
+  --ds-surface-canvas: #f5f9fd;
+  --ds-glass-blur: 26px;
+  --ds-glass-saturate: 190%;
+  --ds-glass-bg: rgba(255, 255, 255, 0.52);
+  --ds-glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --ds-glass-bg-subtle: rgba(255, 255, 255, 0.34);
+  --ds-glass-border: rgba(255, 255, 255, 0.76);
+  --ds-glass-specular: inset 0 1.5px 1px rgba(255, 255, 255, 0.94), inset 0 -1px 1px rgba(255, 255, 255, 0.25);
+  --ds-glass-shadow: 0 12px 30px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+
+  /* Text */
+  --ds-text-primary: #0f172a;
+  --ds-text-secondary: #475569;
+  --ds-text-muted: #64748b;
+
+  /* Semantic Status */
+  --ds-status-danger: #e11d48;
+  --ds-status-warning: #d97706;
+  --ds-status-success: #059669;
+  --ds-status-info: #0e70b8;
+
+  /* Radii */
+  --ds-radius-sm: 14px;
+  --ds-radius-md: 20px;
+  --ds-radius-lg: 26px;
+  --ds-radius-pill: 999px;
+}
