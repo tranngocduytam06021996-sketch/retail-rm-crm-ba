@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IVB Retail RM CRM — Interactive UI Prototype (24 màn hình)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="prototype-styles.css" />
+</head>
+<body>
+  <div class="workspace-shell">
+    <!-- ==================== CỘT TRÁI: DEMO & QA CONTROL PANEL (NGOÀI KHUNG MÁY) ==================== -->
+    <aside class="panel-card" aria-label="Bảng điều khiển Demo và QA">
+      <div class="brand-strip">
+        <div class="brand-badge">
+          <div class="brand-mark">IVB</div>
+          <div>
+            <div class="brand-title">Retail RM CRM</div>
+            <div class="brand-sub">Cobalt Liquid Glass · Light-Only</div>
+          </div>
+        </div>
+        <span class="ver-pill">24 SCR</span>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Vai trò kiểm thử</span><span id="role-meta-pill" class="mono">RM</span></div>
+        <div class="ctrl-seg" id="ctrl-roles">
+          <button type="button" class="ctrl-btn" data-role="RM" onclick="CRM.setRole('RM')">RM</button>
+          <button type="button" class="ctrl-btn" data-role="TEAM_LEAD" onclick="CRM.setRole('TEAM_LEAD')">Team Lead</button>
+          <button type="button" class="ctrl-btn" data-role="ADMIN_BANK" onclick="CRM.setRole('ADMIN_BANK')">Admin Bank</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Khung thiết bị</span></div>
+        <div class="ctrl-seg two" id="ctrl-viewport">
+          <button type="button" class="ctrl-btn" data-vp="ios" onclick="CRM.setViewport('ios')">iOS 390×844</button>
+          <button type="button" class="ctrl-btn" data-vp="android" onclick="CRM.setViewport('android')">Android 360×800</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Mô phỏng 6 trạng thái UI</span></div>
+        <div class="ctrl-seg" id="ctrl-states">
+          <button type="button" class="ctrl-btn" data-st="default" onclick="CRM.setUiState('default')">Default</button>
+          <button type="button" class="ctrl-btn" data-st="loading" onclick="CRM.setUiState('loading')">Loading</button>
+          <button type="button" class="ctrl-btn" data-st="empty" onclick="CRM.setUiState('empty')">Empty</button>
+          <button type="button" class="ctrl-btn" data-st="validation" onclick="CRM.setUiState('validation')">Validation</button>
+          <button type="button" class="ctrl-btn" data-st="system" onclick="CRM.setUiState('system')">Sys Error</button>
+          <button type="button" class="ctrl-btn" data-st="success" onclick="CRM.setUiState('success')">Success</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Giả lập bảo mật &amp; hạ tầng</span></div>
+        <div class="ctrl-toggles">
+          <label class="ctrl-toggle">
+            <span>Mất mạng (Online-first)</span>
+            <input type="checkbox" id="chk-offline" onchange="CRM.getState().offline=this.checked; CRM.emitRender();" />
+          </label>
+          <label class="ctrl-toggle">
+            <span>Lỗi ghi AuditLog (Fail-closed)</span>
+            <input type="checkbox" id="chk-auditfail" onchange="CRM.getState().auditFailClosed=this.checked; CRM.emitRender();" />
+          </label>
+          <label class="ctrl-toggle">
+            <span>Bật Privacy Blur (xuống nền)</span>
+            <input type="checkbox" id="chk-blur" onchange="CRM.togglePrivacyBlur(this.checked);" />
+          </label>
+        </div>
+        <div class="ctrl-actions-row">
+          <button type="button" class="ctrl-btn" onclick="CRM.triggerAppLock()">App Lock 30p</button>
+          <button type="button" class="ctrl-btn" onclick="CRM.resetDemo()">Đặt lại dữ liệu</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>24 màn hình theo 7 module</span><span>100%</span></div>
+        <div class="screen-nav-wrap" id="screen-nav-list"></div>
+      </div>
+    </aside>
+
+    <!-- ==================== CỘT GIỮA: PHONE VIEWPORT (SẠCH 100% MÃ BA) ==================== -->
+    <main class="phone-stage">
+      <div class="stage-bar">
+        <span class="stage-chip">Màn đang mở: <span class="mono" id="stage-scr-id">SCR-003</span></span>
+        <span class="stage-chip">Trạng thái: <span class="mono" id="stage-ui-state">default</span></span>
+        <span class="stage-chip">Chế độ: <span>Light-Only</span></span>
+      </div>
+
+      <div id="phone-bezel" class="phone-bezel">
+        <div id="phone-viewport" class="phone-viewport" role="application" aria-label="IVB Retail RM CRM Mobile App">
+          <div class="aurora" aria-hidden="true">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+          </div>
+
+          <header class="status-bar">
+            <span>09:41</span>
+            <div class="status-icons" aria-hidden="true">
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><rect x="0" y="6" width="2.2" height="4" rx="0.6"/><rect x="3.5" y="4" width="2.2" height="6" rx="0.6"/><rect x="7" y="2" width="2.2" height="8" rx="0.6"/><rect x="10.5" y="0" width="2.2" height="10" rx="0.6"/></svg>
+              <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.8" y="1" width="14" height="8" rx="2"/><rect x="2.4" y="2.6" width="10.5" height="4.8" rx="0.8" fill="currentColor"/><rect x="15.8" y="3.2" width="1.5" height="3.6" rx="0.6" fill="currentColor"/></svg>
+            </div>
+          </header>
+          <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
+
+          <section id="app-screen" class="app-screen"></section>
+          <div id="app-dock"></div>
+          <div id="app-sheet"></div>
+          <div id="app-overlay"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== CỘT PHẢI: LIVE SECURITY & AUDIT INSPECTOR ==================== -->
+    <aside class="panel-card" aria-label="Theo dõi bảo mật và nhật ký trực tiếp">
+      <div class="brand-strip">
+        <div>
+          <div class="brand-title">Security &amp; Audit Inspector</div>
+          <div class="brand-sub">Giám sát ngoài khung ứng dụng</div>
+        </div>
+        <span class="ver-pill" id="insp-net-pill">ONLINE</span>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Trạng thái phiên hiện tại</span></div>
+        <div class="kv-grid" id="insp-session"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Trường đang mở xem (30s)</span><span class="mono" id="insp-unmask-cnt">0</span></div>
+        <div class="inspector-box" id="insp-unmask">Toàn bộ dữ liệu nhạy cảm đang được che mặc định.</div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Bộ nhớ tạm (Clipboard)</span></div>
+        <div class="inspector-box" id="insp-clipboard"></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span>Nhật ký vừa phát sinh</span><span class="mono" id="insp-log-cnt">0</span></div>
+        <div class="log-list" id="insp-logs"></div>
+      </div>
+
+      <div class="inspector-box" style="font-size:10.5px">
+        <strong style="color:#073a5f">Gợi ý kiểm thử nhanh:</strong>
+        <ul style="margin:5px 0 0 15px;display:flex;flex-direction:column;gap:4px">
+          <li><strong>PIN demo:</strong> RM <span class="mono">135790</span> · Team Lead <span class="mono">246801</span> · Admin <span class="mono">112233</span>.</li>
+          <li><strong>Check trùng SĐT (SCR-005):</strong> thử <span class="mono">0988999888</span> (trùng RM khác) hoặc <span class="mono">0918000111</span> (ngừng kích hoạt).</li>
+          <li><strong>Check trùng CIF (SCR-006):</strong> thử <span class="mono">001849201</span> khi chuyển đổi KHCN.</li>
+          <li><strong>SCR-006:</strong> bấm <em>Xem</em> (đếm ngược 30s), bấm <em>Sửa</em> SĐT Zalo, hoặc bấm nút <em>Ghi giọng nói</em>.</li>
+          <li><strong>SCR-023:</strong> đổi loại vay để xem phương thức tự khóa cố định; gõ số tiền tự định dạng <span class="mono">VND</span>.</li>
+          <li><strong>Admin Bank → SCR-018:</strong> thử nhập tệp có 2 dòng lỗi hoặc sửa tỷ lệ LTV rồi quay lại <strong>SCR-023</strong>.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Classic Scripts theo đúng thứ tự (không dùng ES modules để chạy thẳng file:// offline) -->
+  <script src="prototype-data.js"></script>
+  <script src="prototype-engine.js"></script>
+  <script src="prototype-screens-rm.js"></script>
+  <script src="prototype-screens-mgmt.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var CRM = window.CRM;
+      var DATA = window.CRM_DATA;
+      var ICONS = window.CRM_ICONS;
+      var esc = CRM.escHtml;
+
+      function renderSheet(s) {
+        if (!s.sheet) return '';
+        var sh = s.sheet;
+        var p = sh.payload || {};
+        var isCenter = sh.type === 'alert' || sh.type === 'revoke' || sh.type === 'changePwd';
+        var inner = '';
+
+        if (sh.type === 'note') {
+          inner = '<div class="sheet-head"><h3>Ghi chú chăm sóc</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' + window.CRM_BUILD_NOTE_SHEET(s);
+        } else if (sh.type === 'swapPin') {
+          inner = '<div class="sheet-head"><h3>Đã đủ 2 ghi chú ghim</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' +
+            '<p style="font-size:12px;color:#475569">Chọn 1 ghi chú ghim cũ để bỏ ghim và thay thế bằng ghi chú mới:</p>' +
+            p.pinned.map(function (n) {
+              return '<button type="button" class="glass-card stack-xs" style="width:100%;text-align:left" onclick="CRM_ACTIONS.commitNote(\'' + n.id + '\')"><strong class="mono" style="font-size:10.5px;color:#0e70b8">' + esc(n.code) + '</strong><span style="font-size:12px">' + esc(n.text) + '</span></button>';
+            }).join('') +
+            '<button type="button" class="btn btn-ghost btn-full" onclick="CRM_ACTIONS.closeSheet()">Hủy bỏ</button>';
+        } else if (sh.type === 'postCall') {
+          inner = '<div class="sheet-head"><h3>Ghi chú sau cuộc gọi</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.cancelPostCall()">' + ICONS.close + '</button></div>' + window.CRM_BUILD_POSTCALL_SHEET(s);
+        } else if (sh.type === 'zalo') {
+          inner = '<div class="sheet-head"><h3>Kiểm tra &amp; Mẫu Zalo cá nhân</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' + window.CRM_BUILD_ZALO_DRAWER(s, p);
+        } else if (sh.type === 'zaloHandoff') {
+          inner = '<div class="sheet-head"><h3>Đang chuyển sang Zalo cá nhân</h3></div>' +
+            '<div class="banner info">' + ICONS.check + '<div>Đã sao chép nội dung sạch vào bộ nhớ tạm qua <strong>' + esc(p.phoneChannel) + '</strong>.</div></div>' +
+            '<div class="glass-card" style="font-size:12px;line-height:1.45">' + esc(p.preview) + '</div>' +
+            '<button type="button" class="btn btn-primary btn-full" onclick="CRM.returnFromZalo(\'' + p.customerId + '\',\'Nhắc nợ T-3\')">Quay lại ứng dụng (tự xóa bộ nhớ tạm)</button>';
+        } else if (sh.type === 'confirmReminder') {
+          inner = window.CRM_BUILD_CONFIRM_REMINDER(s, p);
+        } else if (sh.type === 'custMenu') {
+          var c = CRM.findCustomer(p.customerId);
+          var isTL = s.role === 'TEAM_LEAD';
+          inner = '<div class="sheet-head"><h3>Tác vụ hồ sơ</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' +
+            '<button type="button" class="btn btn-secondary btn-full" onclick="CRM.navigate(\'SCR-023\')">' + ICONS.calc + '<span>Mở công cụ tính khoản vay nhanh</span></button>';
+          if (!isTL) {
+            inner += '<button type="button" class="btn btn-ghost btn-full" onclick="CRM_ACTIONS.toggleCustomerStatus(\'' + c.id + '\')">' + (c.status === 'ACTIVE' ? 'Ngừng kích hoạt hồ sơ' : 'Kích hoạt lại hồ sơ') + '</button>';
+          }
+        } else if (sh.type === 'convertCif') {
+          var cd = s.convertDraft || { customerId: p.customerId, cif: '', openedDate: CRM.todayIso(), error: '' };
+          var previewCode = cd.cif ? CRM.formatCifCode(cd.cif, cd.openedDate) : 'CIF_<số CIF>_<ddmmyyyy>';
+          inner = '<div class="sheet-head"><h3>Chuyển đổi sang KHCN</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' +
+            '<div class="field"><label class="field-label" for="cif-convert-inp">Số CIF</label>' +
+            '<input id="cif-convert-inp" class="input mono ' + (cd.error ? 'has-error' : '') + '" inputmode="numeric" autocomplete="off" value="' + esc(cd.cif) + '" placeholder="VD: 001999123" oninput="CRM_ACTIONS.setConvertField(\'cif\',this.value)" /></div>' +
+            '<div class="field"><label class="field-label" for="cif-date-inp">Ngày mở CIF</label>' +
+            '<input id="cif-date-inp" class="input" type="date" value="' + esc(cd.openedDate) + '" onchange="CRM_ACTIONS.setConvertField(\'openedDate\',this.value)" /></div>' +
+            '<div class="banner info"><span>Mã hồ sơ mới: <strong id="cif-code-preview" class="mono">' + esc(previewCode) + '</strong></span></div>' +
+            '<div id="cif-convert-err" class="field-error">' + esc(cd.error || '') + '</div>' +
+            '<div class="btn-row"><button type="button" class="btn btn-ghost" onclick="CRM_ACTIONS.closeSheet()">Hủy</button>' +
+            '<button type="button" class="btn btn-primary" onclick="CRM_ACTIONS.convertToCif(\'' + p.customerId + '\')">Xác nhận</button></div>';
+        } else if (sh.type === 'editPhoneZalo') {
+          var cz = CRM.findCustomer(p.customerId);
+          var pd = s.phoneEditDraft || { value: cz.phoneZalo || '', error: '' };
+          inner = '<div class="sheet-head"><h3>Sửa SĐT Zalo</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' +
+            '<div class="field"><label class="field-label" for="pzalo-edit-inp">Số điện thoại Zalo (10 số)</label>' +
+            '<input id="pzalo-edit-inp" class="input mono ' + (pd.error ? 'has-error' : '') + '" maxlength="10" inputmode="numeric" autocomplete="off" value="' + esc(pd.value) + '" placeholder="09xxxxxxxx" oninput="CRM_ACTIONS.setPhoneEditDraft(this.value)" />' +
+            '<div id="pzalo-edit-err" class="field-error">' + esc(pd.error || '') + '</div></div>' +
+            '<div class="btn-row"><button type="button" class="btn btn-ghost" onclick="CRM_ACTIONS.closeSheet()">Hủy</button><button type="button" class="btn btn-primary" onclick="CRM_ACTIONS.savePhoneZalo(\'' + cz.id + '\')">Lưu</button></div>';
+        } else if (sh.type === 'osShare') {
+          inner = '<div class="sheet-head"><h3>Chia sẻ qua ứng dụng khác</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' +
+            '<div class="glass-card" style="font-size:11.5px;line-height:1.45">' + esc(p.preview) + '</div>' +
+            '<div class="action-bar-3">' +
+            '<button type="button" class="btn btn-secondary" onclick="CRM.copyAndOpenZalo(CRM.getState().sheet.payload.preview,\'' + p.customerId + '\',\'' + esc(p.tplCode) + '\')">Zalo</button>' +
+            '<button type="button" class="btn btn-ghost" onclick="CRM.returnFromZalo(\'' + p.customerId + '\',\'Tin nhắn SMS\')">SMS</button>' +
+            '<button type="button" class="btn btn-ghost" onclick="CRM.notifyIsland(\'Đã sao chép văn bản\',\'ok\');CRM_ACTIONS.closeSheet();">Sao chép</button>' +
+            '</div>';
+        } else if (sh.type === 'shareLoan') {
+          inner = '<div class="sheet-head"><h3>Xác nhận chia sẻ bảng trả nợ</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' +
+            '<div class="banner ok">' + ICONS.shield + '<div><strong>Sạch thông tin cá nhân:</strong> Tệp Excel không chứa họ tên, mã CIF, số điện thoại, mức lương hay giá trị tài sản gốc.</div></div>' +
+            '<div class="banner warn">' + ICONS.alert + '<div>Đính kèm miễn trừ trách nhiệm tham khảo đầu và cuối bảng tính. Bắt buộc ghi nhật ký trực tuyến trước khi chia sẻ.</div></div>' +
+            '<div class="btn-row"><button type="button" class="btn btn-ghost" onclick="CRM_ACTIONS.closeSheet()">Hủy</button><button type="button" class="btn btn-primary" onclick="CRM_ACTIONS.confirmShareLoanXlsx()">Xác nhận &amp; Chia sẻ</button></div>';
+        } else if (sh.type === 'changePwd') {
+          inner = '<div class="sheet-head"><h3>Đổi mật khẩu bắt buộc</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' +
+            '<div class="field-hint">Tối thiểu 8 ký tự gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</div>' +
+            '<input id="new-pwd-inp" class="input" type="password" placeholder="VD: Ivb@2027!" />' +
+            '<button type="button" class="btn btn-primary btn-full" onclick="CRM_ACTIONS.submitChangePwd()">Cập nhật mật khẩu</button>';
+        } else if (sh.type === 'revoke') {
+          inner = '<div class="sheet-head"><h3>Xác nhận thu hồi phiên</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' +
+            '<div class="field-hint">Thiết bị của <strong>Nguyễn Minh Khoa</strong> sẽ bị đăng xuất ngay lập tức.</div>' +
+            '<input id="revoke-reason-inp" class="input" placeholder="Nhập lý do thu hồi (bắt buộc)..." />' +
+            '<div class="btn-row"><button type="button" class="btn btn-ghost" onclick="CRM_ACTIONS.closeSheet()">Hủy</button><button type="button" class="btn btn-danger" onclick="CRM_ACTIONS.confirmRevoke()">Thu hồi ngay</button></div>';
+        } else if (sh.type === 'addUser') {
+          inner = '<div class="sheet-head"><h3>Thêm người dùng mới</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' +
+            '<input id="nu-name" class="input" placeholder="Họ và tên" />' +
+            '<input id="nu-user" class="input" placeholder="Tài khoản nội bộ (email)" />' +
+            '<button type="button" class="btn btn-primary btn-full" onclick="CRM_ACTIONS.saveNewUser()">Lưu người dùng</button>';
+        } else if (sh.type === 'addMaster') {
+          inner = '<div class="sheet-head"><h3>Thêm mục danh mục</h3><button type="button" class="circle-icon-btn" style="width:36px;height:36px;min-width:36px;min-height:36px" onclick="CRM_ACTIONS.closeSheet()">' + ICONS.close + '</button></div>' +
+            '<select id="nm-group" class="select"><option value="INSURANCE_PROVIDER">Hãng bảo hiểm</option><option value="PRODUCT_GROUP">Nhóm sản phẩm</option><option value="QUICK_TAG">Nhãn sau gọi</option></select>' +
+            '<input id="nm-label" class="input" placeholder="Tên mục danh mục" />' +
+            '<button type="button" class="btn btn-primary btn-full" onclick="CRM_ACTIONS.saveNewMaster()">Lưu danh mục</button>';
+        } else if (sh.type === 'alert') {
+          var tone = p.tone || 'info';
+          inner = '<div class="state-box ' + (tone === 'danger' ? 'err' : tone === 'ok' ? 'ok' : '') + '">' +
+            '<div class="icon-wrap">' + (tone === 'ok' ? ICONS.check : ICONS.alert) + '</div>' +
+            '<h4>' + esc(p.title || 'Thông báo') + '</h4><p>' + esc(p.message || '') + '</p>' +
+            '<button type="button" class="btn btn-primary btn-full" onclick="CRM_ACTIONS.closeSheet()">Đã hiểu</button></div>';
+        }
+
+        return '<div class="sheet-backdrop ' + (isCenter ? 'center' : '') + '"><div class="sheet-panel">' + (isCenter ? '' : '<div class="sheet-handle"></div>') + inner + '</div></div>';
+      }
+
+      function renderOverlays(s) {
+        if (s.privacyBlur) {
+          return '<div class="privacy-overlay"><div class="icon-circle">' + ICONS.shield + '</div>' +
+            '<h3 style="font-size:17px;font-weight:800;color:#073a5f">Nội dung đang được bảo vệ</h3>' +
+            '<p style="font-size:12px;color:#475569">Đã tự động che toàn bộ dữ liệu nhạy cảm và dọn bộ nhớ tạm khi ứng dụng xuống nền.</p>' +
+            '<button type="button" class="btn btn-primary" onclick="document.getElementById(\'chk-blur\').checked=false;CRM.togglePrivacyBlur(false)">Quay lại ứng dụng</button></div>';
+        }
+        if (s.appLocked) {
+          return '<div class="privacy-overlay" style="justify-content:flex-start;padding:48px 14px 20px;background:rgba(245,249,253,0.96);overflow-y:auto">' +
+            '<div style="width:100%">' + window.CRM_BUILD_APPLOCK(s) + '</div></div>';
+        }
+        if (s.inCall) {
+          var mm = String(Math.floor(s.inCall.seconds / 60)).padStart(2, '0');
+          var ss = String(s.inCall.seconds % 60).padStart(2, '0');
+          return '<div class="incall-overlay">' +
+            '<div><div style="font-size:12px;opacity:.85">Đang gọi điện ngoài ứng dụng</div>' +
+            '<h2 style="font-size:24px;font-weight:800;margin-top:6px">' + esc(s.inCall.customerName) + '</h2>' +
+            '<div class="num" style="font-size:20px;margin-top:6px">' + mm + ':' + ss + '</div></div>' +
+            '<div class="call-pulse">' + esc(s.inCall.initials) + '</div>' +
+            '<div style="display:flex;flex-direction:column;align-items:center;gap:12px">' +
+            '<button type="button" class="end-call-btn" aria-label="Kết thúc cuộc gọi" onclick="CRM.endCall()">' + ICONS.phone + '</button>' +
+            '<span style="font-size:12px;opacity:.92">Chạm để kết thúc &amp; quay lại ghi chú sau gọi</span></div></div>';
+        }
+        return '';
+      }
+
+      function renderControls(s) {
+        document.getElementById('role-meta-pill').textContent = s.role;
+        document.querySelectorAll('#ctrl-roles .ctrl-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-role') === s.role);
+        });
+        document.querySelectorAll('#ctrl-viewport .ctrl-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-vp') === s.viewport);
+        });
+        document.querySelectorAll('#ctrl-states .ctrl-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-st') === s.uiState);
+        });
+        document.getElementById('chk-offline').checked = s.offline;
+        document.getElementById('chk-auditfail').checked = s.auditFailClosed;
+        document.getElementById('chk-blur').checked = s.privacyBlur;
+
+        document.getElementById('stage-scr-id').textContent = s.screenId;
+        document.getElementById('stage-ui-state').textContent = s.uiState;
+
+        var navHtml = DATA.SCREEN_CATALOG.map(function (grp) {
+          return '<div class="mod-group"><div class="mod-title"><span>' + esc(grp.mod) + '</span><span>' + grp.items.length + '</span></div>' +
+            grp.items.map(function (it) {
+              var allowed = it.public || it.roles.indexOf(s.role) !== -1;
+              return '<button type="button" class="scr-item ' + (s.screenId === it.id ? 'active' : '') + (allowed ? '' : ' locked') + '" onclick="CRM.navigate(\'' + it.id + '\')">' +
+                '<span class="scr-id">' + it.id + '</span><span class="scr-name">' + esc(it.label) + '</span>' + (allowed ? '' : '<span class="scr-lock" title="Khác vai trò">🔒</span>') + '</button>';
+            }).join('') + '</div>';
+        }).join('');
+        document.getElementById('screen-nav-list').innerHTML = navHtml;
+      }
+
+      function renderInspector(s) {
+        var u = CRM.currentUser();
+        var netPill = document.getElementById('insp-net-pill');
+        netPill.textContent = s.offline ? 'OFFLINE' : 'ONLINE';
+        netPill.style.background = s.offline ? '#fff1f2' : '#ecfdf5';
+        netPill.style.color = s.offline ? '#9f1239' : '#047857';
+
+        document.getElementById('insp-session').innerHTML =
+          '<div class="kv-box"><small>Tài khoản</small><strong>' + esc(u.code) + '</strong></div>' +
+          '<div class="kv-box"><small>Phiên bản Token</small><strong>v' + u.tokenVersion + '</strong></div>' +
+          '<div class="kv-box"><small>Thiết bị gắn kết</small><strong>' + esc(u.deviceId) + '</strong></div>' +
+          '<div class="kv-box"><small>Trạng thái khóa</small><strong>' + (s.appLocked ? 'LOCKED' : s.privacyBlur ? 'BLUR' : 'ACTIVE') + '</strong></div>';
+
+        var unmaskKeys = Object.keys(s.unmaskMap);
+        document.getElementById('insp-unmask-cnt').textContent = String(unmaskKeys.length);
+        document.getElementById('insp-unmask').innerHTML = unmaskKeys.length
+          ? unmaskKeys.map(function (k) { return '<div class="row-between"><span class="mono">' + esc(k) + '</span><span class="badge badge-solar">' + s.unmaskMap[k] + 's</span></div>'; }).join('')
+          : 'Toàn bộ dữ liệu nhạy cảm đang được che mặc định.';
+
+        document.getElementById('insp-clipboard').innerHTML = s.clipboard.text
+          ? '<strong style="color:#b45309">Đang chứa tạm:</strong><pre>' + esc(s.clipboard.text) + '</pre>'
+          : '<strong style="color:#047857">Sạch (Trống)</strong>' + (s.clipboard.clearedAt ? '<div class="field-hint">Tự xóa lúc ' + esc(s.clipboard.clearedAt) + '</div>' : '');
+
+        document.getElementById('insp-log-cnt').textContent = String(s.auditLogs.length);
+        document.getElementById('insp-logs').innerHTML = s.auditLogs.slice(0, 12).map(function (l) {
+          return '<div class="log-item ' + esc(l.tone || 'info') + '"><div class="log-top"><span>' + esc(l.actionType) + '</span><span>' + esc(l.at.slice(11)) + '</span></div>' +
+            '<div>' + esc(l.actor) + ' → ' + esc(l.detail) + '</div></div>';
+        }).join('');
+      }
+
+      function renderApp() {
+        var s = CRM.getState();
+        // Lưu focus & vị trí con trỏ trước khi re-render để tránh gián đoạn nhập liệu
+        var activeEl = document.activeElement;
+        var focusId = activeEl && activeEl.id ? activeEl.id : null;
+        var selStart = null;
+        var selEnd = null;
+        var oldLen = 0;
+        if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
+          try {
+            selStart = activeEl.selectionStart;
+            selEnd = activeEl.selectionEnd;
+            oldLen = activeEl.value.length;
+          } catch (e) {}
+        }
+
+        var bezel = document.getElementById('phone-bezel');
+        bezel.classList.toggle('android', s.viewport === 'android');
+
+        var screenEl = document.getElementById('app-screen');
+        var meta = CRM.findScreenMeta(s.screenId);
+        var allowed = !meta || meta.public || meta.roles.indexOf(s.role) !== -1;
+
+        var dockHtml = window.CRM_RENDER_DOCK(s);
+        screenEl.className = 'app-screen' + (dockHtml ? ' with-dock' : '');
+
+        if (!allowed && s.uiState !== 'loading') {
+          screenEl.innerHTML =
+            '<div class="glass-card state-box err" style="margin-top:40px">' +
+            '<div class="icon-wrap">' + ICONS.lock + '</div>' +
+            '<h4>Không có quyền truy cập</h4>' +
+            '<p>' + esc(DATA.MESSAGES.FORBIDDEN) + ' Màn hình này chỉ dành cho vai trò: <strong>' + esc(meta.roles.join(', ')) + '</strong>.</p>' +
+            '<button type="button" class="btn btn-primary btn-full" onclick="CRM.setRole(\'' + meta.roles[0] + '\');CRM.navigate(\'' + s.screenId + '\')">Chuyển sang vai trò ' + esc(meta.roles[0]) + '</button>' +
+            '<button type="button" class="btn btn-ghost btn-full" onclick="CRM.setRole(CRM.getState().role)">Về trang chính vai trò hiện tại</button>' +
+            '</div>';
+        } else {
+          var renderer = CRM.getScreenRenderer(s.screenId);
+          screenEl.innerHTML = renderer ? renderer(s) : '<div class="glass-card">Đang tải màn hình...</div>';
+        }
+
+        document.getElementById('app-dock').innerHTML = allowed ? dockHtml : '';
+        document.getElementById('app-sheet').innerHTML = renderSheet(s);
+        document.getElementById('app-overlay').innerHTML = renderOverlays(s);
+
+        renderControls(s);
+        renderInspector(s);
+
+        if (focusId) {
+          var nextEl = document.getElementById(focusId);
+          if (nextEl && (nextEl.tagName === 'INPUT' || nextEl.tagName === 'TEXTAREA')) {
+            nextEl.focus();
+            if (selStart !== null && nextEl.setSelectionRange) {
+              try {
+                var diff = nextEl.value.length - oldLen;
+                var pos = Math.max(0, Math.min(nextEl.value.length, selStart + diff));
+                nextEl.setSelectionRange(pos, pos);
+              } catch (e) {}
+            }
+          }
+        }
+      }
+
+      CRM.init(renderApp, renderInspector);
+    })();
+  </script>
+</body>
+</html>
